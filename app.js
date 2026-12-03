@@ -42,12 +42,18 @@ function ensurePanoramaxViewer() {
     const s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/@panoramax/web-viewer@5.3.1/build/cjs/index.js";
     s.async = true;
-    s.onload = () => {
-      if (window.customElements?.whenDefined) {
-        window.customElements.whenDefined("pnx-viewer").then(resolve).catch(reject);
-      } else resolve();
+    const fail = () => {
+      clearTimeout(timer);
+      s.remove();
+      reject(new Error("Panoramax görüntüleyici yüklenemedi"));
     };
-    s.onerror = () => reject(new Error("Panoramax görüntüleyici yüklenemedi"));
+    const timer = setTimeout(fail, 15000);
+    s.onload = () => {
+      if (!window.customElements?.get("pnx-viewer")) return fail();
+      clearTimeout(timer);
+      resolve();
+    };
+    s.onerror = fail;
     document.head.appendChild(s);
   });
   panoramaxSdkPromise = panoramaxSdkPromise.catch(error => { panoramaxSdkPromise = null; throw error; });
@@ -94,10 +100,15 @@ function getOrCreatePnxStatus(container) {
   return pill;
 }
 
-async function getOrCreatePnxViewer(container, initialItem) {
-  if (container._pnxViewer && container.contains(container._pnxViewer)) {
-    return container._pnxViewer;
-  }
+function clearPanoramax(container) {
+  if (!container) return;
+  container._request = null;
+  container._pnxViewer?.remove();
+  container._pnxViewer = null;
+  container.hidden = true;
+}
+
+async function createPnxViewer(container, initialItem) {
   const viewer = document.createElement("pnx-viewer");
   viewer.setAttribute("endpoint", "https://api.panoramax.xyz/api");
   viewer.setAttribute("url-state", "false");
@@ -112,25 +123,26 @@ async function getOrCreatePnxViewer(container, initialItem) {
   }
   container.prepend(viewer);
   container._pnxViewer = viewer;
-  container._pnxReady = new Promise((resolve) => {
-    let settled = false;
-    const done = () => { if (!settled) { settled = true; resolve(); } };
-    if (typeof viewer.onceReady === "function") {
-      viewer.onceReady().then(done).catch(done);
-    }
-    viewer.addEventListener("ready", done, { once: true });
-    setTimeout(done, 4500);
-  });
-  await container._pnxReady;
+  let timer;
+  try {
+    await Promise.race([
+      viewer.onceReady(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Panoramax zaman aşımı")), 20000);
+      })
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
   return viewer;
 }
 
 async function loadPanoramaxViewer(item, container, isStillActive) {
   if (!item || !container) return;
+  clearPanoramax(container);
   container.hidden = false;
   const request = Symbol();
   container._request = request;
-  container._pnxViewer?.remove();
   const active = () => container._request === request && isStillActive();
   const pill = getOrCreatePnxStatus(container);
   pill.textContent = `🚶 ${item.city} · ${item.title} için sokak görünümü yükleniyor…`;
@@ -145,28 +157,11 @@ async function loadPanoramaxViewer(item, container, isStillActive) {
     await ensurePanoramaxViewer();
     if (!active()) return;
 
-    const alreadyCreated = Boolean(container._pnxViewer && container.contains(container._pnxViewer));
-    const viewer = await getOrCreatePnxViewer(container, item);
+    const viewer = await createPnxViewer(container, item);
     if (!active()) return;
-
     if (item.panoramaxPicId) {
-      container._lastPicId = item.panoramaxPicId;
-      if (alreadyCreated && typeof viewer.select === "function") {
-        viewer.select(item.panoramaxSeqId || null, item.panoramaxPicId, true);
-      }
-      if (typeof viewer.setFocus === "function") viewer.setFocus("pic");
-      else viewer.setAttribute("focus", "pic");
       pill.hidden = true;
     } else {
-      container._lastPicId = null;
-      if (alreadyCreated && typeof viewer.select === "function") {
-        try { viewer.select(null, null); } catch {}
-      }
-      if (typeof viewer.setFocus === "function") viewer.setFocus("map");
-      else viewer.setAttribute("focus", "map");
-      if (item.lat != null && item.lng != null && viewer.map?.jumpTo) {
-        try { viewer.map.jumpTo({ center: [Number(item.lng), Number(item.lat)], zoom: 11 }); } catch {}
-      }
       pill.textContent = `📍 ${item.city} · ${item.title}: Yakında sokak fotoğrafı yok — haritadaki renkli noktalara tıklayabilirsiniz.`;
       pill.hidden = false;
     }
@@ -175,7 +170,16 @@ async function loadPanoramaxViewer(item, container, isStillActive) {
     });
   } catch {
     if (!active()) return;
-    pill.textContent = "Sokak görünümü şu an yüklenemedi. Lütfen tekrar deneyin veya Uydu & Konum sekmesini kullanın.";
+    container._pnxViewer?.remove();
+    container._pnxViewer = null;
+    pill.textContent = "Sokak görünümü yüklenemedi. ";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Tekrar dene";
+    retry.addEventListener("click", () => {
+      if (active()) loadPanoramaxViewer(item, container, isStillActive);
+    }, { once: true });
+    pill.append(retry);
     pill.hidden = false;
   }
 }
@@ -264,9 +268,7 @@ function destroyModalPano() {
     modalPanoViewer = null;
   }
   const modalStreet = document.getElementById("d-street");
-  if (modalStreet) {
-    modalStreet.hidden = true;
-  }
+  clearPanoramax(modalStreet);
 }
 
 function updateModalEmbed() {
@@ -419,9 +421,7 @@ if (tourScene) {
   }
 
   function clearTourStreet() {
-    if (tourStreet) {
-      tourStreet.hidden = true;
-    }
+    clearPanoramax(tourStreet);
   }
 
   function updateTourModeView(item) {
