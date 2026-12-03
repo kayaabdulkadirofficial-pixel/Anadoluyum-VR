@@ -190,11 +190,15 @@ function buildEmbedUrl(item) {
   return `https://maps.google.com/maps?q=${q}&t=k&z=15&ie=UTF8&iwloc=&output=embed`;
 }
 
+function matchesCity(item, city) {
+  return !city || item.city === city || Boolean(item.cities?.includes(city));
+}
+
 function matches(item, q) {
  const hay = normalize([item.title,item.place,item.city,...(item.cities || []),item.tag,item.body,item.category === "milli" ? "milli millî park parkı parkları" : item.category === "tabiat" ? "tabiat park parkı parkları" : ""].join(" "));
  const words = q.split(/\s+/).filter(Boolean);
  return (filter === "all" || item.category === filter) &&
- (!citySelect.value || item.city === citySelect.value || item.cities?.includes(citySelect.value)) &&
+ matchesCity(item, citySelect.value) &&
  words.every(word => hay.includes(word));
 }
 
@@ -202,7 +206,7 @@ function render() {
   const q = normalize((search.value || "").trim());
   const items = window.ACTIVITIES.filter((item) => matches(item, q));
   const city = citySelect.value;
-  const cityTotal = window.ACTIVITIES.filter(item => !city || item.city === city).length;
+  const cityTotal = window.ACTIVITIES.filter(item => matchesCity(item, city)).length;
   citySummary.textContent = city
     ? `${city} · ${cityTotal ? cityTotal + " rota mevcut" : "Bu il için ayrıntılı rotalar henüz eklenmedi."}`
     : "81 il arasından seçim yapın veya tüm mevcut rotaları keşfedin.";
