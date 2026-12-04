@@ -2,7 +2,7 @@
 const creditFor = (item) => {
  const a = document.createElement("a");
  a.href=item.imageSource; a.target="_blank"; a.rel="noopener noreferrer";
- a.textContent="Fotoğraf: "+item.imageArtist+" · "+item.imageLicense;
+ a.textContent=(item.imageCaption ? item.imageCaption+" · " : "Fotoğraf: ")+item.imageArtist+" · "+item.imageLicense;
  a.style.cssText="display:block;font-size:12px;line-height:1.5;padding:8px;color:inherit;overflow-wrap:anywhere";
  return a;
 };
