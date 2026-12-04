@@ -1,0 +1,71 @@
+[
+  {
+    "image": "durak-1.jpg",
+    "coordinates": [
+      28.9732946,
+      41.0084623
+    ],
+    "date": "2026-05-06T13:51:51.673000+00:00",
+    "heading": 33,
+    "producer": "p20r4h08zu8",
+    "camera": {
+      "camera_model": "MAX2",
+      "focal_length": 1.44,
+      "field_of_view": 360,
+      "camera_manufacturer": "GoPro",
+      "sensor_array_dimensions": [
+        7680,
+        3840
+      ]
+    },
+    "asset": "https://panoramax.openstreetmap.fr/derivates/33/79/ca/d2/2eab-4355-bb43-409a14082007/sd.jpg",
+    "source": "https://api.panoramax.xyz/api/collections/0ab51545-e479-4785-a5ff-c67c0421aa94/items/3379cad2-2eab-4355-bb43-409a14082007",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "durak-2.jpg",
+    "coordinates": [
+      28.97386,
+      41.0096471
+    ],
+    "date": "2026-05-06T13:53:39.667000+00:00",
+    "heading": 19,
+    "producer": "p20r4h08zu8",
+    "camera": {
+      "camera_model": "MAX2",
+      "focal_length": 1.44,
+      "field_of_view": 360,
+      "camera_manufacturer": "GoPro",
+      "sensor_array_dimensions": [
+        7680,
+        3840
+      ]
+    },
+    "asset": "https://panoramax.openstreetmap.fr/derivates/44/d3/ab/05/3c7d-4d70-955d-136ab6477aff/sd.jpg",
+    "source": "https://api.panoramax.xyz/api/collections/0ab51545-e479-4785-a5ff-c67c0421aa94/items/44d3ab05-3c7d-4d70-955d-136ab6477aff",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "image": "durak-3.jpg",
+    "coordinates": [
+      28.9748885,
+      41.0112839
+    ],
+    "date": "2026-05-06T13:56:18.656000+00:00",
+    "heading": 42,
+    "producer": "p20r4h08zu8",
+    "camera": {
+      "camera_model": "MAX2",
+      "focal_length": 1.44,
+      "field_of_view": 360,
+      "camera_manufacturer": "GoPro",
+      "sensor_array_dimensions": [
+        7680,
+        3840
+      ]
+    },
+    "asset": "https://panoramax.openstreetmap.fr/derivates/81/c6/08/46/ca1e-4a17-b87c-71777040fae1/sd.jpg",
+    "source": "https://api.panoramax.xyz/api/collections/0ab51545-e479-4785-a5ff-c67c0421aa94/items/81c60846-ca1e-4a17-b87c-71777040fae1",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+]

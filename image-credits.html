@@ -2,4 +2,29 @@
   <article><h2>Avanos’ta çömlek yapımı</h2><p>Alexey Komarov · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:In_pottery_shop_in_Avanos,_Cappadocia,_Turkey,_May,_2015.jpg">Orijinal fotoğraf</a></p></article>
 <article><h2>Eskikaraağaç’ta kuş gözlemi</h2><p>Elelicht · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Eskikaraagac_Ulubat_Moschee_Storch.JPG">Orijinal fotoğraf</a></p></article>
 <article><h2>Safranbolu Arastası’nda fotoğraf yürüyüşü</h2><p>Hamdigumus · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Arasta,_Safranbolu_2014.jpg">Orijinal fotoğraf</a></p></article>
-</main></html><script src="data.js?v=activities-453"></script><script src="content-translations.js?v=activities-453"></script><script src="site-language.js?v=activities-453"></script>
+<section class="panel" aria-labelledby="route-cover-credit-title">
+<h2 id="route-cover-credit-title">Yeni rota fotoğrafları</h2>
+<p>Kapak fotoğrafları 360° panoramalardan ayrıdır. Bu görseller site için yeniden boyutlandırıldı ve WebP biçimine dönüştürüldü.</p>
+<ul id="route-cover-credits"></ul>
+</section>
+</main></html><script src="data.js?v=activities-453"></script>
+<script src="new-route-photos.js?v=1"></script>
+<script>
+(() => {
+  const routes = new Map((window.ACTIVITIES || []).map(route => [route.id, route]));
+  const list = document.getElementById("route-cover-credits");
+  const makeLink = (url, text) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.textContent = text;
+    return a;
+  };
+  for (const [id, photo] of Object.entries(window.NEW_ROUTE_COVERS || {})) {
+    const li = document.createElement("li");
+    li.append(routes.get(id).title + " · " + (photo.imageCaption ? photo.imageCaption + " · " : "") + photo.imageArtist + " · ",
+      makeLink(photo.imageLicenseURL, photo.imageLicense), " · ", makeLink(photo.imageSource, "Orijinal fotoğraf"));
+    list.append(li);
+  }
+})();
+</script>
+<script src="content-translations.js?v=activities-453"></script><script src="site-language.js?v=activities-453"></script>

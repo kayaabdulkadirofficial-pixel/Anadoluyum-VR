@@ -16,3 +16,7 @@
 ## Proje deposu
 
 Bu GitHub deposu Anadoluyum VR projesinin kaynak dosyalarını içerir.
+
+## Etkileşimli 360° pilot
+
+[Cağaloğlu yürüyüşü](pilot/index.html) üç gerçek 360° panorama içerir. Sahnelerde fareyle veya yön tuşlarıyla çevreye bakabilir, bilgi noktalarını açabilir ve duraklar arasında geçiş yapabilirsiniz. Fotoğraf kaynakları ve CC BY-SA 4.0 atıfları turda yer alır. Uyumlu cihazlarda hareket kontrolü ve WebXR, güvenli bağlantı (HTTPS veya localhost) gerektirir. Yerel test için depo kökünde `python3 -m http.server 8000` çalıştırıp `http://localhost:8000/#sanal-turlar` adresini açabilirsiniz.

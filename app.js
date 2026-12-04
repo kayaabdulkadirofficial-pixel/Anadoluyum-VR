@@ -222,6 +222,7 @@ function render() {
       <button class="card" data-id="${item.id}">
         ${item.image ? `<img class="card-img" src="${item.image}" alt="${item.imageAlt || item.title}" loading="lazy" />` : `<div class="route-cover" aria-hidden="true"><span>${item.icon || categoryIcons[item.category] || "✦"}</span><small>${item.city} · ${item.tag}</small></div>`}
         <div class="card-body">
+          ${item.imageCaption ? `<p class="meta">${item.imageCaption}</p>` : ""}
           <p class="tag"><span class="activity-icon" aria-hidden="true">${item.icon || categoryIcons[item.category] || "✦"}</span> ${item.tag} &middot; ${item.city}</p>
           <h3>${item.title}</h3>
           <p class="card-duration">${item.duration}</p>

@@ -83,9 +83,14 @@
 
       <section id="sanal-turlar" class="panel" aria-labelledby="home-tour-title">
         <div class="section-head"><h2 id="home-tour-title" tabindex="-1">360° Turlar ve Keşif</h2></div>
+        <p>İstanbul’daki Cağaloğlu yürüyüşünde üç gerçek 360° çekim arasında geçiş yapabilir ve durakların hikâyelerini keşfedebilirsin.</p>
+        <p><a class="btn primary" href="pilot/index.html">Cağaloğlu 360° turuna başla</a></p>
         <label for="home-tour-select">Deneyim ve yer seç</label>
         <select id="home-tour-select">
           <option value="">Bir deneyim veya yer seç</option>
+          <optgroup label="Anadoluyum VR · Etkileşimli 360° Tur">
+            <option value="pilot/index.html" data-provider="local-tour">İstanbul · Cağaloğlu yürüyüşü (3 durak)</option>
+          </optgroup>
           <optgroup label="360° Müze Turu">
             <option value="https://sanalmuze.gov.tr/muzeler/ADANA_MUZESI/" data-tour="26">Adana Arkeoloji Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/ankara-anadolu-medeniyetleri-muzesi/" data-tour="29">Ankara Anadolu Medeniyetleri Müzesi</option>
@@ -465,8 +470,9 @@
 
     <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
     <script src="data.js?v=activities-453"></script>
-    <script src="app.js?v=media-1"></script>
-    <script src="photo-credits.js?v=vr-clean-10"></script>
+    <script src="new-route-photos.js?v=1"></script>
+    <script src="app.js?v=media-2"></script>
+    <script src="photo-credits.js?v=route-covers-1"></script>
     <script src="atlas-selector.js?v=vr-clean-10"></script>
     <script src="route-photo-viewer.js?v=3"></script>
     <script src="content-translations.js?v=activities-453"></script>
@@ -514,12 +520,15 @@
             return;
           }
           const actionLabels = {
+            "local-tour": "Cağaloğlu 360° turuna başla",
             panorama: "360Cities’te panoramayı aç ↗",
             street: "Google Haritalar’da sokak görünümünü aç ↗",
             satellite: "Google Haritalar’da uydu görünümünü aç ↗"
           };
           link.textContent = actionLabels[choice.dataset.provider] || "Sanal Müze’de turu aç ↗";
           link.href = choice.value;
+          if (choice.dataset.provider === "local-tour") link.removeAttribute("target");
+          else link.target = "_blank";
         }
         function selectRouteTour(route) {
           const option = Array.from(select.options).find(option => option.dataset.tour === String(routeTours[route]));
