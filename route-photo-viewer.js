@@ -16,7 +16,7 @@ css.textContent=`
 .alagok-photo-caption a{color:#83ddc1}
 .alagok-photo-caption p{margin:3px 0}
 `;document.head.append(css);
-document.querySelectorAll('[data-modal-mode="vr360"],[data-tour-mode="vr360"]').forEach(b=>{b.textContent="🖼️ Fotoğrafı incele";b.setAttribute("aria-label","Rota fotoğrafını büyüt ve incele");});
+document.querySelectorAll('[data-modal-mode="vr360"],[data-tour-mode="vr360"]').forEach(b=>{if(!b.classList.contains("has-true-360")){b.textContent="🖼️ Fotoğrafı incele";b.setAttribute("aria-label","Rota fotoğrafını büyüt ve incele");}});
 
 function mount(container,options){
  const pano=typeof container==="string"?document.getElementById(container):container;
@@ -62,6 +62,9 @@ const originalViewer=window.pannellum.viewer;
 window.pannellum.viewer=function(container,options){
  const id=typeof container==="string"?container:container?.id;
  if(["d-pano","tour-pano"].includes(id)&&options.panorama&&options.haov!==360)return mount(container,options);
+ if(["d-pano","tour-pano"].includes(id)){
+  document.getElementById(id==="tour-pano"?"alagok-atlas-photo-caption":"alagok-photo-caption")?.remove();
+ }
  if(originalViewer)return originalViewer.call(this,container,options);
  throw new Error("Bu panorama biçimi desteklenmiyor");
 };

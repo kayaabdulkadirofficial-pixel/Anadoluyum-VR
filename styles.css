@@ -375,7 +375,7 @@ footer {
 .tour-caption { position:absolute; z-index:2; left:clamp(1.2rem,5vw,3rem); bottom:clamp(1.2rem,5vw,2.5rem); max-width:min(600px, 85%); pointer-events:none; }
 .tour-caption h3 { font-size:clamp(1.6rem,4vw,2.8rem); margin:.4rem 0; line-height:1.2; }
 .tour-caption p:last-child { color:#e4eeea; font-size:.95rem; line-height:1.55; margin:.4rem 0; }
-.tour-mode-vr360 .tour-caption, .tour-mode-vr360 .tour-shade, .tour-mode-streetview .tour-caption, .tour-mode-streetview .tour-shade, .tour-mode-map .tour-caption, .tour-mode-map .tour-shade { display:none; }
+.tour-mode-vr360 .tour-caption, .tour-mode-vr360 .tour-shade, .tour-mode-terrain3d .tour-caption, .tour-mode-terrain3d .tour-shade, .tour-mode-map .tour-caption, .tour-mode-map .tour-shade { display:none; }
 .tour-counter { position:absolute; z-index:4; right:1.2rem; top:1.2rem; padding:.45rem .7rem; border-radius:999px; background:rgba(2,10,14,.75); color:var(--text); font-variant-numeric:tabular-nums; border:1px solid var(--line); }
 .tour-controls { display:flex; justify-content:center; gap:.7rem; padding:1rem; }
 .tour-button { border:1px solid var(--line); border-radius:999px; padding:.7rem 1rem; color:var(--text); background:rgba(111,211,176,.08); cursor:pointer; }
@@ -421,31 +421,58 @@ footer {
 
 .route-guide{max-width:1280px}.route-directory{display:grid;gap:1.2rem}.route-detail{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel)}.route-detail>img{width:100%;height:100%;min-height:300px;object-fit:cover;background:linear-gradient(140deg,#163d43,#203529)}.route-detail-content{padding:clamp(1.1rem,3vw,2rem)}.route-detail-content h3{margin:.5rem 0;font-size:1.5rem}.route-detail-content h4{margin:1.2rem 0 .4rem;color:var(--gold)}.route-detail-content ol{padding-left:1.4rem;color:var(--muted);line-height:1.65}.route-detail-content li{padding:.15rem 0}.route-facts{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0}.route-facts span{padding:.35rem .65rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}@media(max-width:700px){.route-detail{grid-template-columns:1fr}.route-detail>img{height:220px;min-height:0}}
 
-/* Google Maps Embed 360° & Harita Modları */
+/* 360° Küre Turu, 3D Arazi Uçuşu ve Uydu Modları */
 .tour-mode-bar { display:flex; flex-wrap:wrap; justify-content:center; gap:.55rem; padding:.85rem 1rem; border-bottom:1px solid var(--line); background:rgba(4,16,24,.55); }
 .tour-mode-btn { border:1px solid var(--line); border-radius:999px; padding:.5rem .95rem; background:transparent; color:var(--muted); font:inherit; font-size:.88rem; font-weight:500; cursor:pointer; transition:all .2s ease; }
 .tour-mode-btn:hover { border-color:var(--teal); color:var(--text); }
 .tour-mode-btn.active { background:var(--teal); color:var(--ink); border-color:transparent; font-weight:600; }
-.tour-embed, .tour-pano, .tour-street { position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3; background:#091a24; }
-.modal-embed-frame iframe, .modal-pano, .modal-street { width:100%; height:100%; border:0; display:block; }
-.tour-street pnx-viewer, .modal-street pnx-viewer { display:block; width:100%; height:100%; }
-.street-loading { display:grid; place-items:center; width:100%; height:100%; color:var(--muted); font-size:.95rem; text-align:center; padding:1rem; }
-.street-status-pill { position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:20; max-width:min(92%, 520px); padding:.5rem .95rem; border-radius:999px; background:rgba(7,19,28,.88); border:1px solid var(--line); color:var(--text); font-size:.84rem; text-align:center; pointer-events:none; box-shadow:0 4px 16px rgba(0,0,0,.45); }
-.street-status-pill button { pointer-events:auto; cursor:pointer; }
-.tour-sv-fallback { position:absolute; inset:0; z-index:4; display:grid; place-items:center; padding:1.5rem; background:rgba(7,19,28,.82); backdrop-filter:blur(8px); }
-.sv-fallback-card { max-width:540px; text-align:center; padding:1.5rem; border:1px solid var(--line); border-radius:18px; background:rgba(12,32,44,.9); }
-.sv-fallback-card h3 { margin:.3rem 0 .6rem; font-size:1.5rem; }
-.sv-fallback-card p { color:var(--muted); font-size:.94rem; line-height:1.55; margin:0 0 1rem; }
-.sv-actions { display:flex; justify-content:center; margin-bottom:1rem; }
-.gmaps-key-form { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
-.gmaps-key-form input { flex:1 1 220px; min-width:0; padding:.6rem .9rem; border:1px solid var(--line); border-radius:999px; background:#07131c; color:var(--text); font:inherit; font-size:.86rem; }
-.modal-embed-box { margin:1rem 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#07131c; }
-.modal-embed-tabs { display:flex; gap:.5rem; padding:.6rem .8rem; border-bottom:1px solid var(--line); background:rgba(4,16,24,.6); }
-.modal-embed-frame { position:relative; height:min(62vh, 480px); }
-.modal-embed-frame:has(.modal-street:not([hidden])) { height:min(70vh, 560px); }
-.modal-sv-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1.2rem; background:rgba(7,19,28,.9); gap:.8rem; }
-.modal-sv-fallback p { margin:0; color:var(--muted); font-size:.88rem; max-width:42ch; }
+.tour-mode-btn.has-true-360:not(.active) { border-color:rgba(228,194,122,.65); color:var(--gold); }
+.tour-embed, .tour-pano, .tour-terrain { position:absolute; inset:0; width:100%; height:100%; border:0; z-index:3; background:#091a24; }
+.modal-embed-frame iframe, .modal-pano, .modal-terrain { width:100%; height:100%; border:0; display:block; }
 
-/* Google Haritalar butonu bölümün en altında */
+/* 3D Arazi Uçuşu (MapLibre GL JS) */
+.terrain-host { position:relative; width:100%; height:100%; overflow:hidden; background:#07151f; }
+.tour-terrain.terrain-host { position:absolute; inset:0; }
+.terrain-host:fullscreen { width:100vw; height:100vh; }
+.terrain-stage { width:100%; height:100%; outline:none; }
+.terrain-stage .maplibregl-canvas { outline:none; }
+.terrain-hud { position:absolute; top:12px; left:12px; z-index:10; max-width:min(74%, 440px); padding:.55rem .85rem; border-radius:14px; background:rgba(7,19,28,.82); border:1px solid rgba(164,214,196,.25); backdrop-filter:blur(10px); pointer-events:none; box-shadow:0 6px 20px rgba(0,0,0,.38); }
+.terrain-hud-badge { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); margin-bottom:.15rem; }
+.terrain-hud-title { display:block; font-size:.92rem; line-height:1.25; color:var(--text); }
+.terrain-hud-coords { display:block; font-size:.73rem; color:var(--muted); margin-top:.15rem; }
+.terrain-status { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:12; max-width:min(90%, 420px); padding:.75rem 1.15rem; border-radius:14px; background:rgba(7,19,28,.92); border:1px solid var(--line); color:var(--text); font-size:.88rem; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+.terrain-toolbar { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); z-index:11; display:flex; flex-wrap:wrap; justify-content:center; gap:.38rem; max-width:calc(100% - 20px); padding:.42rem .55rem; border-radius:999px; background:rgba(7,19,28,.84); border:1px solid rgba(164,214,196,.26); backdrop-filter:blur(10px); box-shadow:0 6px 22px rgba(0,0,0,.45); }
+.terrain-btn { border:1px solid rgba(164,214,196,.24); border-radius:999px; background:rgba(16,43,54,.85); color:var(--text); min-height:34px; min-width:34px; padding:.3rem .65rem; font:inherit; font-size:.8rem; font-weight:500; cursor:pointer; transition:all .16s ease; white-space:nowrap; }
+.terrain-btn:hover { border-color:var(--teal); background:rgba(31,74,88,.95); }
+.terrain-btn:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+.terrain-btn-primary, .terrain-btn.is-active { background:var(--teal); color:var(--ink); border-color:transparent; font-weight:700; }
+.terrain-btn-primary:hover, .terrain-btn.is-active:hover { background:#8ae2c3; }
+.terrain-pin { position:relative; width:26px; height:26px; pointer-events:none; }
+.terrain-pin-core { position:absolute; inset:6px; border-radius:50%; background:var(--gold); border:2.5px solid #041018; box-shadow:0 0 12px rgba(228,194,122,.85); }
+.terrain-pin-pulse { position:absolute; inset:0; border-radius:50%; border:2px solid var(--gold); animation:terrain-pulse 2.2s ease-out infinite; }
+@keyframes terrain-pulse { 0% { transform:scale(.75); opacity:.95; } 100% { transform:scale(2.1); opacity:0; } }
+
+/* Gerçek 360° Küre Turu şeridi ve rozetleri */
+.pano360-strip { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.85rem 1rem; border-bottom:1px solid var(--line); background:linear-gradient(90deg, rgba(228,194,122,.1), rgba(111,211,176,.08)); }
+.pano360-strip-label { font-size:.8rem; font-weight:700; letter-spacing:.04em; color:var(--gold); margin-right:.25rem; }
+.pano360-chip { border:1px solid rgba(228,194,122,.35); border-radius:999px; padding:.38rem .78rem; background:rgba(7,19,28,.65); color:var(--text); font:inherit; font-size:.82rem; cursor:pointer; transition:all .16s ease; }
+.pano360-chip:hover, .pano360-chip.active { background:var(--gold); color:var(--ink); border-color:transparent; font-weight:600; }
+.pano360-banner { position:absolute; top:12px; left:12px; z-index:6; padding:.38rem .75rem; border-radius:999px; background:rgba(7,19,28,.82); border:1px solid rgba(228,194,122,.45); color:var(--gold); font-size:.76rem; font-weight:600; backdrop-filter:blur(8px); pointer-events:none; }
+.card-360-badge { display:inline-block; margin-left:.35rem; padding:.1rem .45rem; border-radius:999px; background:rgba(228,194,122,.18); border:1px solid rgba(228,194,122,.45); color:var(--gold); font-size:.68rem; font-weight:700; vertical-align:middle; }
+
+/* Modal gömülü kutu */
+.modal-embed-box { margin:1rem 0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#07131c; }
+.modal-embed-tabs { display:flex; flex-wrap:wrap; gap:.5rem; padding:.6rem .8rem; border-bottom:1px solid var(--line); background:rgba(4,16,24,.6); }
+.modal-embed-frame { position:relative; height:min(62vh, 480px); }
+.modal-embed-frame:has(.modal-terrain:not([hidden])) { height:min(70vh, 560px); }
+.modal-terrain.terrain-host { position:relative; }
+.modal-embed-frame .terrain-toolbar { border-radius:16px; }
+@media (max-width: 640px) {
+  .terrain-hud { max-width:calc(100% - 24px); padding:.45rem .65rem; }
+  .terrain-toolbar { border-radius:16px; bottom:8px; padding:.35rem; gap:.28rem; }
+  .terrain-btn { font-size:.75rem; padding:.25rem .5rem; min-height:32px; }
+}
+
+/* Bölüm altı aksiyonlar */
 .tour-footer-actions { display:flex; justify-content:center; padding:.2rem 1rem 1.4rem; }
 .tour-footer-actions .map-link { background:var(--gold); color:var(--ink); border-color:transparent; font-weight:600; }

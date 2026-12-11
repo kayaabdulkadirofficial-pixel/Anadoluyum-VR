@@ -10,7 +10,7 @@
     />
     <meta name="referrer" content="origin" />
     <link rel="icon" type="image/png" href="anadoluyum-logo.png?v=1" />
-    <link rel="stylesheet" href="styles.css?v=street-pano-5" />
+    <link rel="stylesheet" href="styles.css?v=terrain3d-1" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -86,6 +86,14 @@
         <label for="home-tour-select">Deneyim ve yer seç</label>
         <select id="home-tour-select">
           <option value="">Bir deneyim veya yer seç</option>
+          <optgroup label="Yerleşik 360° Küre Turları (Sayfa İçi VR)">
+            <option value="#pano360:emirgan" data-provider="local360">İstanbul · Boğaziçi &amp; FSM Köprüsü (2 Nokta 360° Hava)</option>
+            <option value="#pano360:dkmp-milli-5" data-provider="local360">Ankara · Sakarya Meydan Muharebesi Tarihî Millî Parkı (360°)</option>
+            <option value="#pano360:dkmp-milli-38" data-provider="local360">Muğla · Marmaris Kızkumu Koyu (360° Hava)</option>
+            <option value="#pano360:dkmp-tabiat-200" data-provider="local360">İzmir · Sığacık &amp; Ekmeksiz Plajı Yarımadası (360° Hava)</option>
+            <option value="#pano360:il-11" data-provider="local360">Balıkesir · Cunda Adası Sokak, Taş Kahve &amp; Müze (3 Nokta 360°)</option>
+            <option value="#pano360:dkmp-milli-14" data-provider="local360">Balıkesir · Kuşcenneti Millî Parkı Gözlem Kulesi (360°)</option>
+          </optgroup>
           <optgroup label="360° Müze Turu">
             <option value="https://sanalmuze.gov.tr/muzeler/ADANA_MUZESI/" data-tour="26">Adana Arkeoloji Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/ankara-anadolu-medeniyetleri-muzesi/" data-tour="29">Ankara Anadolu Medeniyetleri Müzesi</option>
@@ -156,11 +164,6 @@
           <optgroup label="Doğa ve Parklar · Uydu Görünümü">
             <option value="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=40.6061%2C31.2806&amp;zoom=15&amp;basemap=satellite" data-provider="satellite">Bolu · Abant Gölü</option>
           </optgroup>
-          <optgroup label="Şehir Keşifleri · Sokak Görünümü">
-            <option value="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=42.0258%2C35.1433" data-provider="street">Sinop · Kale çevresi</option>
-            <option value="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=41.245%2C32.6939" data-provider="street">Karabük · Safranbolu eski çarşı</option>
-            <option value="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=40.6536%2C35.8331" data-provider="street">Amasya · Yeşilırmak kıyısı</option>
-          </optgroup>
         </select>
         <p id="home-tour-status" role="status" hidden>Bu rotanın eşleştirilmiş bir turu bulunmuyor. Listeden bir tur seçebilirsin.</p>
         <p id="home-tour-source" hidden><a class="btn primary" target="_blank" rel="noopener">Sanal Müze’de turu aç ↗</a></p>
@@ -168,14 +171,15 @@
 
       <section id="gorsel-tur" class="panel visual-tour-panel">
         <div class="section-head">
-          <p class="eyebrow">Gözlüksüz 360° &amp; harita önizleme</p>
+          <p class="eyebrow">3D Arazi Uçuşu &amp; Gerçek 360° Küre Turları</p>
           <h2>Türkiye destinasyon atlası · 453 rota</h2>
-          <p>Görseller arasında ilerle, Panoramax sokak görünümü veya uydu harita moduna geçerek rotaları yerinde keşfet.</p>
+          <p>453 rotayı 3D uydu ve yükselti modeliyle havadan uçarak keşfet, yerleşik 360° küre turlarına katıl veya uydu haritasına geç.</p>
         </div>
-        <div class="visual-tour" aria-label="Destinasyon görsel ve 360° önizlemesi">
+        <div class="visual-tour" aria-label="Destinasyon 3D arazi uçuşu ve 360° önizlemesi">
+          <div class="pano360-strip" id="pano360-strip" aria-label="Yerleşik 360° küre turları"></div>
           <div class="tour-mode-bar" role="tablist" aria-label="Görünüm modu">
-            <button class="tour-mode-btn active" type="button" data-tour-mode="vr360" role="tab" aria-selected="true">🥽 360° Küresel Panorama (VR)</button>
-            <button class="tour-mode-btn" type="button" data-tour-mode="streetview" role="tab" aria-selected="false">🚶 Sokak görünümü</button>
+            <button class="tour-mode-btn active" type="button" data-tour-mode="terrain3d" role="tab" aria-selected="true">🏔️ 3D Arazi Uçuşu</button>
+            <button class="tour-mode-btn" type="button" data-tour-mode="vr360" role="tab" aria-selected="false">🥽 360° Küre / Fotoğraf</button>
             <button class="tour-mode-btn" type="button" data-tour-mode="photo" role="tab" aria-selected="false">🖼️ Görsel Tur</button>
             <button class="tour-mode-btn" type="button" data-tour-mode="map" role="tab" aria-selected="false">🛰️ Uydu &amp; Konum</button>
           </div>
@@ -190,11 +194,11 @@
               <p class="tour-tip" id="tour-tip"></p>
             </div>
             <div id="tour-pano" class="tour-pano" hidden></div>
-            <div id="tour-street" class="tour-street" hidden></div>
+            <div id="tour-terrain" class="tour-terrain" hidden></div>
             <iframe
               id="tour-embed"
               class="tour-embed"
-              title="Google Maps Uydu ve Harita Gömülü Görünüm"
+              title="Uydu ve Harita Gömülü Görünüm"
               loading="lazy"
               allowfullscreen
               referrerpolicy="strict-origin-when-cross-origin"
@@ -205,11 +209,11 @@
           </div>
           <div class="tour-controls">
             <button class="tour-button" id="tour-prev" type="button" aria-label="Önceki destinasyon">←</button>
-            <button class="tour-button tour-play" id="tour-toggle" type="button" aria-pressed="true">⏸ Duraklat</button>
+            <button class="tour-button tour-play" id="tour-toggle" type="button" aria-pressed="false">▶ Oynat</button>
             <button class="tour-button" id="tour-next" type="button" aria-label="Sonraki destinasyon">Sonraki →</button>
           </div>
           <div class="tour-stops" id="tour-stops" aria-label="Destinasyon seç"></div>
-          <p class="tour-note"><strong>360° keşif:</strong> <em>Sokak görünümü</em> açık kaynaklı Panoramax fotoğraflarını gösterir (Google veya Yandex yok, API anahtarı yok). Haritadaki noktalara tıklayıp yürüyebilirsiniz; her rotada görüntü olmayabilir. <em>360° Küresel Panorama</em> rota fotoğrafını döndürür, <em>Uydu &amp; Konum</em> konumu haritada gösterir.</p>
+          <p class="tour-note"><strong>3D &amp; 360° keşif:</strong> <em>3D Arazi Uçuşu</em>, 81 ildeki 453 rotanın tamamında açık kaynaklı MapLibre 3D yükselti ve uydu modeliyle havadan 360° uçuş sunar (API anahtarsız). <em>360° Küre Turu</em> yerleşik 360° panoramalarda etrafa tam küre bakışı ve nokta geçişlerini açar; diğer rotalarda yüksek çözünürlüklü fotoğraf inceleme moduna geçer.</p>
         </div>
       </section>
 
@@ -439,20 +443,20 @@
         <p id="d-tip" class="tip"></p>
         <div class="modal-embed-box">
           <div class="modal-embed-tabs" role="tablist" aria-label="Rota harita görünümü">
-            <button class="tour-mode-btn active" type="button" data-modal-mode="vr360">🥽 360° Küresel Panorama (VR)</button>
-            <button class="tour-mode-btn" type="button" data-modal-mode="streetview">🚶 Sokak görünümü</button>
-            <button class="tour-mode-btn" type="button" data-modal-mode="map">🛰️ Uydu &amp; Konum</button>
+            <button class="tour-mode-btn active" type="button" data-modal-mode="terrain3d" role="tab" aria-selected="true">🏔️ 3D Arazi Uçuşu</button>
+            <button class="tour-mode-btn" type="button" data-modal-mode="vr360" role="tab" aria-selected="false">🥽 360° Küre / Fotoğraf</button>
+            <button class="tour-mode-btn" type="button" data-modal-mode="map" role="tab" aria-selected="false">🛰️ Uydu &amp; Konum</button>
           </div>
           <div class="modal-embed-frame">
             <iframe
               id="d-embed"
-              title="Rota Google Maps Gömülü Görünümü"
+              title="Rota Uydu ve Harita Gömülü Görünümü"
               loading="lazy"
               allowfullscreen
               referrerpolicy="strict-origin-when-cross-origin"
             ></iframe>
             <div id="d-pano" class="modal-pano" hidden></div>
-            <div id="d-street" class="modal-street" hidden></div>
+            <div id="d-terrain" class="modal-terrain" hidden></div>
           </div>
         </div>
         <p><a id="d-source" target="_blank" rel="noopener noreferrer" hidden>Resmî kaynak ↗</a></p>
@@ -464,13 +468,14 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-    <script src="data.js?v=activities-453"></script>
-    <script src="app.js?v=media-1"></script>
+    <script src="data.js?v=terrain3d-1"></script>
+    <script src="terrain-3d.js?v=terrain3d-1"></script>
+    <script src="app.js?v=terrain3d-1"></script>
     <script src="photo-credits.js?v=vr-clean-10"></script>
     <script src="atlas-selector.js?v=vr-clean-10"></script>
-    <script src="route-photo-viewer.js?v=3"></script>
+    <script src="route-photo-viewer.js?v=terrain3d-1"></script>
     <script src="content-translations.js?v=activities-453"></script>
-    <script src="site-language.js?v=activities-453"></script>
+    <script src="site-language.js?v=terrain3d-1"></script>
     <script>
       (() => {
         const gallery = document.getElementById("home-photos");
@@ -513,16 +518,29 @@
             link.removeAttribute("href");
             return;
           }
+          if (choice.dataset.provider === "local360" && choice.value.startsWith("#pano360:")) {
+            const routeId = choice.value.slice("#pano360:".length);
+            link.textContent = "🥽 Sayfa içi 360° Küre Turunu Aç ↓";
+            link.href = "#gorsel-tur";
+            link.removeAttribute("target");
+            link.onclick = (e) => {
+              e.preventDefault();
+              window.anadoluyumOpen360?.(routeId);
+            };
+            return;
+          }
+          link.target = "_blank";
+          link.onclick = null;
           const actionLabels = {
             panorama: "360Cities’te panoramayı aç ↗",
-            street: "Google Haritalar’da sokak görünümünü aç ↗",
-            satellite: "Google Haritalar’da uydu görünümünü aç ↗"
+            satellite: "Haritada uydu görünümünü aç ↗"
           };
           link.textContent = actionLabels[choice.dataset.provider] || "Sanal Müze’de turu aç ↗";
           link.href = choice.value;
         }
         function selectRouteTour(route) {
-          const option = Array.from(select.options).find(option => option.dataset.tour === String(routeTours[route]));
+          const localOpt = Array.from(select.options).find(option => option.value === "#pano360:" + route);
+          const option = localOpt || Array.from(select.options).find(option => option.dataset.tour === String(routeTours[route]));
           select.value = option?.value || "";
           status.hidden = Boolean(option) || !route;
           showTour();
@@ -530,14 +548,21 @@
         select.addEventListener("change", () => {
           status.hidden = true;
           showTour();
+          const choice = select.selectedOptions[0];
+          if (choice?.dataset.provider === "local360" && choice.value.startsWith("#pano360:")) {
+            window.anadoluyumOpen360?.(choice.value.slice("#pano360:".length));
+          }
         });
         for (const id of ["tour-gallery", "d-gallery"]) {
           document.getElementById(id).addEventListener("click", event => {
             event.preventDefault();
             const link = new URL(event.currentTarget.href);
+            const routeId = link.searchParams.get("rota");
             const detail = document.getElementById("detail");
             if (detail.open) detail.close();
-            selectRouteTour(link.searchParams.get("rota"));
+            const item = (window.ACTIVITIES || []).find(a => a.id === routeId);
+            if (item?.pano360 && window.anadoluyumOpen360?.(routeId)) return;
+            selectRouteTour(routeId);
             location.hash = "sanal-turlar";
             document.getElementById("home-tour-title").focus();
           });

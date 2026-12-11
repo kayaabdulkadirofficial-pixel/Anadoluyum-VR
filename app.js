@@ -18,174 +18,15 @@ if (cityCount) cityCount.textContent = new Set(window.ACTIVITIES.map(item => ite
 const categoryCount = document.getElementById("category-count");
 if (categoryCount) categoryCount.textContent = new Set(window.ACTIVITIES.map(item => item.category)).size;
 chips.forEach(chip => {
- const key = chip.dataset.filter;
- const count = key === "all" ? window.ACTIVITIES.length : window.ACTIVITIES.filter(item => item.category === key).length;
- const label = chip.textContent.replace(/\s*\(\d+\)\s*$/, "").trim();
- chip.textContent = label + " (" + count + ")";
+  const key = chip.dataset.filter;
+  const count = key === "all" ? window.ACTIVITIES.length : window.ACTIVITIES.filter(item => item.category === key).length;
+  const label = chip.textContent.replace(/\s*\(\d+\)\s*$/, "").trim();
+  chip.textContent = label + " (" + count + ")";
 });
 
-
-function getGoogleMapsApiKey() {
-  return "";
-}
-
 function mapsSearchUrl(item) {
- const query = encodeURIComponent(`${item.place || item.title}, ${item.city}, Türkiye`);
- return `https://www.google.com/maps/search/?api=1&query=${query}`;
-}
-
-let panoramaxSdkPromise = null;
-function ensurePanoramaxViewer() {
-  if (window.customElements?.get("pnx-viewer")) return Promise.resolve();
-  if (panoramaxSdkPromise) return panoramaxSdkPromise;
-  panoramaxSdkPromise = new Promise((resolve, reject) => {
-    const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/@panoramax/web-viewer@5.3.1/build/cjs/index.js";
-    s.async = true;
-    const fail = () => {
-      clearTimeout(timer);
-      s.remove();
-      reject(new Error("Panoramax görüntüleyici yüklenemedi"));
-    };
-    const timer = setTimeout(fail, 15000);
-    s.onload = () => {
-      if (!window.customElements?.get("pnx-viewer")) return fail();
-      clearTimeout(timer);
-      resolve();
-    };
-    s.onerror = fail;
-    document.head.appendChild(s);
-  });
-  panoramaxSdkPromise = panoramaxSdkPromise.catch(error => { panoramaxSdkPromise = null; throw error; });
-  return panoramaxSdkPromise;
-}
-
-function panoramaxEmbedUrl(item) {
-  if (item && item.panoramaxPicId) {
-    return `https://api.panoramax.xyz/?focus=pic&pic=${encodeURIComponent(item.panoramaxPicId)}`;
-  }
-  if (item && item.lat != null && item.lng != null) {
-    return `https://api.panoramax.xyz/?focus=map&map=15/${item.lat}/${item.lng}`;
-  }
-  return "https://api.panoramax.xyz/?focus=map&map=6/39.2/35.2";
-}
-
-async function findNearestPanoramax(item) {
-  if (item.lat == null || item.lng == null || item.panoramaxPicId) return;
-  const lat = Number(item.lat), lng = Number(item.lng);
-  const response = await fetch(`https://api.panoramax.xyz/api/search?place_position=${lng},${lat}&place_distance=0-2500&limit=100`, {signal: AbortSignal.timeout(12000)});
-  if (!response.ok) throw new Error("Panoramax araması başarısız");
-  const data = await response.json();
-  let closest = 2500;
-  for (const feature of data.features) {
-    const coords = feature.geometry?.coordinates;
-    if (!feature.id || !coords?.every(Number.isFinite)) continue;
-    const metres = 111320 * Math.hypot(coords[1]-lat, (coords[0]-lng)*Math.cos(lat*Math.PI/180));
-    if (metres <= closest) {
-      closest = metres;
-      item.panoramaxPicId = feature.id;
-      item.panoramaxSeqId = feature.collection;
-    }
-  }
-}
-
-function getOrCreatePnxStatus(container) {
-  let pill = container.querySelector(".street-status-pill");
-  if (!pill) {
-    pill = document.createElement("div");
-    pill.className = "street-status-pill";
-    pill.hidden = true;
-    container.appendChild(pill);
-  }
-  return pill;
-}
-
-function clearPanoramax(container) {
-  if (!container) return;
-  container._request = null;
-  container._pnxViewer?.remove();
-  container._pnxViewer = null;
-  container.hidden = true;
-}
-
-async function createPnxViewer(container, initialItem) {
-  const viewer = document.createElement("pnx-viewer");
-  viewer.setAttribute("endpoint", "https://api.panoramax.xyz/api");
-  viewer.setAttribute("url-state", "false");
-  viewer.setAttribute("lang", document.documentElement.lang || "tr");
-  if (initialItem?.panoramaxPicId) {
-    if (initialItem.panoramaxSeqId) viewer.setAttribute("sequence", initialItem.panoramaxSeqId);
-    viewer.setAttribute("picture", initialItem.panoramaxPicId);
-    viewer.setAttribute("focus", "pic");
-  } else if (initialItem?.lat != null && initialItem?.lng != null) {
-    viewer.setAttribute("focus", "map");
-    viewer.setAttribute("map-options", JSON.stringify({ center: [Number(initialItem.lng), Number(initialItem.lat)], zoom: 11 }));
-  }
-  container.prepend(viewer);
-  container._pnxViewer = viewer;
-  let timer;
-  try {
-    await Promise.race([
-      viewer.onceReady(),
-      new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error("Panoramax zaman aşımı")), 20000);
-      })
-    ]);
-  } finally {
-    clearTimeout(timer);
-  }
-  return viewer;
-}
-
-async function loadPanoramaxViewer(item, container, isStillActive) {
-  if (!item || !container) return;
-  clearPanoramax(container);
-  container.hidden = false;
-  const request = Symbol();
-  container._request = request;
-  const active = () => container._request === request && isStillActive();
-  const pill = getOrCreatePnxStatus(container);
-  pill.textContent = `🚶 ${item.city} · ${item.title} için sokak görünümü yükleniyor…`;
-  pill.hidden = false;
-  try {
-    if (item.lat == null || item.lng == null) {
-      pill.textContent = "Bu rotanın sokak görünümü için konumu eksik.";
-      return;
-    }
-    await findNearestPanoramax(item);
-    if (!active()) return;
-    await ensurePanoramaxViewer();
-    if (!active()) return;
-
-    const viewer = await createPnxViewer(container, item);
-    if (!active()) return;
-    if (item.panoramaxPicId) {
-      pill.hidden = true;
-    } else {
-      pill.textContent = `📍 ${item.city} · ${item.title}: Yakında sokak fotoğrafı yok — haritadaki renkli noktalara tıklayabilirsiniz.`;
-      pill.hidden = false;
-    }
-    requestAnimationFrame(() => {
-      try { viewer.resize?.(); viewer.map?.resize?.(); } catch {}
-    });
-  } catch {
-    if (!active()) return;
-    container._pnxViewer?.remove();
-    container._pnxViewer = null;
-    pill.textContent = "Sokak görünümü yüklenemedi. ";
-    const retry = document.createElement("button");
-    retry.type = "button";
-    retry.textContent = "Tekrar dene";
-    retry.addEventListener("click", () => {
-      if (active()) loadPanoramaxViewer(item, container, isStillActive);
-    }, { once: true });
-    pill.append(retry);
-    pill.hidden = false;
-  }
-}
-
-function streetViewDirectUrl(item) {
-  return panoramaxEmbedUrl(item);
+  const query = encodeURIComponent(`${item.place || item.title}, ${item.city}, Türkiye`);
+  return `https://www.google.com/maps/search/?api=1&query=${query}`;
 }
 
 function buildEmbedUrl(item) {
@@ -194,12 +35,150 @@ function buildEmbedUrl(item) {
   return `https://maps.google.com/maps?q=${q}&t=k&z=15&ie=UTF8&iwloc=&output=embed`;
 }
 
+function syncVrButton(button, item) {
+  if (!button || !item) return;
+  const hasSphere = Boolean(item.pano360 || item.pano360Scenes);
+  button.classList.toggle("has-true-360", hasSphere);
+  if (hasSphere) {
+    button.textContent = "🥽 360° Küre Turu";
+    button.setAttribute("aria-label", "Gerçek 360° küre turunu aç");
+  } else {
+    button.textContent = "🖼️ Fotoğrafı incele";
+    button.setAttribute("aria-label", "Rota fotoğrafını büyüt ve incele");
+  }
+}
+
+function buildPannellumSceneConfig(item) {
+  const spec = item.pano360Scenes;
+  if (spec && spec.scenes) {
+    const scenes = {};
+    for (const [key, sc] of Object.entries(spec.scenes)) {
+      scenes[key] = {
+        type: "equirectangular",
+        panorama: sc.panorama,
+        title: sc.title || item.title,
+        author: `Anadoluyum VR · ${item.pano360Credit || item.city} (${item.pano360License || "CC"})`,
+        haov: 360,
+        vaov: 180,
+        yaw: sc.yaw ?? 0,
+        pitch: sc.pitch ?? 0,
+        hfov: sc.hfov ?? 100,
+        minHfov: 45,
+        maxHfov: 120,
+        hotSpots: (sc.hotSpots || []).map(h => ({ ...h }))
+      };
+    }
+    return {
+      default: {
+        firstScene: spec.firstScene,
+        autoLoad: true,
+        autoRotate: -2,
+        autoRotateInactivityDelay: 6000,
+        compass: true,
+        showFullscreenCtrl: true,
+        showZoomCtrl: true,
+        sceneFadeDuration: 650,
+        crossOrigin: "anonymous"
+      },
+      scenes
+    };
+  }
+  return {
+    type: "equirectangular",
+    panorama: item.pano360,
+    crossOrigin: "anonymous",
+    autoLoad: true,
+    autoRotate: -2,
+    haov: 360,
+    vaov: 180,
+    hfov: 100,
+    minHfov: 45,
+    maxHfov: 120,
+    compass: true,
+    showFullscreenCtrl: true,
+    title: item.title,
+    author: `Anadoluyum VR · ${item.pano360Credit || item.city} (${item.pano360License || "CC"})`
+  };
+}
+
+function mountVr360OrPhoto(containerId, item, onSwitchToTerrain) {
+  const pano = document.getElementById(containerId);
+  if (!pano || !item) return null;
+  const isTour = containerId === "tour-pano";
+  const captionId = isTour ? "alagok-atlas-photo-caption" : "alagok-photo-caption";
+  document.getElementById(captionId)?.remove();
+  pano.replaceChildren();
+  pano.hidden = false;
+
+  if ((item.pano360Scenes || item.pano360) && window.pannellum) {
+    const viewer = window.pannellum.viewer(containerId, buildPannellumSceneConfig(item));
+    const sceneCount = item.pano360Scenes?.scenes ? Object.keys(item.pano360Scenes.scenes).length : 1;
+    const banner = document.createElement("div");
+    banner.className = "pano360-banner";
+    banner.textContent = sceneCount > 1
+      ? `🥽 Gerçek 360° Küre Turu · ${sceneCount} nokta (oklara tıkla ve sürükle)`
+      : "🥽 Gerçek 360° Küre Turu · Sürükleyerek 360° keşfet";
+    pano.appendChild(banner);
+    if (item.pano360Source) {
+      const cap = document.createElement("div");
+      cap.id = captionId;
+      cap.className = "alagok-photo-caption";
+      const strong = document.createElement("strong");
+      strong.textContent = `360° Küre: ${item.pano360Credit || item.city} · ${item.pano360License || "CC"} · `;
+      const a = document.createElement("a");
+      a.href = item.pano360Source;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "Orijinal 360° kaynak ↗";
+      cap.append(strong, a);
+      pano.parentElement.after(cap);
+    }
+    return viewer;
+  }
+
+  if (item.image && window.pannellum) {
+    return window.pannellum.viewer(containerId, {
+      type: "equirectangular",
+      panorama: item.image,
+      crossOrigin: "anonymous",
+      autoLoad: true,
+      autoRotate: -2,
+      haov: 180,
+      vaov: 85,
+      minYaw: -55,
+      maxYaw: 55,
+      minPitch: -25,
+      maxPitch: 25,
+      hfov: 70,
+      title: item.title,
+      author: `Anadoluyum VR · ${item.city}`
+    });
+  }
+
+  const box = document.createElement("div");
+  box.style.cssText = "display:grid;place-items:center;height:100%;padding:1.5rem;text-align:center;color:#d6e7e2;background:#081922";
+  const inner = document.createElement("div");
+  inner.style.maxWidth = "44ch";
+  const p = document.createElement("p");
+  p.style.margin = "0 0 1rem";
+  p.textContent = `${item.city} · ${item.title} için henüz ayrı bir fotoğraf eklenmedi. Bu rotayı 3D Arazi Uçuşu ile havadan keşfedebilirsin.`;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn primary";
+  btn.textContent = "🏔️ 3D Arazi Uçuşu'nu Aç";
+  btn.addEventListener("click", () => onSwitchToTerrain?.());
+  inner.append(p, btn);
+  box.append(inner);
+  pano.append(box);
+  return { destroy() { pano.replaceChildren(); } };
+}
+
 function matches(item, q) {
- const hay = normalize([item.title,item.place,item.city,...(item.cities || []),item.tag,item.body,item.category === "milli" ? "milli millî park parkı parkları" : item.category === "tabiat" ? "tabiat park parkı parkları" : ""].join(" "));
- const words = q.split(/\s+/).filter(Boolean);
- return (filter === "all" || item.category === filter) &&
- (!citySelect.value || item.city === citySelect.value || item.cities?.includes(citySelect.value)) &&
- words.every(word => hay.includes(word));
+  const hay = normalize([item.title, item.place, item.city, ...(item.cities || []), item.tag, item.body, item.category === "milli" ? "milli millî park parkı parkları" : item.category === "tabiat" ? "tabiat park parkı parkları" : "", item.pano360 ? "360 vr küre panorama" : ""].join(" "));
+  const words = q.split(/\s+/).filter(Boolean);
+  return (filter === "all" || item.category === filter) &&
+    (!citySelect.value || item.city === citySelect.value || item.cities?.includes(citySelect.value)) &&
+    words.every(word => hay.includes(word));
 }
 
 function render() {
@@ -222,7 +201,7 @@ function render() {
       <button class="card" data-id="${item.id}">
         ${item.image ? `<img class="card-img" src="${item.image}" alt="${item.imageAlt || item.title}" loading="lazy" />` : `<div class="route-cover" aria-hidden="true"><span>${item.icon || categoryIcons[item.category] || "✦"}</span><small>${item.city} · ${item.tag}</small></div>`}
         <div class="card-body">
-          <p class="tag"><span class="activity-icon" aria-hidden="true">${item.icon || categoryIcons[item.category] || "✦"}</span> ${item.tag} &middot; ${item.city}</p>
+          <p class="tag"><span class="activity-icon" aria-hidden="true">${item.icon || categoryIcons[item.category] || "✦"}</span> ${item.tag} &middot; ${item.city}${item.pano360 ? '<span class="card-360-badge">360° VR</span>' : ""}</p>
           <h3>${item.title}</h3>
           <p class="card-duration">${item.duration}</p>
         </div>
@@ -235,7 +214,7 @@ function render() {
     document.getElementById("routes-list-count").textContent = `Toplam ${window.ACTIVITIES.length} rotadan ${items.length} rota listeleniyor.`;
     routesList.innerHTML = items.length ? items.map(item => `
       <article>
-        <p class="tag">${item.tag} · ${(item.cities || [item.city]).join(", ")}</p>
+        <p class="tag">${item.tag} · ${(item.cities || [item.city]).join(", ")}${item.pano360 ? ' <span class="card-360-badge">360° VR</span>' : ""}</p>
         <h3>${item.title}</h3>
         <p>${item.body}</p>
         <p>${item.duration}</p>
@@ -249,7 +228,7 @@ function render() {
     else if (["arkeoloji","muze","inanc","kultur"].includes(item.category)) steps = [place + " için ziyaret saati, bilet ve kapalı gün bilgisini doğrula.", "Mekânı ve kültürel mirası kendi akışında keşfet.", "Fotoğraf ve ziyaret kurallarına uy."];
     else if (["magara","selale"].includes(item.category)) steps = ["Mevsim, hava ve alanın ziyarete açık olup olmadığını kontrol et.", place + " çevresindeki işaretli ziyaret güzergâhını takip et.", "Zemin ve hava koşullarına uygun giysi ve ayakkabı seç."];
     else steps = [place + " için ulaşım ve hava durumunu yola çıkmadan kontrol et.", "Ziyaret alanında keşif ve manzara molası ver.", "Dönüş saatini ve ulaşım planını önceden belirle."];
-    return '<article class="route-detail">' + (item.image ? '<img src="' + item.image + '" alt="' + (item.imageAlt || place) + '" loading="lazy">' : '<div class="route-cover"><span>' + (item.icon || "🌿") + '</span><small>Fotoğraf henüz eklenmedi</small></div>') + '<div class="route-detail-content"><p class="tag">' + (item.icon || "✦") + ' ' + item.tag + ' · ' + item.city + '</p><h3>' + item.title + '</h3><p>' + item.body + '</p><div class="route-facts"><span>⏱ ' + item.duration + '</span><span>📍 ' + place + '</span></div><h4>Gezi akışı</h4><ol>' + steps.map(step=>'<li>'+step+'</li>').join("") + '</ol><p class="tip">' + (item.tip || "Ziyaret öncesi açılış saatlerini, ulaşımı ve alan kurallarını doğrulayın.") + '</p>' + (item.source ? '<div class="map-links"><a href="' + item.source + '" target="_blank" rel="noopener noreferrer">Kaynak ↗</a></div>' : '') + '</div></article>';
+    return '<article class="route-detail">' + (item.image ? '<img src="' + item.image + '" alt="' + (item.imageAlt || place) + '" loading="lazy">' : '<div class="route-cover"><span>' + (item.icon || "🌿") + '</span><small>Fotoğraf henüz eklenmedi</small></div>') + '<div class="route-detail-content"><p class="tag">' + (item.icon || "✦") + ' ' + item.tag + ' · ' + item.city + '</p><h3>' + item.title + '</h3><p>' + item.body + '</p><div class="route-facts"><span>⏱ ' + item.duration + '</span><span>📍 ' + place + '</span></div><h4>Gezi akışı</h4><ol>' + steps.map(step => '<li>' + step + '</li>').join("") + '</ol><p class="tip">' + (item.tip || "Ziyaret öncesi açılış saatlerini, ulaşımı ve alan kurallarını doğrulayın.") + '</p>' + (item.source ? '<div class="map-links"><a href="' + item.source + '" target="_blank" rel="noopener noreferrer">Kaynak ↗</a></div>' : '') + '</div></article>';
   }).join("");
   if (!items.length) {
     grid.innerHTML = city && !cityTotal
@@ -259,7 +238,7 @@ function render() {
 }
 
 let currentModalItem = null;
-let currentModalMode = "vr360";
+let currentModalMode = "terrain3d";
 let modalPanoViewer = null;
 
 function destroyModalPano() {
@@ -267,66 +246,64 @@ function destroyModalPano() {
     try { modalPanoViewer.destroy(); } catch {}
     modalPanoViewer = null;
   }
-  const modalStreet = document.getElementById("d-street");
-  clearPanoramax(modalStreet);
+  document.getElementById("alagok-photo-caption")?.remove();
+}
+
+function hideModalTerrain() {
+  const modalTerrain = document.getElementById("d-terrain");
+  window.AnadoluyumTerrain?.hide(modalTerrain);
+}
+
+function setModalMode(mode) {
+  currentModalMode = mode;
+  document.querySelectorAll("[data-modal-mode]").forEach((b) => {
+    const active = b.dataset.modalMode === mode;
+    b.classList.toggle("active", active);
+    b.setAttribute("aria-selected", String(active));
+  });
+  updateModalEmbed();
 }
 
 function updateModalEmbed() {
   if (!currentModalItem) return;
   const iframe = document.getElementById("d-embed");
   const pano = document.getElementById("d-pano");
-  const modalStreet = document.getElementById("d-street");
+  const modalTerrain = document.getElementById("d-terrain");
   if (!iframe || !pano) return;
 
-  if (currentModalMode === "vr360" && window.pannellum && currentModalItem.image) {
+  const modalVrBtn = document.querySelector('[data-modal-mode="vr360"]');
+  syncVrButton(modalVrBtn, currentModalItem);
+
+  if (currentModalMode === "vr360") {
     iframe.hidden = true;
     iframe.removeAttribute("src");
-    if (modalStreet) modalStreet.hidden = true;
-    pano.hidden = false;
+    hideModalTerrain();
     destroyModalPano();
-    modalPanoViewer = window.pannellum.viewer("d-pano", {
-      type: "equirectangular",
-      panorama: currentModalItem.image,
-      crossOrigin: "anonymous",
-      autoLoad: true,
-      autoRotate: -2,
-      haov: 180,
-      vaov: 85,
-      minYaw: -55,
-      maxYaw: 55,
-      minPitch: -25,
-      maxPitch: 25,
-      hfov: 70,
-      title: currentModalItem.title,
-      author: `Anadoluyum VR · ${currentModalItem.city}`
-    });
+    modalPanoViewer = mountVr360OrPhoto("d-pano", currentModalItem, () => setModalMode("terrain3d"));
     return;
   }
 
   destroyModalPano();
   pano.hidden = true;
-  if (currentModalMode === "streetview" && modalStreet) {
+
+  if (currentModalMode === "terrain3d" && modalTerrain) {
     iframe.hidden = true;
     iframe.removeAttribute("src");
-    const itemSnap = currentModalItem;
-    loadPanoramaxViewer(itemSnap, modalStreet, () => currentModalItem === itemSnap && currentModalMode === "streetview");
+    window.AnadoluyumTerrain?.show(modalTerrain, currentModalItem);
     return;
   }
-  const url = buildEmbedUrl(currentModalItem, "map");
+
+  hideModalTerrain();
+  const url = buildEmbedUrl(currentModalItem);
   if (url) {
     iframe.src = url;
     iframe.hidden = false;
-    iframe.title = "Rota Google Maps Gömülü Görünümü";
+    iframe.title = "Rota Uydu ve Harita Gömülü Görünümü";
   }
 }
 
 document.querySelectorAll("[data-modal-mode]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("[data-modal-mode]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentModalMode = btn.dataset.modalMode;
-    updateModalEmbed();
-  });
+  btn.addEventListener("click", () => setModalMode(btn.dataset.modalMode));
 });
 
 function openDetail(id) {
@@ -339,8 +316,6 @@ function openDetail(id) {
   document.getElementById("d-meta").textContent = item.duration;
   document.getElementById("d-body").textContent = item.body;
   document.getElementById("d-tip").textContent = `\u0130pucu: ${item.tip}`;
-  const svMapEl = document.getElementById("d-streetview-map");
-  if (svMapEl) svMapEl.href = streetViewDirectUrl(item);
   const gMapEl = document.getElementById("d-google-map");
   if (gMapEl) gMapEl.href = mapsSearchUrl(item);
   const sourceLink = document.getElementById("d-source");
@@ -349,8 +324,11 @@ function openDetail(id) {
     sourceLink.href = item.source;
     sourceLink.textContent = (item.sourceLabel || "Resmî kaynak") + " ↗";
   } else sourceLink.removeAttribute("href");
-  updateModalEmbed();
+
+  const defaultMode = item.pano360 ? "vr360" : "terrain3d";
   dialog.showModal();
+  setModalMode(defaultMode);
+  requestAnimationFrame(() => window.AnadoluyumTerrain?.resize(document.getElementById("d-terrain")));
 }
 
 chips.forEach((chip) => {
@@ -365,9 +343,9 @@ chips.forEach((chip) => {
 });
 
 search.addEventListener("input", () => {
- filter = "all";
- chips.forEach(c => { const active = c.dataset.filter === "all"; c.classList.toggle("active", active); c.setAttribute("aria-pressed", String(active)); });
- render();
+  filter = "all";
+  chips.forEach(c => { const active = c.dataset.filter === "all"; c.classList.toggle("active", active); c.setAttribute("aria-pressed", String(active)); });
+  render();
 });
 document.getElementById("search-form")?.addEventListener("submit", event => { event.preventDefault(); render(); document.getElementById("result-count").scrollIntoView({block:"nearest"}); });
 citySelect.addEventListener("change", render);
@@ -388,14 +366,16 @@ dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
 });
 
-dialog.addEventListener("close", destroyModalPano);
+dialog.addEventListener("close", () => {
+  destroyModalPano();
+  hideModalTerrain();
+});
 
 document.querySelector(".close").addEventListener("click", () => dialog.close());
 
 render();
 
-
-// Lightweight photo tour preview + Keyless 360° Pannellum VR & Google Maps Satellite Embed
+// ── Türkiye Destinasyon Atlası: 3D Arazi Uçuşu + Gerçek 360° Küre Turları ──
 const tourScene = document.getElementById("tour-scene");
 if (tourScene) {
   const tourSlides = window.ACTIVITIES;
@@ -403,89 +383,91 @@ if (tourScene) {
   const tourStops = document.getElementById("tour-stops");
   const tourEmbed = document.getElementById("tour-embed");
   const tourPano = document.getElementById("tour-pano");
-  const tourStreet = document.getElementById("tour-street");
-  const tourSvLink = document.getElementById("tour-sv-link");
+  const tourTerrain = document.getElementById("tour-terrain");
+  const panoStrip = document.getElementById("pano360-strip");
   const modeButtons = document.querySelectorAll("[data-tour-mode]");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const tourVrBtn = document.querySelector('[data-tour-mode="vr360"]');
   let tourIndex = 0;
   let tourTimer = null;
   let tourPlaying = false;
-  let tourMode = "vr360";
+  let tourMode = "terrain3d";
   let tourPanoViewer = null;
+  let terrainUnlocked = false;
 
   function destroyTourPano() {
     if (tourPanoViewer) {
       try { tourPanoViewer.destroy(); } catch {}
       tourPanoViewer = null;
     }
+    document.getElementById("alagok-atlas-photo-caption")?.remove();
   }
 
-  function clearTourStreet() {
-    clearPanoramax(tourStreet);
+  function hideTourTerrain() {
+    window.AnadoluyumTerrain?.hide(tourTerrain);
+  }
+
+  function syncPanoStrip(activeId) {
+    if (!panoStrip) return;
+    panoStrip.querySelectorAll(".pano360-chip").forEach((chip) => {
+      const active = chip.dataset.routeId === activeId && tourMode === "vr360";
+      chip.classList.toggle("active", active);
+      chip.setAttribute("aria-pressed", String(active));
+    });
   }
 
   function updateTourModeView(item) {
     if (!item) return;
-    const svUrl = streetViewDirectUrl(item);
-    if (tourSvLink) tourSvLink.href = svUrl;
+    syncVrButton(tourVrBtn, item);
+    syncPanoStrip(item.id);
 
     if (tourMode === "photo") {
       destroyTourPano();
-      clearTourStreet();
+      hideTourTerrain();
       if (tourPano) tourPano.hidden = true;
       if (tourEmbed) { tourEmbed.hidden = true; tourEmbed.removeAttribute("src"); }
       return;
     }
 
-    if (tourMode === "vr360" && window.pannellum && tourPano && item.image) {
-      clearTourStreet();
+    if (tourMode === "vr360" && tourPano) {
+      hideTourTerrain();
       if (tourEmbed) { tourEmbed.hidden = true; tourEmbed.removeAttribute("src"); }
-      tourPano.hidden = false;
       destroyTourPano();
-      tourPanoViewer = window.pannellum.viewer("tour-pano", {
-        type: "equirectangular",
-        panorama: item.image,
-        crossOrigin: "anonymous",
-        autoLoad: true,
-        autoRotate: -2,
-        haov: 180,
-        vaov: 85,
-        minYaw: -55,
-        maxYaw: 55,
-        minPitch: -25,
-        maxPitch: 25,
-        hfov: 70,
-        title: item.title,
-        author: `Anadoluyum VR · ${item.city}`
-      });
+      tourPanoViewer = mountVr360OrPhoto("tour-pano", item, () => setTourMode("terrain3d"));
       return;
     }
 
     destroyTourPano();
     if (tourPano) tourPano.hidden = true;
-    if (tourMode === "streetview" && tourStreet) {
+
+    if (tourMode === "terrain3d" && tourTerrain) {
       if (tourEmbed) { tourEmbed.hidden = true; tourEmbed.removeAttribute("src"); }
-      loadPanoramaxViewer(item, tourStreet, () => tourSlides[tourIndex] === item && tourMode === "streetview");
+      if (terrainUnlocked) {
+        window.AnadoluyumTerrain?.show(tourTerrain, item);
+      } else {
+        tourTerrain.hidden = false;
+      }
       return;
     }
-    clearTourStreet();
-    const embedUrl = buildEmbedUrl(item, "map");
+
+    hideTourTerrain();
+    const embedUrl = buildEmbedUrl(item);
     if (embedUrl && tourEmbed) {
       tourEmbed.src = embedUrl;
       tourEmbed.hidden = false;
-      tourEmbed.title = "Google Maps Uydu ve Harita Gömülü Görünüm";
+      tourEmbed.title = "Uydu ve Harita Gömülü Görünüm";
     }
   }
 
   function setTourMode(mode) {
     tourMode = mode;
+    if (mode === "terrain3d") terrainUnlocked = true;
     modeButtons.forEach((btn) => {
       const active = btn.dataset.tourMode === mode;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", String(active));
     });
     if (tourScene) {
-      tourScene.classList.remove("tour-mode-photo", "tour-mode-streetview", "tour-mode-vr360", "tour-mode-map");
+      tourScene.classList.remove("tour-mode-photo", "tour-mode-terrain3d", "tour-mode-vr360", "tour-mode-map");
       tourScene.classList.add(`tour-mode-${mode}`);
     }
     if (mode !== "photo" && tourPlaying) setTourPlaying(false);
@@ -529,24 +511,98 @@ if (tourScene) {
     tourTimer = playing ? window.setInterval(() => showTourSlide(tourIndex + 1), 8000) : null;
   }
 
+  // Build quick-launch strip for all unique self-hosted 360° spherical tours
+  if (panoStrip) {
+    const seenPanos = new Set();
+    const sphereRoutes = tourSlides
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => {
+        if (!item.pano360 || seenPanos.has(item.pano360)) return false;
+        seenPanos.add(item.pano360);
+        return true;
+      });
+    const label = document.createElement("span");
+    label.className = "pano360-strip-label";
+    label.textContent = "🥽 Gerçek 360° Küre Turları:";
+    panoStrip.appendChild(label);
+    for (const { item, idx } of sphereRoutes) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "pano360-chip";
+      chip.dataset.routeId = item.id;
+      chip.setAttribute("aria-pressed", "false");
+      chip.textContent = `${item.city} · ${item.pano360Label || item.title}`;
+      chip.addEventListener("click", () => {
+        setTourPlaying(false);
+        tourMode = "vr360";
+        modeButtons.forEach((btn) => {
+          const active = btn.dataset.tourMode === "vr360";
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        tourScene.classList.remove("tour-mode-photo", "tour-mode-terrain3d", "tour-mode-vr360", "tour-mode-map");
+        tourScene.classList.add("tour-mode-vr360");
+        showTourSlide(idx);
+      });
+      panoStrip.appendChild(chip);
+    }
+  }
+
+  window.anadoluyumOpen360 = (routeId) => {
+    const idx = tourSlides.findIndex(item => item.id === routeId);
+    if (idx < 0) return false;
+    setTourPlaying(false);
+    tourMode = "vr360";
+    modeButtons.forEach((btn) => {
+      const active = btn.dataset.tourMode === "vr360";
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    tourScene.classList.remove("tour-mode-photo", "tour-mode-terrain3d", "tour-mode-vr360", "tour-mode-map");
+    tourScene.classList.add("tour-mode-vr360");
+    showTourSlide(idx);
+    document.getElementById("gorsel-tur")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  };
+
   modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => setTourMode(btn.dataset.tourMode));
   });
 
-  tourStops.innerHTML = tourSlides.map((item, i) => `<button type="button" class="tour-stop" data-index="${i}" aria-label="${item.city}: ${item.title}" aria-current="false">${item.image ? `<img src="${item.image}" alt="" loading="lazy">` : `<span aria-hidden="true">${item.icon || "🌿"}</span>`}<span>${item.city}<small>${item.tag} · ${item.duration}</small></span></button>`).join("");
+  tourStops.innerHTML = tourSlides.map((item, i) => `<button type="button" class="tour-stop" data-index="${i}" aria-label="${item.city}: ${item.title}" aria-current="false">${item.image ? `<img src="${item.image}" alt="" loading="lazy">` : `<span aria-hidden="true">${item.icon || "🌿"}</span>`}<span>${item.city}${item.pano360 ? " · 360°" : ""}<small>${item.tag} · ${item.duration}</small></span></button>`).join("");
   tourStops.addEventListener("click", (event) => {
     const stop = event.target.closest("button[data-index]");
-    if (stop) { showTourSlide(Number(stop.dataset.index)); setTourPlaying(false); }
+    if (stop) {
+      terrainUnlocked = true;
+      showTourSlide(Number(stop.dataset.index));
+      setTourPlaying(false);
+    }
   });
-  document.getElementById("tour-prev").addEventListener("click", () => showTourSlide(tourIndex - 1));
-  document.getElementById("tour-next").addEventListener("click", () => showTourSlide(tourIndex + 1));
+  document.getElementById("tour-prev").addEventListener("click", () => { terrainUnlocked = true; showTourSlide(tourIndex - 1); });
+  document.getElementById("tour-next").addEventListener("click", () => { terrainUnlocked = true; showTourSlide(tourIndex + 1); });
   document.getElementById("tour-toggle").addEventListener("click", () => setTourPlaying(!tourPlaying));
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) {
+        io.disconnect();
+        if (!terrainUnlocked) {
+          terrainUnlocked = true;
+          if (tourMode === "terrain3d") updateTourModeView(tourSlides[tourIndex]);
+        }
+      }
+    }, { rootMargin: "450px 0px" });
+    io.observe(tourScene);
+  } else {
+    terrainUnlocked = true;
+  }
+
+  tourScene.classList.add("tour-mode-terrain3d");
   showTourSlide(0);
-  setTourMode("vr360");
-  setTourPlaying(tourPlaying);
+  setTourPlaying(false);
 }
 
 document.getElementById("routes-list")?.addEventListener("click", event => {
- const button = event.target.closest("[data-route-open]");
- if (button) openDetail(button.dataset.routeOpen);
+  const button = event.target.closest("[data-route-open]");
+  if (button) openDetail(button.dataset.routeOpen);
 });
