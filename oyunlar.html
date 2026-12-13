@@ -18,6 +18,13 @@ button:hover,button:focus-visible{border-color:#ffe09b}
 [aria-pressed=true],#play{background:#ffcb69;color:#172828;border-color:transparent}
 .stage{position:relative;overflow:hidden;border-radius:20px;background:#102e33;margin:18px 0;border:1px solid #47605b}
 canvas{display:block;width:100%}
+#world{position:absolute;inset:0;height:100%;object-fit:cover}
+#world[hidden]{display:none}
+#hud{position:relative}
+.stage{isolation:isolate}
+.viewport{position:relative;background:#123}
+.viewport:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 50%,#08151b55)}
+#quality{font-size:13px;color:#b2d9c7}
 .bar{position:absolute;top:0;width:100%;padding:12px;background:linear-gradient(#08262ccc,transparent);font-size:clamp(12px,1.6vw,18px)}
 #stats{font-variant-numeric:tabular-nums;background:#08262cdd;border-radius:10px;padding:7px 12px}
 #overlay{position:absolute;inset:auto 0 0;padding:6% 4% 3%;background:linear-gradient(transparent,#061a20f5);pointer-events:none}
@@ -34,11 +41,14 @@ footer{margin-top:18px;font-size:14px}
 </head>
 <body>
 <main>
-<header><a href="./">← Anadoluyum VR</a><small>Bilgisayar sürümü</small></header>
+<header><a href="./">← Anadoluyum VR</a><small id="quality">3D sahne yükleniyor…</small></header>
 <h1>Doğa oyunları</h1>
 <nav aria-label="Parkur seç"></nav>
 <div class="stage">
-<canvas width="1120" height="580" aria-label="Üçüncü şahıs kamera açısıyla macera parkuru"></canvas>
+<div class="viewport">
+<canvas id="world" hidden aria-label="Birinci şahıs 3D parkur"></canvas>
+<canvas id="hud" width="1120" height="580" aria-label="Macera parkuru"></canvas>
+</div>
 <div class="bar"><strong id="place"></strong><span id="stats"></span></div>
 <div id="overlay"><h2 id="heading"></h2><p id="goal"></p><span id="notice" role="status"></span></div>
 </div>
@@ -71,7 +81,14 @@ const games = [
    help:'Boşluk ile atla. A / D veya ← / → ile havada yön değiştir. İp geri çektiğinde puanın hesaplanır.',action:'Atla'}
 ];
 const get = id => document.getElementById(id);
-const canvas = document.querySelector('canvas');
+const canvas = get('hud');
+let landscape;
+function fallback(){
+  landscape=null;
+  get('world').hidden=true;
+  get('quality').textContent='Standart görünüm';
+  draw();
+}
 const ctx = canvas.getContext('2d');
 const nav = document.querySelector('nav');
 const held = new Set();
@@ -368,8 +385,19 @@ function jump(){
 }
 function draw(){
   const s=state;
-  sky();
-  if(index===3)jump();else trail();
+  ctx.clearRect(0,0,1120,580);
+  if(landscape){
+    try{
+      landscape(index,s);
+    }catch(error){
+      console.error(error);
+      fallback();
+      return;
+    }
+  }else{
+    sky();
+    if(index===3)jump();else trail();
+  }
   let info=s.hits+' / '+s.targets.length+' hedef';
   if(index!==3)info+=' · '+Math.floor(s.z)+' / '+game.length+' m';
   if(index===1)info+=' · Enerji %'+Math.round(s.energy);
@@ -403,6 +431,32 @@ function frame(now){
 }
 selectGame(0);
 requestAnimationFrame(frame);
+</script>
+<script src="doga.js?v=1"></script>
+<script>
+async function startLandscape(){
+  const view=get('world');
+  if(!view.getContext('webgl2',{alpha:true,antialias:true}))return fallback();
+  for(const url of ['https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','https://unpkg.com/three@0.160.0/build/three.min.js']){
+    try{
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.onload=resolve;
+        script.onerror=reject;
+        script.src=url;
+        document.head.append(script);
+      });
+      if(window.THREE)break;
+    }catch{continue;}
+  }
+  if(!window.THREE)return fallback();
+  landscape=await createLandscape(view);
+  view.addEventListener('webglcontextlost',fallback);
+  view.hidden=false;
+  get('quality').textContent='3D · Birinci şahıs';
+  draw();
+}
+startLandscape().catch(error=>{console.error(error);fallback();});
 </script>
 </body>
 </html>
