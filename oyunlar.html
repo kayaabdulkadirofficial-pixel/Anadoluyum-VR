@@ -249,6 +249,114 @@ function line(x,y,u,v,width,color){
   ctx.lineTo(u,v);
   ctx.stroke();
 }
+const scenery=new Image();
+const evergreen=new Image();
+const gravel=new Image();
+function prepareScenery(){
+  for(const [image,path] of [[scenery,'habitats.webp'],[evergreen,'pine.webp'],[gravel,'ground.webp']]){
+    image.onload=()=>draw();
+    image.src=path;
+  }
+}
+function scenicView(){
+  const {z,x,time,targets,rocks}=state;
+  const jumping=index===3,water=index===2;
+  const w=scenery.width/2,h=scenery.height/2;
+  const stride=water?Math.sin(time*2.2)*3:Math.sin(z*3)*2;
+  const zoom=jumping?1+z*.021:1.04;
+  const sway=jumping?-x*26:water?0:-x*5;
+  ctx.drawImage(scenery,(index%2)*w+3,Math.floor(index/2)*h+3,w-6,h-6,
+    560-580*zoom+sway,290-306*zoom+stride,1160*zoom,612*zoom);
+  if(jumping){
+    for(const goal of targets.slice().reverse()){
+      if(goal.hit!==undefined)continue;
+      const scale=720/(goal.z-z+2);
+      const cx=560+(goal.x-x)*scale;
+      ctx.beginPath();
+      ctx.ellipse(cx,290,scale*1.35,scale*1.32,0,0,Math.PI*2);
+      ctx.strokeStyle='#fbb322';
+      ctx.lineWidth=Math.max(3,scale*.078);
+      ctx.stroke();
+      ctx.strokeStyle='#fff1a7';
+      ctx.lineWidth=Math.max(1,scale*.018);
+      ctx.stroke();
+    }
+    oval(560,290,4,4,'white');
+    return;
+  }
+  const horizon=water?293:302;
+  const scaleAt=depth=>525/(depth+2);
+  const eye=water?1.08:1.64;
+  function boulder(cx,cy,r){
+    oval(cx,cy,r*1.1,r*.23,'#12232066');
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx-r,cy);
+    ctx.lineTo(cx-r*.72,cy-r*.74);
+    ctx.lineTo(cx+r*.16,cy-r);
+    ctx.lineTo(cx+r*.83,cy-r*.56);
+    ctx.lineTo(cx+r,cy);
+    ctx.closePath();
+    ctx.clip();
+    if(gravel.naturalWidth)ctx.drawImage(gravel,12,gravel.height*.52,gravel.width*.46,gravel.height*.46,cx-r,cy-r,r*2,r);
+    const shade=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy);
+    shade.addColorStop(0,'#e6c09a44');
+    shade.addColorStop(1,'#031916d9');
+    ctx.fillStyle=shade;
+    ctx.fillRect(cx-r,cy-r,r*2,r);
+    ctx.restore();
+  }
+  for(let row=Math.floor(z)+65;row>=Math.floor(z);row--){
+    const depth=row-z;
+    const k=scaleAt(depth);
+    const bottom=horizon+eye*k+stride;
+    const center=560-x*k;
+    ctx.globalAlpha=clamp(1-depth/65,0,1);
+    for(const side of [-1,1]){
+      const edge=center+side*(5.4+Math.sin(row*.86))*k;
+      if(!water&&evergreen.naturalWidth&&(row+side)%9===0&&index===0){
+        ctx.drawImage(evergreen,edge-1.65*k,bottom-5*k,3.3*k,5*k);
+      }
+      if((row+side)%3===0)boulder(edge,bottom,k*(water?.68:.31));
+      for(let j=0;j<6;j++){
+        const lateral=side*(.35+2.25*(1+Math.sin(73*row+3*j)));
+        const size=scaleAt(depth+j/6);
+        const px=560+(lateral-x)*size;
+        const py=horizon+eye*size+stride;
+        if(water){
+          if(Math.abs(px-560)>Math.max(0,py-383)*.79)
+            line(px,py,px+.23*size,py+Math.sin(time*4+j),Math.max(.6,size*.012),'#d2fffa80');
+        }else{
+          oval(px,py,size*.026,size*.011,j%2?'#32241c66':'#f9d7a957');
+        }
+      }
+    }
+    for(const rock of rocks){
+      if(Math.floor(rock.z)===row&&rock.z>z){
+        const scale=scaleAt(rock.z-z);
+        boulder(560+(rock.x-x)*scale,horizon+eye*scale,scale);
+      }
+    }
+    for(const goal of targets){
+      if(Math.floor(goal.z)!==row||goal.hit!==undefined)continue;
+      const scale=scaleAt(goal.z-z);
+      const cx=560+(goal.x-x)*scale;
+      const cy=horizon+eye*scale+stride;
+      for(const side of [-1,1]){
+        const pole=cx+side*1.35*scale;
+        const top=cy-2.1*scale;
+        oval(pole,cy,scale*.32,scale*.044,'#0a211877');
+        line(pole,cy,pole,top,scale*.076,'#36261c');
+        line(pole,cy,pole,top,scale*.043,'#fff6d9');
+        const end=pole+side*scale*.74;
+        polygon('#ff9a19',[pole,top],[end,top+scale*(.22+.04*Math.sin(4*time))],[pole,top+.44*scale]);
+        if(water)oval(pole,cy,scale*.21,scale*.125,'#fb5822');
+      }
+    }
+  }
+  ctx.globalAlpha=1;
+}
+
 function sky(){
   const gradient=ctx.createLinearGradient(0,0,0,270);
   gradient.addColorStop(0,index===3?'#dc8173':'#60b8d2');
@@ -394,6 +502,8 @@ function draw(){
       fallback();
       return;
     }
+  }else if(scenery.naturalWidth){
+    scenicView();
   }else{
     sky();
     if(index===3)jump();else trail();
@@ -429,6 +539,7 @@ function frame(now){
   last=now;
   requestAnimationFrame(frame);
 }
+prepareScenery();
 selectGame(0);
 requestAnimationFrame(frame);
 </script>
