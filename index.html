@@ -26,10 +26,18 @@
       }
       @media (max-width:700px) {
         .topbar {padding:.5rem 4vw;gap:.4rem}
-        .topbar nav a:not(.games-link) {display:none}
-        .topbar .games-link {display:block;width:100%;padding:.55rem;text-align:center;border:1px solid var(--gold);border-radius:.75rem}
         .topbar .brand small {display:none}
-        .topbar .brand {flex:1;min-width:0}
+        .topbar .brand {flex:1;min-width:0;gap:.5rem}
+        .topbar .brand strong {font-size:clamp(.9rem,3.8vw,1.1rem);line-height:1.2;overflow-wrap:anywhere}
+        .topbar .brand-mark.ataturk-logo {width:52px!important;height:52px!important;min-width:52px!important}
+        .topbar .brand-mark.ataturk-logo img {width:52px!important;height:52px!important}
+        .topbar .language-control select {max-width:112px;padding-inline:.45rem}
+        .topbar nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;order:3;width:100%}
+        .topbar nav a {display:flex;align-items:center;justify-content:center;min-width:0;min-height:44px;padding:.45rem .2rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);color:var(--text);text-align:center;font-size:clamp(.76rem,3.2vw,.95rem);line-height:1.2;overflow-wrap:anywhere}
+        .topbar nav .games-link {border-color:var(--gold);color:var(--gold);font-weight:700}
+        .topbar nav a:hover,.topbar nav a:focus-visible {border-color:var(--gold);color:var(--gold)}
+        .topbar nav a:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+        main > section[id], main > #sanal-turlar {scroll-margin-top:12rem}
       }
       .home-photos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
       .home-photos figure {margin:0}
