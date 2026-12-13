@@ -108,6 +108,7 @@ function selectGame(i){
   const route=window.ACTIVITIES.find(item=>item.id===game.route);
   get('place').textContent=route.city+' · '+route.place;
   get('action').textContent=game.action;
+  get('help').textContent=game.help+' Esc ile duraklat.';
   document.querySelector('[data-key=up]').hidden=i===3;
   Array.from(nav.children).forEach((button,n)=>button.setAttribute('aria-pressed',n===i));
   const targets=i===3 ? [[12,-1.1],[31,1.4],[51,-1.3]] :
@@ -138,6 +139,7 @@ window.addEventListener('keydown',e=>{
   if(phase!=='playing')return;
   e.preventDefault();
   held.add(e.code);
+  if(index===3&&bindings[e.code]==='action')state.jumped=true;
 });
 window.addEventListener('keyup',e=>held.delete(e.code));
 window.addEventListener('blur',()=>{if(phase==='playing')setPhase('paused');});
@@ -145,6 +147,7 @@ for(const button of document.querySelectorAll('[data-key]')){
   button.onpointerdown=e=>{
     button.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,button.dataset.key);
+    if(phase==='playing'&&index===3&&button.dataset.key==='action')state.jumped=true;
   };
   button.onlostpointercapture=button.onpointercancel=button.onpointerup=e=>pointers.delete(e.pointerId);
 }
@@ -191,7 +194,7 @@ function update(dt,input){
     for(const rock of s.rocks){
       if(previous<rock.z&&s.z>=rock.z&&Math.abs(s.x-rock.x)<1){
         s.penalty+=50;
-        s.flash=-0.01;
+        s.flash=0;
         s.velocity=1;
         s.crash=s.time+0.6;
       }
