@@ -11778,7 +11778,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "İnceburun’da feneri ve Karadeniz ufkunu aynı kadraja al. Dönüşte kayalık kıyının çizgisini gözlemle.",
         "tip": "Feneri dışarıdan görebileceğin bir nokta seç.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/inceburun-feneri.jpg",
+        "imageAlt": "İnceburun Feneri ve Sinop’ta kayalık kıyıya uzanan yol",
+        "imageArtist": "Basak",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Ince_Burun_Feneri,_2015.JPG"
     },
     {
         "id": "rumeli-feneri",
@@ -11794,7 +11799,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Rumelifeneri köyünde limandan fenere doğru yürü. Boğaz girişinin limandan ve yukarıdan nasıl göründüğünü karşılaştır.",
         "tip": "Feneri dışarıdan görebileceğin bir nokta seç.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/rumeli-feneri.jpg",
+        "imageAlt": "Rumeli Feneri ve Sarıyer’de Karadeniz kıyısı",
+        "imageArtist": "VikiPicture",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Rumeli_Feneri,_Sar%C4%B1yer_p2.JPG"
     },
     {
         "id": "anadolu-feneri",
@@ -11810,7 +11820,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Anadolu yakasında köy merkezinden fener çevresine ilerle. Karşı kıyının siluetini ve gemilerin izlediği hattı gözle.",
         "tip": "Feneri dışarıdan görebileceğin bir nokta seç.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/anadolu-feneri.jpg",
+        "imageAlt": "Beykoz’da Anadolu Deniz Feneri ve taş basamaklar",
+        "imageArtist": "Dr.Suskun",
+        "imageLicense": "CC0 1.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Anadolu_Deniz_Feneri_5-12-23.jpg"
     },
     {
         "id": "gelidonya-feneri",
@@ -11827,7 +11842,12 @@ window.ACTIVITIES = [
         "lng": 30.4067,
         "heading": 185,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/gelidonya-feneri.jpg",
+        "imageAlt": "Kumluca’da Gelidonya Feneri ve Akdeniz manzarası",
+        "imageArtist": "Rauşan",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Gelidonya_Feneri.jpg"
     },
     {
         "id": "polente-feneri",
@@ -11844,7 +11864,12 @@ window.ACTIVITIES = [
         "lng": 25.9614,
         "heading": 270,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/polente-feneri.jpg",
+        "imageAlt": "Bozcaada’nın batı ucundaki Polente Feneri ve rüzgâr türbini",
+        "imageArtist": "Raicem",
+        "imageLicense": "CC0 1.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Polente_lighthouse_in_Bozcaada,_under_a_wind_turbine.jpg"
     },
     {
         "id": "hidirlik-koprusu",
@@ -11860,7 +11885,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Yeşilırmak kıyısında köprünün taş kemerlerini say. Kıyı boyunca ilerleyip kemerlerin sudaki yansımalarını karşılaştır.",
         "tip": "Kemerlerin tamamını görmek için kıyıdaki yaya alanını kullan.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/hidirlik-koprusu.jpg",
+        "imageAlt": "Tokat’ta Hıdırlık Köprüsü ve Yeşilırmak’a yansıyan taş kemerleri",
+        "imageArtist": "Dosseman",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Tokat_Ye%C5%9Fil%C4%B1rmak_Ta%C5%9F_H%C4%B1d%C4%B1rl%C4%B1k_K%C3%B6pr%C3%BCs%C3%BC_1725.jpg"
     },
     {
         "id": "meric-koprusu",
@@ -11876,7 +11906,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Karaağaç yönündeki köprünün kıyıdan görünüşünü incele. Orta bölümdeki seyir köşkünü kadrajına al.",
         "tip": "Kemerlerin tamamını görmek için kıyıdaki yaya alanını kullan.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/meric-koprusu.jpg",
+        "imageAlt": "Edirne’de Meriç Nehri üzerindeki taş kemerli Meriç Köprüsü",
+        "imageArtist": "CeeGee",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Meri%C3%A7BridgeEdirne.JPG"
     },
     {
         "id": "malabadi-koprusu",
@@ -11892,7 +11927,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Silvan yakınında Batman Çayı üzerindeki büyük kemeri kıyıdan izle. Köprü ayaklarıyla açıklığın oranını çiz.",
         "tip": "Kemerlerin tamamını görmek için kıyıdaki yaya alanını kullan.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/malabadi-koprusu.jpg",
+        "imageAlt": "Malabadi Köprüsü’nün Batman Çayı üzerindeki ana kemeri",
+        "imageArtist": "Kaya Elifnur 72",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Malabadi_Bridge_2.jpg"
     },
     {
         "id": "irgandi-koprusu",
@@ -11908,7 +11948,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Gökdere kıyısından köprü üstündeki dükkân dizisini incele. Ardından yaya geçişinden karşıya yürüyerek çarşının içini gör.",
         "tip": "Kemerlerin tamamını görmek için kıyıdaki yaya alanını kullan.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/irgandi-koprusu.jpg",
+        "imageAlt": "Bursa’da sarı dükkânların sıralandığı Irgandı Köprüsü",
+        "imageArtist": "HALUK COMERTEL",
+        "imageLicense": "CC BY 3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:BURSA-IRGANDI_K%C3%96PR%C3%9CS%C3%9C_2007_-_panoramio.jpg"
     },
     {
         "id": "senyuva-koprusu",
@@ -11924,7 +11969,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Çamlıhemşin’de Şenyuva köyüne uğra. Dere kıyısından tek kemerli taş köprü ile yamaçtaki evleri birlikte gör.",
         "tip": "Kemerlerin tamamını görmek için kıyıdaki yaya alanını kullan.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/senyuva-koprusu.jpg",
+        "imageAlt": "Rize’de Fırtına Deresi üzerindeki taş kemerli Şenyuva Köprüsü",
+        "imageArtist": "DeniLaz",
+        "imageLicense": "CC0 1.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87in%C3%A7iva_Bridge.jpg"
     },
     {
         "id": "izmir-saat-kulesi",
@@ -11940,7 +11990,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Konak Meydanı’nda kulenin çevresinde dolaş. Tabanındaki çeşmelerden başlayarak bakışını saat kadranlarına çıkar.",
         "tip": "Kulenin ayrıntılarını meydandaki yaya alanından incele.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/izmir-saat-kulesi.jpg",
+        "imageAlt": "İzmir Saat Kulesi ve Konak Meydanı",
+        "imageArtist": "Francisco Anzola",
+        "imageLicense": "CC BY 2.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Izmir_Clock_Tower_(October_2018).jpg"
     },
     {
         "id": "corum-saat-kulesi",
@@ -11956,7 +12011,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Meydanın kenarından taş kaideyi ve yuvarlak gövdeyi incele. Başka bir sokak girişinden bakınca kulenin görünüşünü karşılaştır.",
         "tip": "Kulenin ayrıntılarını meydandaki yaya alanından incele.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/corum-saat-kulesi.jpg",
+        "imageAlt": "Çorum merkezde tarihî saat kulesi ve çevresindeki sokak",
+        "imageArtist": "Dosseman",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87orum_Clock_tower_3258.jpg"
     },
     {
         "id": "yozgat-saat-kulesi",
@@ -11972,7 +12032,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Cumhuriyet Meydanı çevresinde kulenin katlarını aşağıdan yukarıya takip et. Meydan ile kuleyi aynı karede gösteren bir açı bul.",
         "tip": "Kulenin ayrıntılarını meydandaki yaya alanından incele.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/yozgat-saat-kulesi.jpg",
+        "imageAlt": "Yozgat Saat Kulesi’nin meydandan görünümü",
+        "imageArtist": "KediÇobanı",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Yozgat_Clock_Tower_3997.jpg"
     },
     {
         "id": "bilecik-saat-kulesi",
@@ -11988,7 +12053,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Saat kulesinin cephelerini dışarıdan incele. Gövdedeki malzeme değişimini ve üst bölümdeki kadranları çiz.",
         "tip": "Kulenin ayrıntılarını meydandaki yaya alanından incele.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/bilecik-saat-kulesi.jpg",
+        "imageAlt": "Bilecik’te tarihî saat kulesinin bahçeden görünümü",
+        "imageArtist": "Samet Berber",
+        "imageLicense": "CC BY 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Bilecik_merkez_tarihi_saat_kulesi.jpg"
     },
     {
         "id": "kastamonu-saat-kulesi",
@@ -12005,7 +12075,12 @@ window.ACTIVITIES = [
         "lng": 33.7794,
         "heading": 250,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/kastamonu-saat-kulesi.jpg",
+        "imageAlt": "Kastamonu Saat Kulesi ve arkasında şehir manzarası",
+        "imageArtist": "Acar54",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Kastamonu_Saat_Kulesi2.jpg"
     },
     {
         "id": "karaagac-tren-gari",
@@ -12021,7 +12096,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Karaağaç’ta eski garın önünden başlayıp cephesi boyunca yürü. Giriş ile iki kanadın simetrisini incele.",
         "tip": "Rotayı halka açık alanlardan izle.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/karaagac-tren-gari.jpg",
+        "imageAlt": "Edirne Karaağaç Tren Garı’nın bahçeye bakan cephesi",
+        "imageArtist": "Михал Орела",
+        "imageLicense": "CC BY 2.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Edirne_Karaa%C4%9Fa%C3%A7_Tren_%C4%B0stasyonu.jpg"
     },
     {
         "id": "sirkeci-gari",
@@ -12037,7 +12117,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Gar meydanından tarihi binaya yaklaş. Cephenin yuvarlak pencerelerini ve giriş kemerlerini fotoğraflarla belgele.",
         "tip": "Rotayı halka açık alanlardan izle.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/sirkeci-gari.jpg",
+        "imageAlt": "İstanbul Sirkeci Garı’nın üstü örtülü tren peronları",
+        "imageArtist": "Diego Delso",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Sirkeci,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_76-78_HDR.jpg"
     },
     {
         "id": "haydarpasa-gari",
@@ -12053,7 +12138,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Kadıköy kıyısından garın denize bakan cephesini izle. Kıyı boyunca yürüyerek iki kulenin siluetinin nasıl değiştiğini gör.",
         "tip": "Rotayı halka açık alanlardan izle.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/haydarpasa-gari.jpg",
+        "imageAlt": "Haydarpaşa Garı’nın denizden görünümü, 2007",
+        "imageArtist": "Starliner",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Haydarpasa_train_station.jpg"
     },
     {
         "id": "alsancak-gari",
@@ -12070,7 +12160,12 @@ window.ACTIVITIES = [
         "lng": 27.1478,
         "heading": 290,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/alsancak-gari.jpg",
+        "imageAlt": "İzmir Alsancak Garı’nın giriş cephesi",
+        "imageArtist": "User:Central Data Bank",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Alsancak_Terminal_Izmir.jpg"
     },
     {
         "id": "malikoy-tren-istasyonu-muzesi",
@@ -12087,7 +12182,12 @@ window.ACTIVITIES = [
         "lng": 32.3983,
         "heading": 110,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/malikoy-tren-istasyonu-muzesi.jpg",
+        "imageAlt": "Malıköy Tren İstasyonu Müzesi’nin giriş kapısı ve tabelası",
+        "imageArtist": "Murat Özsoy 1958",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Battle_of_Sakarya_National_Historic_Park,_Polatl%C4%B1-Haymana,_Ankara,_Turkey_-_Murat_%C3%96zsoy_37.jpg"
     },
     {
         "id": "misir-carsisi",
@@ -12103,7 +12203,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Eminönü’nden çarşıya gir. Baharat tezgâhlarını izleyerek iki ana koridorun birleştiği noktayı bul.",
         "tip": "Tezgâh veya dükkân içini çekmeden önce esnafa sor.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/misir-carsisi.jpg",
+        "imageAlt": "Eminönü’nde Mısır Çarşısı’nın kemerli iç koridoru",
+        "imageArtist": "Joseolgon",
+        "imageLicense": "CC BY 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Spice_Bazaar,_Istanbul_4.jpg"
     },
     {
         "id": "bakircilar-carsisi",
@@ -12120,7 +12225,12 @@ window.ACTIVITIES = [
         "lng": 37.3867,
         "heading": 80,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/bakircilar-carsisi.jpg",
+        "imageAlt": "Gaziantep Bakırcılar Çarşısı’nda tezgâhlarla çevrili geçit",
+        "imageArtist": "Qrdaaa",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:A_jam-packed_bazaar_in_Gaziantep_T%C3%BCrkiye.jpg"
     },
     {
         "id": "kemeralti-carsisi",
@@ -12137,7 +12247,12 @@ window.ACTIVITIES = [
         "lng": 27.1339,
         "heading": 220,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/kemeralti-carsisi.jpg",
+        "imageAlt": "İzmir Kemeraltı Çarşısı’nda dükkânların sıralandığı cadde",
+        "imageArtist": "Dosseman",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Izmir_Kemeralt%C4%B1_%C3%87ar%C5%9F%C4%B1s%C4%B1_5731b.jpg"
     },
     {
         "id": "ali-pasa-carsisi",
@@ -12154,7 +12269,12 @@ window.ACTIVITIES = [
         "lng": 26.5542,
         "heading": 30,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/ali-pasa-carsisi.jpg",
+        "imageAlt": "Edirne Ali Paşa Çarşısı’nın kemerli iç koridoru",
+        "imageArtist": "CeeGee",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:AliPa%C5%9Fa%C3%87ar%C5%9F%C4%B1s%C4%B1Edirne.JPG"
     },
     {
         "id": "gumruk-hani",
@@ -12171,7 +12291,12 @@ window.ACTIVITIES = [
         "lng": 38.7867,
         "heading": 160,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/gumruk-hani.jpg",
+        "imageAlt": "Şanlıurfa’da Gümrük Hanı’nın taş kemerli avlu geçidi",
+        "imageArtist": "Dosseman",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C5%9Eanl%C4%B1urfa_G%C3%BCmr%C3%BCk_Han%C4%B1_8982.jpg"
     },
     {
         "id": "sait-faik-abasiyanik-muzesi",
@@ -12187,7 +12312,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Burgazada iskelesinden yazarın müze evine yürü. Dönüşte ada yaşamından bir sahneyi kısa bir öykü taslağına dönüştür.",
         "tip": "Müzenin açık olduğu günleri ziyaretinden önce kontrol et.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/sait-faik-abasiyanik-muzesi.jpg",
+        "imageAlt": "Burgazada’da Sait Faik Abasıyanık Müzesi’nin dış cephesi",
+        "imageArtist": "Justinianus",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Burgazada_Sait_Faik_M%C3%BCzesi.jpg"
     },
     {
         "id": "orhan-kemal-muzesi",
@@ -12203,7 +12333,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Cihangir’de müzeyi ziyaret et. Yazara ait bir eşyadan hareketle dönemin çalışma hayatını anlatan kısa bir not yaz.",
         "tip": "Müzenin açık olduğu günleri ziyaretinden önce kontrol et.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/orhan-kemal-muzesi.jpg",
+        "imageAlt": "Cihangir’de Orhan Kemal Müzesi’nin sokaktan görünümü",
+        "imageArtist": "CeeGee",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:OrhanKemalMuseum_(5).JPG"
     },
     {
         "id": "cahit-sitki-taranci-muzesi",
@@ -12219,7 +12354,12 @@ window.ACTIVITIES = [
         "sourceLabel": "Konum kaynağı",
         "body": "Sur içinde şairin evini ziyaret et. Avludan odalara geçerken ev düzeniyle şairin yaşamı arasında bağ kuran üç ayrıntı seç.",
         "tip": "Müzenin açık olduğu günleri ziyaretinden önce kontrol et.",
-        "duration": "1-2 saat"
+        "duration": "1-2 saat",
+        "image": "images/tematik-rotalar/cahit-sitki-taranci-muzesi.jpg",
+        "imageAlt": "Diyarbakır’da Cahit Sıtkı Tarancı Müzesi’nin taş duvarlı avlusu",
+        "imageArtist": "Kaya Elifnur 72",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Cahit_S%C4%B1tk%C4%B1_Taranc%C4%B1_M%C3%BCzesi.jpg"
     },
     {
         "id": "necati-cumali-ani-ve-kultur-evi",
@@ -12236,7 +12376,12 @@ window.ACTIVITIES = [
         "lng": 26.7647,
         "heading": 190,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "images/tematik-rotalar/necati-cumali-ani-ve-kultur-evi.jpg",
+        "imageAlt": "Urla’da Necati Cumalı Anı ve Kültür Evi’nin dış cephesi",
+        "imageArtist": "Kadı",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Necati_Cumal%C4%B1_An%C4%B1_ve_K%C3%BClt%C3%BCr_Evi_2_20220325.jpg"
     },
     {
         "id": "namik-kemal-evi",
@@ -12253,6 +12398,11 @@ window.ACTIVITIES = [
         "lng": 27.5139,
         "heading": 150,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "image": "https://www.kulturportali.gov.tr/repoKulturPortali/Dokumanlar/Resim016_20160106135418037.jpg",
+        "imageAlt": "Tekirdağ’daki Namık Kemal Evi",
+        "imageArtist": "Tekirdağ İl Kültür ve Turizm Müdürlüğü",
+        "imageLicense": "Kültür Portalı · Tüm hakları saklıdır",
+        "imageSource": "https://www.kulturportali.gov.tr/medya/fotograf/fotodokuman/3726/namik-kemal-evi"
     }
 ];
