@@ -19,6 +19,18 @@
       rel="stylesheet"
     />
     <style>
+      .topbar .games-link {color:var(--gold);font-weight:700}
+      @media (max-width:1100px) {
+        .topbar {flex-wrap:wrap}
+        .topbar nav {display:flex;order:3;width:100%;flex-wrap:wrap}
+      }
+      @media (max-width:700px) {
+        .topbar {padding:.5rem 4vw;gap:.4rem}
+        .topbar nav a:not(.games-link) {display:none}
+        .topbar .games-link {display:block;width:100%;padding:.55rem;text-align:center;border:1px solid var(--gold);border-radius:.75rem}
+        .topbar .brand small {display:none}
+        .topbar .brand {flex:1;min-width:0}
+      }
       .home-photos {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
       .home-photos figure {margin:0}
       .home-photos figure {display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
@@ -47,6 +59,7 @@
         </span>
       </a>
       <nav>
+        <a class="games-link" href="oyunlar.html">Oyunlar</a>
         <a href="#kesfet">Keşfet</a>
         <a href="#gorsel-tur">Atlas</a>
         <a href="#sanal-turlar">360° Turlar</a>
