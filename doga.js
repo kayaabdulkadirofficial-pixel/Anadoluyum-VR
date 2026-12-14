@@ -2,7 +2,7 @@
 async function createLandscape(view) {
   const T = window.THREE;
   const renderer = new T.WebGLRenderer({canvas:view,antialias:true,alpha:true});
-  renderer.setSize(1280, 664, false);
+  renderer.setSize(window.innerWidth<700?896:1280, window.innerWidth<700?464:664, false);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const loader = new T.TextureLoader();
@@ -27,17 +27,20 @@ async function createLandscape(view) {
   const white=new T.MeshStandardMaterial({color:0xfff9e8});
   const black=new T.MeshStandardMaterial({color:0x192329});
   const orange=new T.MeshStandardMaterial({color:0xe6470c,roughness:0.38});
+  const rubber=new T.MeshStandardMaterial({color:0x252d32,roughness:.84});
   const water=new T.ShaderMaterial({
-    uniforms:{clock:{value:0},sky:{value:mountain}},
+    uniforms:{rapid:{value:0},clock:{value:0},sky:{value:mountain}},
     vertexShader:`
+      uniform float rapid,clock;
       varying vec3 pos;
       void main(){
         pos=(modelMatrix*vec4(position,1.)).xyz;
+        pos.y+=rapid*(.16*sin(pos.z*1.4-clock*4.)+.08*cos(pos.x*2.+clock*3.));
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader:`
       varying vec3 pos;
-      uniform float clock;
+      uniform float clock,rapid;
       uniform sampler2D sky;
       float hash(vec2 p){return fract(sin(dot(p,vec2(37.1,91.7)))*4375.32);}
       float noise(vec2 p){
@@ -61,14 +64,16 @@ async function createLandscape(view) {
         float sun=pow(max(0.,dot(r,normalize(vec3(.47,.38,-1.)))),140.);
         vec3 color=mix(vec3(.012,.145,.143),vec3(.035,.39,.36),a*.65);
         color=mix(color,reflection,.18+.7*gloss)+sun*vec3(2.,1.7,.94);
+        color=mix(color,vec3(.83,.96,1.),rapid*smoothstep(.75,1.3,a+pos.y*1.9));
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
       }`
   });
   const camera=new T.PerspectiveCamera(65,1280/664,0.045,430);
+  let bars,risers;
   let scene,sun,boat,paddle,mode,rope,markers;
   const center=z=>mode===3?0:3*Math.sin(z/23);
-  const floor=z=>mode===1?z*.075-1.1*Math.cos(z/13):mode===0?.46*Math.sin(z/10):0;
+  const floor=z=>mode===5?24-.065*z+1.33*Math.cos(z/14):mode===1?z*.075-1.1*Math.cos(z/13):mode===0?.46*Math.sin(z/10):0;
   function mesh(geometry,material,x,y,z,parent=scene){
     const object=new T.Mesh(geometry,material);
     object.position.set(x,y,z);
@@ -85,10 +90,11 @@ async function createLandscape(view) {
       sun.shadow.dispose();
     }
     mode=i;
-    const jumping=i===3, river=i===2;
+    const jumping=i===3, river=i===2||i===4;
+    water.uniforms.rapid.value=i===4?1:0;
     scene=new T.Scene();
     scene.background=mountain;
-    scene.fog=new T.FogExp2(0xb9d1d3,jumping?.008:.012);
+    scene.fog=new T.FogExp2(0xb9d1d3,jumping||i===6?.006:i===4?.018:.012);
     scene.add(new T.HemisphereLight(0xe5f3ff,0xb29b82,1.4));
     sun=new T.DirectionalLight(0xffdda1,2.45);
     sun.castShadow=true;
@@ -101,6 +107,7 @@ async function createLandscape(view) {
     const edge=(side,z)=>4.45+.27*Math.sin(z*.89+side)+.14*Math.sin(z*2);
     function ground(x,z){
       const outside=Math.max(0,Math.abs(x)-4.4);
+      if(i===6)return -3+outside*(.78+.32*Math.sin(z/21+x*.07));
       if(jumping)return -66+Math.max(0,Math.abs(x)-6)*4.1;
       if(i===0&&x>4.4)return floor(z)-outside*.58;
       const rise=river?1.38:i===1?.64:.28;
@@ -130,10 +137,10 @@ async function createLandscape(view) {
       const land=mesh(geo,material,0,0,0);
       land.castShadow=false;
     }
-    if(!jumping&&!river)terrain(0,dirt);
-    for(const side of [-1,1])terrain(side,i>=2?stone:grass);
-    if(i!==1){
-      const stream=mesh(new T.PlaneGeometry(340,480),water,0,jumping?-63:river?0:-1.25,-145);
+    if(!jumping&&!river&&i!==6)terrain(0,dirt);
+    for(const side of [-1,1])terrain(side,river||jumping?stone:grass);
+    if(i!==1&&i!==5){
+      const stream=mesh(new T.PlaneGeometry(i===4?32:340,480,i===4?80:1,i===4?480:1),water,0,jumping?-63:river?0:-1.25,-145);
       stream.rotation.x=-Math.PI/2;
       stream.castShadow=false;
     }
@@ -164,7 +171,7 @@ async function createLandscape(view) {
       const size=jumping?2+random()*3:Math.min(Math.abs(x)-4.25,.22+random()*(river?3:1.6));
       scatter(rocks,center(z)+x,ground(x,z)-size*.15,-z,size,size*(.6+random()),size*1.3,random()*6);
     }
-    for(const r of s.rocks)scatter(rocks,center(r.z)+r.x,-.1,-r.z,1,.95,1.1,1);
+    for(const r of s.rocks)scatter(rocks,center(r.z)+r.x,floor(r.z)-.1,-r.z,1,.95,1.1,1);
     for(const batch of [pine,rocks]){
       batch.castShadow=true;
       batch.receiveShadow=true;
@@ -173,7 +180,11 @@ async function createLandscape(view) {
     markers=s.targets.map(g=>{
       const group=new T.Group();
       scene.add(group);
-      if(jumping){
+      if(i===6){
+        group.position.set(center(g.z)+g.x,g.alt,-g.z);
+        mesh(new T.TorusGeometry(2.1,.1,12,64),gold,0,0,0,group);
+        for(const sign of [-1,1])mesh(new T.BoxGeometry(.22,.58,.2),white,sign*2.1,0,0,group);
+      }else if(jumping){
         group.position.set(g.x,-g.z,0);
         mesh(new T.TorusGeometry(1.35,.075,10,60),gold,0,0,0,group).rotation.x=Math.PI/2;
       }else{
@@ -190,11 +201,39 @@ async function createLandscape(view) {
       mesh(new T.BoxGeometry(7,.45,4),wood,0,0,3);
       rope=mesh(new T.CylinderGeometry(.032,.032,1),black,0,0,0);
     }
+    if(i===5){
+      bars=new T.Group();
+      scene.add(bars);
+      mesh(new T.TorusGeometry(.345,.046,12,48),rubber,0,.36,-.39,bars).rotation.y=Math.PI/2;
+      mesh(new T.CylinderGeometry(.026,.033,.75),orange,0,.68,-.24,bars).rotation.x=.42;
+      mesh(new T.CylinderGeometry(.019,.019,.8),black,0,1.03,0,bars).rotation.z=Math.PI/2;
+      for(const side of [-1,1]){
+        mesh(new T.CylinderGeometry(.028,.028,.16),rubber,.33*side,1.03,0,bars).rotation.z=Math.PI/2;
+        mesh(new T.BoxGeometry(.14,.012,.019),white,.31*side,1,-.065,bars).rotation.y=side*.23;
+      }
+      mesh(new T.BoxGeometry(.086,.03,.128),black,0,1.06,-.04,bars).rotation.x=.5;
+    }
+    if(i===6){
+      risers=new T.Group();
+      scene.add(risers);
+      for(const side of [-1,1]){
+        mesh(new T.BoxGeometry(.042,1.6,.03),rubber,.51*side,-.4,-.62,risers).rotation.z=-.19*side;
+        mesh(new T.TorusGeometry(.066,.012,8,24),orange,.48*side,-.16,-.63,risers);
+        for(let j=0;j<4;j++)mesh(new T.CylinderGeometry(.004,.004,3),j%2?white:gold,side*(.6+j*.13),1.8,-.62,risers).rotation.z=-side*j*.09;
+      }
+    }
     if(river){
       boat=new T.Group();
       scene.add(boat);
       mesh(new T.SphereGeometry(1,32,16),orange,0,0,0,boat).scale.set(.43,.19,1.94);
       mesh(new T.SphereGeometry(1,32,12),black,0,.12,0,boat).scale.set(.35,.12,.78);
+      if(i===4){
+        for(const side of [-1,1]){
+          mesh(new T.SphereGeometry(1,32,16),orange,side*.63,.07,0,boat).scale.set(.26,.27,1.72);
+          mesh(new T.SphereGeometry(1,24,12),black,side*.63,.28,0,boat).scale.set(.12,.06,1.25);
+        }
+        mesh(new T.SphereGeometry(1,32,16),orange,0,.12,-1.29,boat).scale.set(.79,.25,.39);
+      }
       paddle=new T.Group();
       boat.add(paddle);
       paddle.position.set(0,.55,-.72);
@@ -208,6 +247,11 @@ async function createLandscape(view) {
     const px=center(z)+x;
     water.uniforms.clock.value=time;
     markers.forEach((marker,n)=>marker.visible=s.targets[n].hit===undefined);
+    const fov=65+Math.min(9,Math.abs(s.velocity)*.4);
+    if(Math.abs(camera.fov-fov)>.05){
+      camera.fov=fov;
+      camera.updateProjectionMatrix();
+    }
     if(i===3){
       camera.position.set(x,1.5-z,0.36);
       camera.lookAt(x,-z-8,-.12);
@@ -215,15 +259,32 @@ async function createLandscape(view) {
       rope.scale.y=Math.hypot(z,x);
       rope.rotation.z=Math.atan2(x,z);
     }else{
-      const bob=i===2?Math.sin(time*2.6)*.048:Math.sin(z*3.5)*.052;
-      const height=i===2?1.02:1.72;
+      const rapid=i===4;
+      const bob=rapid?.16*Math.sin(-z*1.4-time*4)+.08*Math.cos(px*2+time*3):i===5?.018*Math.sin(z*4):i===6?0:i===2?Math.sin(time*2.6)*.048:Math.sin(z*3.5)*.052;
+      const height=i===6?s.alt:i===5?1.46:rapid?1.23:i===2?1.02:1.72;
       camera.position.set(px,floor(z)+height+bob,-z);
       camera.lookAt(center(z+10)+x*.81,floor(z+10)+height-1.65,-z-10);
-      if(i===2){
+      const lean=s.side||0;
+      if(i===6){
+        camera.lookAt(center(z+10)+x,s.alt-.91,-z-10);
+        camera.rotateZ(-lean*.043);
+        risers.position.copy(camera.position);
+        risers.quaternion.copy(camera.quaternion);
+      }
+      if(i===5){
+        bars.position.set(px,floor(z)+bob,-z);
+        bars.rotation.set(0,camera.rotation.y-lean*.042,-lean*.039,'YXZ');
+        bars.translateZ(-.76);
+        camera.rotateZ(-lean*.027);
+      }
+      if(i===2||rapid){
+        const roll=(rapid?.065:.018)*Math.sin(time*3.4)-lean*.012;
+        camera.rotateZ(roll*.55);
+        boat.rotation.z=roll;
         boat.position.set(px,.115+bob,-z-.22);
         boat.rotation.y=camera.rotation.y;
-        paddle.rotation.z=.54*Math.sin(z*.65);
-        paddle.rotation.y=.4*Math.cos(z*.65);
+        paddle.rotation.z=.54*Math.sin(s.stroke||0)*Math.abs(s.power||0);
+        paddle.rotation.y=.4*Math.cos(s.stroke||0)*(s.power||0);
       }
     }
     sun.target.position.copy(camera.position);
