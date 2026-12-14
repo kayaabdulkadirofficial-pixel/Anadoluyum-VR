@@ -70,6 +70,7 @@
         <a class="games-link" href="oyunlar.html">Oyunlar</a>
         <a href="#kesfet">Keşfet</a>
         <a href="#gorsel-tur">Atlas</a>
+        <a href="#sokak">Sokak</a>
         <a href="#sanal-turlar">360° Turlar</a>
         <a href="#rotalar">453 Rota</a>
         <a href="#vr">VR Vizyonu</a>
@@ -103,6 +104,31 @@
         </dl>
       </section>
 
+      <section id="sokak" class="panel">
+        <p class="eyebrow">OpenStreetMap · Mapillary</p>
+        <h2>Sokak görünümü</h2>
+        <label for="street-route">Rota seç</label>
+        <select id="street-route" style="width:100%;margin:12px 0"></select>
+        <iframe id="street-frame" loading="lazy" title="OpenStreetMap rota konumu" style="width:100%;height:clamp(240px,42vh,480px);border:0;border-radius:16px"></iframe>
+        <p>Mapillary’de yeşil çizgilerden birini seçerek sokak fotoğraflarını incele. Her rotada görüntü veya 360° panorama bulunmayabilir.</p>
+        <a class="btn primary" id="street-open" target="_blank" rel="noopener noreferrer">Mapillary’de sokakları gez ↗</a>
+      </section>
+      <script>
+      window.addEventListener('DOMContentLoaded',()=>{
+        const select=document.getElementById('street-route');
+        const routes=window.ACTIVITIES.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng))
+          .sort((a,b)=>a.city.localeCompare(b.city,'tr'));
+        routes.forEach((r,i)=>select.add(new Option(r.city+' · '+(r.place||r.title),i)));
+        function locate(){
+          const {lat,lng}=routes[select.value];
+          const bounds=[lng-.015,lat-.009,lng+.015,lat+.009];
+          document.getElementById('street-frame').src='https://www.openstreetmap.org/export/embed.html?bbox='+bounds.join(',')+'&layer=mapnik&marker='+lat+','+lng;
+          document.getElementById('street-open').href='https://www.mapillary.com/app/?lat='+lat+'&lng='+lng+'&z=15';
+        }
+        select.onchange=locate;
+        if(routes.length)locate();
+      });
+      </script>
       <section id="sanal-turlar" class="panel" aria-labelledby="home-tour-title">
         <div class="section-head"><h2 id="home-tour-title" tabindex="-1">360° Turlar ve Keşif</h2></div>
         <label for="home-tour-select">Deneyim ve yer seç</label>

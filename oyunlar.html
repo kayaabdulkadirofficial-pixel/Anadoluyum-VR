@@ -88,7 +88,13 @@ const games = [
    help:'W ile pedal çevir. A / D ile dön. Boşlukla frenle.',action:'Fren'},
   {name:'Yamaç paraşütü',route:'flight',place:'Muğla · Babadağ',title:'Vadi uçuşu',length:320,gates:8,
    goal:'Sekiz halkanın en az altısından geç. Yüksekliğini sarı halkaların merkezine göre ayarla.',
-   help:'A / D ile yatış yap. W ile yükselen hava akımına gir, boşlukla alçal. Tuşları bırakınca süzülürsün.',action:'Alçal'}
+   help:'A / D ile yatış yap. W ile yükselen hava akımına gir, boşlukla alçal. Tuşları bırakınca süzülürsün.',action:'Alçal'},
+  {name:'Alp kayağı',route:'slalom',place:'Bursa · Uludağ esintili simülasyon',title:'Kar slalomu',length:300,gates:12,
+   goal:'12 kapının en az 8’ini geç. Keskin dönüşler hızını azaltır.',
+   help:'A / D ile dönüşe erken başla. W ile çömelerek hızlan, boşlukla frenle.',action:'Fren'},
+  {name:'Patika koşusu',route:'run',place:'Tokat · Erbaa esintili simülasyon',title:'Orman sprinti',length:205,gates:9,
+   goal:'55 saniye içinde en az 6 kapıdan geç. Sprintler arasında nefeslen.',
+   help:'W ile koş, A / D ile yön ver. W ve boşlukla sprint yap. Normal tempoda enerji kazan.',action:'Sprint'}
 ];
 const glide=z=>44-.091*z;
 const get = id => document.getElementById(id);
@@ -216,7 +222,7 @@ for(const button of document.querySelectorAll('[data-key]')){
 }
 function finish(){
   const s=state;
-  const won=s.hits>=Math.ceil(s.targets.length*2/3);
+  const won=(index!==8||s.time<=55)&&s.hits>=Math.ceil(s.targets.length*2/3);
   const bonus=won?Math.max(0,300-Math.floor(s.time*(index<2?1.6:3))):0;
   const score=Math.max(0,s.hits*100+bonus-s.penalty);
   setPhase('done');
@@ -245,7 +251,7 @@ function update(dt,input){
     const water=index===2||index===4, bike=index===5, air=index===6;
     const grade=index===1?.075+.085*Math.sin(s.z/13):.046*Math.cos(s.z/10);
     const sprint=input.forward&&input.action&&!water&&!s.exhausted;
-    if(index===1){
+    if(index===1||index===8){
       const uphill=grade>.085;
       s.energy=clamp(s.energy+dt*(sprint?(uphill?-18:-10):7),0,100);
       if(s.energy===0)s.exhausted=true;
@@ -255,7 +261,15 @@ function update(dt,input){
     const flow=rapid?8+2*Math.sin(s.z*.18):4.1;
     s.power+=((input.action?-1:input.forward?1:0)-s.power)*dt*5;
     s.stroke+=dt*s.power*4.7;
-    if(bike){
+    if(index===7){
+      const slope=.16+.08*Math.sin(s.z/15);
+      const drag=input.forward?.006:.012;
+      const brake=input.action?6.8:0;
+      s.velocity=clamp(s.velocity+dt*(9.81*Math.sin(slope)-.18-drag*s.velocity**2-brake-.16*Math.abs(s.side)),0,18);
+    }else if(index===8){
+      const pace=input.forward?(sprint?6.9:s.exhausted?3:4.1):0;
+      s.velocity+=(pace*(1-grade*2)-s.velocity)*dt*2.6;
+    }else if(bike){
       const slope=.065+.095*Math.sin(s.z/14);
       const force=input.action?-9:input.forward?3.7:0;
       s.velocity=clamp(s.velocity+dt*(force+9.81*slope-.015*s.velocity*s.velocity),0,17);
@@ -270,8 +284,8 @@ function update(dt,input){
     s.z=Math.min(game.length,s.z+s.velocity*dt);
     if(air)s.alt=clamp(s.alt+dt*(s.lift-.091*s.velocity),glide(s.z)-4,glide(s.z)+4);
     const drift=water?Math.sin(s.z/12)*(rapid?2:1):air?.8*Math.cos(s.time):0;
-    const turn=bike?Math.min(6,s.velocity*.65):air?4:water?5:input.forward?3.2:1.7;
-    s.side+=(input.steer*turn+drift-s.side)*dt*(air?3:water?4:7);
+    const turn=index===7?Math.min(6,s.velocity*.58):index===8?Math.min(4,s.velocity):bike?Math.min(6,s.velocity*.65):air?4:water?5:input.forward?3.2:1.7;
+    s.side+=(input.steer*turn+drift-s.side)*dt*(index===7?3.4:air?3:water?4:7);
     s.x=clamp(s.x+dt*s.side,-4,4);
     for(const rock of s.rocks){
       if(previous<rock.z&&s.z>=rock.z&&Math.abs(s.x-rock.x)<1){
@@ -330,7 +344,7 @@ function scenicView(){
   const stride=water?Math.sin(time*2.2)*3:Math.sin(z*3)*2;
   const zoom=jumping?1+z*.021:1.04;
   const sway=jumping?-x*26:water?0:-x*5;
-  const tile=[0,1,2,3,2,1,1][index];
+  const tile=[0,1,2,3,2,1,1,1,1][index];
   ctx.drawImage(scenery,(tile%2)*w+3,Math.floor(tile/2)*h+3,w-6,h-6,
     560-580*zoom+sway,290-306*zoom+stride,1160*zoom,612*zoom);
   if(jumping){
@@ -587,8 +601,10 @@ function draw(){
     oval(560,290,5,5,'white');
   }
   let info=s.hits+' / '+s.targets.length+' hedef';
+  if(index===7)info+=' · '+Math.round(s.velocity*3.6)+' km/sa';
+  if(index===8)info+=' · '+Math.max(0,Math.ceil(55-s.time))+' sn';
   if(index!==3)info+=' · '+Math.floor(s.z)+' / '+game.length+' m';
-  if(index===1)info+=' · Enerji %'+Math.round(s.energy);
+  if(index===1||index===8)info+=' · Enerji %'+Math.round(s.energy);
   get('stats').textContent=info;
   if(phase==='playing'){
     const next=s.targets.find(g=>g.hit===undefined);
@@ -634,7 +650,7 @@ prepareScenery();
 selectGame(0);
 requestAnimationFrame(frame);
 </script>
-<script src="doga.js?v=7"></script>
+<script src="doga.js?v=9"></script>
 <script>
 async function startLandscape(){
   const view=get('world');

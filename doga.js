@@ -71,9 +71,10 @@ async function createLandscape(view) {
   });
   const camera=new T.PerspectiveCamera(65,1280/664,0.045,430);
   let bars,risers;
-  let scene,sun,boat,paddle,mode,rope,markers;
+  const snow=new T.MeshStandardMaterial({color:0xe1efff,bumpMap:stone.map,bumpScale:.035,roughness:.86,side:T.DoubleSide});
+  let skis,scene,sun,boat,paddle,mode,rope,markers;
   const center=z=>mode===3?0:3*Math.sin(z/23);
-  const floor=z=>mode===5?24-.065*z+1.33*Math.cos(z/14):mode===1?z*.075-1.1*Math.cos(z/13):mode===0?.46*Math.sin(z/10):0;
+  const floor=z=>mode===7?53-.16*z+1.2*Math.cos(z/15):mode===8?.46*Math.sin(z/10):mode===5?24-.065*z+1.33*Math.cos(z/14):mode===1?z*.075-1.1*Math.cos(z/13):mode===0?.46*Math.sin(z/10):0;
   function mesh(geometry,material,x,y,z,parent=scene){
     const object=new T.Mesh(geometry,material);
     object.position.set(x,y,z);
@@ -137,8 +138,8 @@ async function createLandscape(view) {
       const land=mesh(geo,material,0,0,0);
       land.castShadow=false;
     }
-    if(!jumping&&!river&&i!==6)terrain(0,dirt);
-    for(const side of [-1,1])terrain(side,river||jumping?stone:grass);
+    if(!jumping&&!river&&i!==6)terrain(0,i===7?snow:dirt);
+    for(const side of [-1,1])terrain(side,i===7?snow:river||jumping?stone:grass);
     if(i!==1&&i!==5){
       const stream=mesh(new T.PlaneGeometry(i===4?32:340,480,i===4?80:1,i===4?480:1),water,0,jumping?-63:river?0:-1.25,-145);
       stream.rotation.x=-Math.PI/2;
@@ -200,6 +201,14 @@ async function createLandscape(view) {
     if(jumping){
       mesh(new T.BoxGeometry(7,.45,4),wood,0,0,3);
       rope=mesh(new T.CylinderGeometry(.032,.032,1),black,0,0,0);
+    }
+    if(i===7){
+      skis=new T.Group();
+      scene.add(skis);
+      for(const side of [-1,1]){
+        mesh(new T.BoxGeometry(.105,.046,1.85),orange,side*.18,0,0,skis);
+        mesh(new T.BoxGeometry(.105,.045,.32),black,side*.18,.055,-1.06,skis).rotation.x=.35;
+      }
     }
     if(i===5){
       bars=new T.Group();
@@ -265,6 +274,15 @@ async function createLandscape(view) {
       camera.position.set(px,floor(z)+height+bob,-z);
       camera.lookAt(center(z+10)+x*.81,floor(z+10)+height-1.65,-z-10);
       const lean=s.side||0;
+      if(i===7){
+        const pitch=Math.atan(.16+.08*Math.sin(z/15));
+        skis.position.set(px,floor(z)+.08,-z-.42);
+        skis.rotation.set(-pitch,camera.rotation.y-lean*.048,-lean*.05,'YXZ');
+        camera.position.y-=.39;
+        camera.rotateX(-.21);
+        camera.rotateZ(-lean*.043);
+      }
+      if(i===8)camera.rotateZ(.017*Math.sin(z*2.2));
       if(i===6){
         camera.lookAt(center(z+10)+x,s.alt-.91,-z-10);
         camera.rotateZ(-lean*.043);
