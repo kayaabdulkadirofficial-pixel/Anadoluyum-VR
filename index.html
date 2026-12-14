@@ -10,7 +10,9 @@
     />
     <meta name="referrer" content="origin" />
     <link rel="icon" type="image/png" href="anadoluyum-logo.png?v=1" />
-    <link rel="stylesheet" href="styles.css?v=terrain3d-1" />
+    <link rel="stylesheet" href="styles.css?v=fix-20261215-credits" />
+    <link rel="stylesheet" href="trip-planner.css?v=1" />
+    <link rel="canonical" href="https://kayaabdulkadirofficial-pixel.github.io/Anadoluyum-VR/" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,14 +71,19 @@
       <nav>
         <a class="games-link" href="oyunlar.html">Oyunlar</a>
         <a href="#kesfet">Keşfet</a>
+        <a href="#bugun-gez">Gezi önerisi</a>
+        <a href="#gezi-plani">Gezi planım</a>
+        <a href="rota/index.html">Rota sayfaları</a>
         <a href="#gorsel-tur">Atlas</a>
         <a href="#sokak">Sokak</a>
         <a href="#sanal-turlar">360° Turlar</a>
         <a href="#rotalar">453 Rota</a>
         <a href="#vr">VR Vizyonu</a>
+        <a href="#rota-rehberi">Rota rehberi</a>
       </nav>
     </header>
 
+    <noscript><p class="panel" role="status">JavaScript çalışmıyor. Siteyi Chrome gibi bir tarayıcıda internet bağlantısı üzerinden aç.</p></noscript>
     <main>
       <!-- ── Hero ─────────────────────────────────── -->
       <section id="anasayfa" class="hero">
@@ -84,7 +91,8 @@
         <h1>Nerede nefes alacağını, nasıl dinleneceğini ve nereye bakacağını gösteren rehber.</h1>
         <p class="lede"><strong>Anadoluyum VR</strong>; Türkiye'nin doğasını, kültürünü ve şehirlerini bir araya getiren sanal keşif rehberidir. 81 ildeki parkları ve gezi rotalarını fotoğraflar, haritalar ve mevcut 360° görüntülerle keşfedin.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#kesfet">Aktivite keşfet</a>
+          <a class="btn primary" href="#bugun-gez">Bugün nereye gitmeliyim?</a>
+          <a class="btn ghost" href="#kesfet">Aktivite keşfet</a>
           <a class="btn ghost" href="oyunlar.html">Doğa oyunları</a>
           <a class="btn ghost" href="#vr">VR yol haritası</a>
         </div>
@@ -104,29 +112,62 @@
         </dl>
       </section>
 
+      <section id="bugun-gez" class="panel" data-trip-ui><h2>Bugün nereye gitmeliyim?</h2><p>Gezi önerileri hazırlanıyor. <a href="rota/index.html">Tüm rotaları incele.</a></p></section>
+      <section id="gezi-plani" class="panel" data-trip-ui><h2>Gezi planım</h2><p>Favoriler ve gezi planı için JavaScript gereklidir.</p></section>
       <section id="sokak" class="panel">
         <p class="eyebrow">OpenStreetMap · Mapillary</p>
         <h2>Sokak görünümü</h2>
         <label for="street-route">Rota seç</label>
-        <select id="street-route" style="width:100%;margin:12px 0"></select>
-        <iframe id="street-frame" loading="lazy" title="OpenStreetMap rota konumu" style="width:100%;height:clamp(240px,42vh,480px);border:0;border-radius:16px"></iframe>
-        <p>Mapillary’de yeşil çizgilerden birini seçerek sokak fotoğraflarını incele. Her rotada görüntü veya 360° panorama bulunmayabilir.</p>
-        <a class="btn primary" id="street-open" target="_blank" rel="noopener noreferrer">Mapillary’de sokakları gez ↗</a>
+        <select id="street-route" disabled style="width:100%;margin:12px 0"><option>Rotalar hazırlanıyor…</option></select>
+        <p id="street-status" role="status" aria-live="polite">Rota verileri yüklenemezse harita bağlantılarını kullanabilirsin.</p>
+        <iframe id="street-frame" hidden loading="lazy" title="OpenStreetMap rota konumu" style="width:100%;height:clamp(240px,42vh,480px);border:0;border-radius:16px"></iframe>
+        <p>OpenStreetMap rota konumunu gösterir. Mapillary’de yeşil çizgilerden birini seçerek sokak fotoğraflarını incele. Her rotada görüntü veya 360° panorama bulunmayabilir.</p>
+        <div class="map-links">
+          <a class="btn primary" id="street-open" href="https://www.mapillary.com/app/" target="_blank" rel="noopener noreferrer">Mapillary’de sokakları gez ↗</a>
+          <a class="btn ghost" id="street-osm" href="https://www.openstreetmap.org/#map=6/39/35" target="_blank" rel="noopener noreferrer">OpenStreetMap’te aç ↗</a>
+        </div>
       </section>
       <script>
-      window.addEventListener('DOMContentLoaded',()=>{
-        const select=document.getElementById('street-route');
-        const routes=window.ACTIVITIES.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng))
-          .sort((a,b)=>a.city.localeCompare(b.city,'tr'));
-        routes.forEach((r,i)=>select.add(new Option(r.city+' · '+(r.place||r.title),i)));
-        function locate(){
-          const {lat,lng}=routes[select.value];
-          const bounds=[lng-.015,lat-.009,lng+.015,lat+.009];
-          document.getElementById('street-frame').src='https://www.openstreetmap.org/export/embed.html?bbox='+bounds.join(',')+'&layer=mapnik&marker='+lat+','+lng;
-          document.getElementById('street-open').href='https://www.mapillary.com/app/?lat='+lat+'&lng='+lng+'&z=15';
+      window.addEventListener('DOMContentLoaded', () => {
+        const select = document.getElementById('street-route');
+        const frame = document.getElementById('street-frame');
+        const status = document.getElementById('street-status');
+        const osm = document.getElementById('street-osm');
+        const mapillary = document.getElementById('street-open');
+        const routes = (Array.isArray(window.ACTIVITIES) ? window.ACTIVITIES : [])
+          .filter(r => r && Number.isFinite(r.lat) && Math.abs(r.lat) <= 90 && Number.isFinite(r.lng) && Math.abs(r.lng) <= 180)
+          .sort((a, b) => String(a.city || '').localeCompare(String(b.city || ''), 'tr'));
+        select.replaceChildren();
+        if (!routes.length) {
+          select.add(new Option('Konumu bulunan rota yok', ''));
+          select.disabled = true;
+          frame.hidden = true;
+          status.textContent = 'Rota verisi yüklenemedi veya geçerli koordinat bulunamadı. Harita bağlantılarını kullanabilirsin.';
+          return;
         }
-        select.onchange=locate;
-        if(routes.length)locate();
+        routes.forEach((r, i) => select.add(new Option(r.city + ' · ' + (r.place || r.title), String(i))));
+        select.disabled = false;
+        select.value = '0';
+        function locate() {
+          const route = select.value === '' ? null : routes[Number(select.value)];
+          if (!route) {
+            frame.hidden = true;
+            frame.removeAttribute('src');
+            osm.href = 'https://www.openstreetmap.org/#map=6/39/35';
+            mapillary.href = 'https://www.mapillary.com/app/';
+            status.textContent = 'Haritada görüntülemek için bir rota seç.';
+            return;
+          }
+          const {lat, lng} = route;
+          const bounds = [Math.max(-180, lng-.015), Math.max(-90, lat-.009), Math.min(180, lng+.015), Math.min(90, lat+.009)];
+          osm.href = 'https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=15/' + lat + '/' + lng;
+          mapillary.href = 'https://www.mapillary.com/app/?lat=' + lat + '&lng=' + lng + '&z=15';
+          frame.src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bounds.join(',') + '&layer=mapnik&marker=' + lat + ',' + lng;
+          frame.hidden = false;
+          status.textContent = 'Harita boş kalırsa OpenStreetMap bağlantısını kullan. Sokak fotoğraflarını Mapillary’de kontrol et.';
+        }
+        select.addEventListener('change', locate);
+        locate();
       });
       </script>
       <section id="sanal-turlar" class="panel" aria-labelledby="home-tour-title">
@@ -153,8 +194,8 @@
             <option value="https://sanalmuze.gov.tr/TR-317638/ankara-universitesi-oyuncak-muzesi.html" data-tour="35">Ankara Üniversitesi Oyuncak Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/ANTALYA_MUZESI_WEB/" data-tour="36">Antalya Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/BAYBURT-KENAN-YAVUZ-ETNOGRAFYA-MUZESI/" data-tour="37">Bayburt Kenan Yavuz Etnografya Müzesi</option>
-            <option value="https://sanalmuze.gov.tr/TR-371565/bir-idealin-pesinde-ataturk-ve-alaca-hoyuk-sergisi.html" data-tour="38">Bir İdealin Peşinde: Atatürk Ve Alaca Höyük Sergisi</option>
-            <option value="https://sanalmuze.gov.tr/muzeler/CANAKKALE_1915_HILAL_I_AHMER_HASTANESI/" data-tour="41">Çanakkale 1915 Hilal İ Ahmer Hastanesi Canlandırma Alanı</option>
+            <option value="https://sanalmuze.gov.tr/TR-371565/bir-idealin-pesinde-ataturk-ve-alaca-hoyuk-sergisi.html" data-tour="38">Bir İdealin Peşinde: Atatürk ve Alaca Höyük Sergisi</option>
+            <option value="https://sanalmuze.gov.tr/muzeler/CANAKKALE_1915_HILAL_I_AHMER_HASTANESI/" data-tour="41">Çanakkale 1915 Hilal-i Ahmer Hastanesi Canlandırma Alanı</option>
             <option value="https://sanalmuze.gov.tr/muzeler/CANAKKALE_ANADOLU_HAMIDIYE_TABYASI_CST_MUZESI/" data-tour="42">Çanakkale Anadolu Hamidiye Tabyası Çanakkale Savaşları Tarih Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/CANAKKALE_DESTANI_TANITIM_MERKEZI/" data-tour="44">Çanakkale Destanı Tanıtım Merkezi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/CANAKKALE_KILITBAHIR_KALE_MUZESI/" data-tour="45">Çanakkale Kilitbahir Kale Müzesi</option>
@@ -172,12 +213,12 @@
             <option value="https://sanalmuze.gov.tr/muzeler/HATAY_ARKEOLOJI_MUZESI/" data-tour="63">Hatay Arkeoloji Müzesi</option>
             <option value="https://sanalmuze.gov.tr/TR-310899/hazine-muzesi.html" data-tour="64">Hazine Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/ISTANBUL_ARKEOLOJI_MUZELERI/" data-tour="65">İstanbul Arkeoloji Müzeleri</option>
-            <option value="https://sanalmuze.gov.tr/muzeler/ISTANBUL_TURK_VE_ISLAM_ESERLERI_MUZESI/" data-tour="66">İstanbul Türk Ve İslam Eserleri Müzesi</option>
+            <option value="https://sanalmuze.gov.tr/muzeler/ISTANBUL_TURK_VE_ISLAM_ESERLERI_MUZESI/" data-tour="66">İstanbul Türk ve İslam Eserleri Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/ISTANBUL_HAVALIMANI_MUZESI/" data-tour="67">İstanbul Havalimanı Müzesi</option>
-            <option value="https://sanalmuze.gov.tr/muzeler/ISTANBUL-TURK-ISLAM-BIL-TEK-TAR-MUZESI/" data-tour="68">İstanbul İslam Bilim Ve Teknoloji Tarihi Müzesi</option>
+            <option value="https://sanalmuze.gov.tr/muzeler/ISTANBUL-TURK-ISLAM-BIL-TEK-TAR-MUZESI/" data-tour="68">İstanbul İslam Bilim ve Teknoloji Tarihi Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/IZMIR_ATATURK_MUZESI/" data-tour="69">İzmir Atatürk Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/MERSIN_ARKEOLOJI_MUZESI/" data-tour="74">Mersin Müzesi</option>
-            <option value="https://sanalmuze.gov.tr/TR-437145/mke-imalat-i-harbiye-muzesi.html" data-tour="75">Mke İmalat-ı Harbiye Müzesi</option>
+            <option value="https://sanalmuze.gov.tr/TR-437145/mke-imalat-i-harbiye-muzesi.html" data-tour="75">MKE İmalat-ı Harbiye Müzesi</option>
             <option value="https://sanalmuze.gov.tr/TR-397105/muze-kumbaram.html" data-tour="76">Müze Kumbaram</option>
             <option value="https://sanalmuze.gov.tr/muzeler/SAMSUN-GAZI-MUZESI/" data-tour="78">Samsun Gazi Müzesi</option>
             <option value="https://sanalmuze.gov.tr/muzeler/SIVAS-ASIK-VEYSEL-MUZESI/" data-tour="79">Sivas Aşık Veysel Müzesi</option>
@@ -398,7 +439,7 @@
         <div class="section-head">
           <p class="eyebrow">81 il · 453 gezi önerisi</p>
           <h2>453 rota · Şehir şehir keşfet</h2>
-          <p>54 millî park, 279 tabiat parkı ve 87 diğer gezi rotası. Her kaydın ayrıntılarını ve Google Maps bağlantısını açabilirsin.</p>
+          <p>54 millî park, 279 tabiat parkı ve 120 diğer gezi rotası. Her kaydın ayrıntılarını ve Google Maps bağlantısını açabilirsin.</p>
           <p id="routes-list-count" role="status">453 rota listeleniyor.</p>
           <a class="btn primary" href="#kesfet">Şehir, kategori veya park adıyla filtrele ↑</a>
         </div>
@@ -421,7 +462,7 @@
           </ol>
         </div>
       </section>
-      <section id="rota-rehberi" class="panel route-guide"><div class="section-head"><p class="eyebrow">81 il · 453 gezi önerisi</p><h2>Detaylı rota rehberi</h2><p>Her rota için gezi özeti, planlama aşamaları, süre ve harita bağlantıları.</p></div><div id="route-directory" class="route-directory"></div></section>
+      <section id="rota-rehberi" class="panel route-guide"><div class="section-head"><p class="eyebrow">81 il · 453 gezi önerisi</p><h2>Detaylı rota rehberi</h2><p>Her rota için gezi özeti, planlama aşamaları, süre ve harita bağlantıları.</p></div><div id="route-directory" class="route-directory"><p class="empty-state" role="status">Rota rehberi hazırlanıyor. Yüklenmezse sayfayı yenile veya Keşfet bölümünü kullan.</p></div></section>
       <section class="panel" aria-labelledby="home-photo-title">
         <h2 id="home-photo-title">Fotoğraf galerisi</h2>
         <div class="home-photos" id="home-photos">
@@ -488,6 +529,7 @@
         <p id="d-meta" class="meta"></p>
         <p id="d-body"></p>
         <a class="btn primary" id="d-gallery" href="#sanal-turlar">360° turu aç</a>
+        <div class="trip-actions"><a class="btn ghost" id="d-route-page" href="rota/index.html">Rota sayfası</a><button class="btn ghost" id="d-trip-fav" type="button" data-trip-fav="">☆ Favorilere ekle</button><button class="btn primary" id="d-trip-add" type="button" data-trip-add="">+ Güne ekle</button><a class="btn ghost" href="#gezi-plani" id="d-trip-plan">Gezi planım</a></div><p id="trip-dialog-status" role="status" aria-live="polite" data-trip-ui></p>
         <p id="d-tip" class="tip"></p>
         <div class="modal-embed-box">
           <div class="modal-embed-tabs" role="tablist" aria-label="Rota harita görünümü">
@@ -516,14 +558,16 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
-    <script src="data.js?v=rota-foto-453"></script>
+    <script src="data.js?v=fix-20261215-credits"></script>
     <script src="terrain-3d.js?v=terrain3d-1"></script>
-    <script src="app.js?v=terrain3d-1"></script>
-    <script src="photo-credits.js?v=vr-clean-10"></script>
+    <script src="route-paths.js?v=1"></script>
+    <script src="app.js?v=trip-1"></script>
+    <script src="photo-credits.js?v=fix-20261215-credits"></script>
     <script src="atlas-selector.js?v=vr-clean-10"></script>
-    <script src="route-photo-viewer.js?v=terrain3d-1"></script>
+    <script src="route-photo-viewer.js?v=fix-20261215-credits"></script>
     <script src="content-translations.js?v=activities-453"></script>
-    <script src="site-language.js?v=terrain3d-1"></script>
+    <script src="site-language.js?v=trip-1"></script>
+    <script src="trip-planner.js?v=1"></script>
     <script>
       (() => {
         const gallery = document.getElementById("home-photos");

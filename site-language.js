@@ -2,6 +2,12 @@
 (() => {
   "use strict";
   const translations = {
+    "Gezi önerisi":"Trip suggestions", "Gezi planım":"My trip plan", "Rota sayfaları":"Route pages", "Rota sayfası":"Route page", "Bugün nereye gitmeliyim?":"Where should I go today?",
+    "Yapay zekâ ile oluşturulmuş temsili görsel":"AI-generated illustrative image",
+    "Yeniden kullanım izni doğrulanmadı.":"Reuse permission has not been verified.",
+    "Lisans bilgisi belgelenmemiş":"Licence information not documented",
+    "Rota rehberi":"Route guide",
+    "JavaScript çalışmıyor. Siteyi Chrome gibi bir tarayıcıda internet bağlantısı üzerinden aç.":"JavaScript is unavailable. Open the website in a browser such as Chrome over an internet connection.",
     "Keşfet":"Explore","360° Atlas":"360° Atlas","453 Rota":"453 Routes","VR Vizyonu":"VR Vision",
     "Yapay Zekâ Destekli Sanal Gerçeklik Rekreasyon Rehberi":"AI-powered virtual reality recreation guide",
     "Yerin Rengi, Göğün Ufku: Keşfetmenin Yeni Boyutu.":"Colours of the Earth, Horizons of the Sky: A New Dimension of Discovery.",
@@ -27,7 +33,7 @@
     "Ara":"Search","Seçimleri temizle":"Clear filters",
     "Park adı, millî park, tabiat parkı veya şehir ara…":"Search for a park, national park, nature park or city…",
     "81 il · 453 gezi önerisi":"81 provinces · 453 trip ideas","453 rota · Şehir şehir keşfet":"453 routes · Explore city by city",
-    "54 millî park, 279 tabiat parkı ve 87 diğer gezi rotası. Her kaydın ayrıntılarını ve Google Maps bağlantısını açabilirsin.":"54 national parks, 279 nature parks and 87 other routes. Open each route for details and its Google Maps location.",
+    "54 millî park, 279 tabiat parkı ve 120 diğer gezi rotası. Her kaydın ayrıntılarını ve Google Maps bağlantısını açabilirsin.":"54 national parks, 279 nature parks and 120 other routes. Open each route for details and its Google Maps location.",
     "Şehir, kategori veya park adıyla filtrele":"Filter by city, category or park name",
     "Rota içeriğinden başlayıp 360° ve etkileşimli VR adımlarına pilotlarla ilerle.":"Start with route content and develop 360° and interactive VR experiences through pilot projects.",
     "1. İçerik temeli":"1. Content foundation","Destinasyon, etkinlik, erişilebilirlik ve kaynak verisini standartlaştır.":"Standardise destination, activity, accessibility and source information.",
@@ -36,6 +42,23 @@
     "4. Cihaz ve konfor uyumu":"4. Device support and comfort","Performans, okunabilirlik, hareket konforu ve erişilebilirliği ölç.":"Evaluate performance, readability, movement comfort and accessibility.",
     "5. Ölçerek genişlet":"5. Grow through feedback","Yüklenme, görev tamamlama ve geri bildirime göre kapsamı büyüt.":"Expand based on loading performance, task completion and feedback.",
     "Detaylı rota rehberi":"Detailed route guide","Her rota için gezi özeti, planlama aşamaları, süre ve harita bağlantıları.":"Trip summaries, planning steps, durations and map links for each route.",
+    "Sokak görünümü":"Street view",
+    "Rota seç":"Choose a route",
+    "Rotalar hazırlanıyor…":"Preparing routes…",
+    "Rota verileri yüklenemezse harita bağlantılarını kullanabilirsin.":"Use the map links if route data cannot load.",
+    "OpenStreetMap rota konumunu gösterir. Mapillary’de yeşil çizgilerden birini seçerek sokak fotoğraflarını incele. Her rotada görüntü veya 360° panorama bulunmayabilir.":"OpenStreetMap shows the route location. Select a green line in Mapillary to explore street photos. Photos or 360° panoramas may not exist for every route.",
+    "OpenStreetMap rota konumu":"OpenStreetMap route location",
+    "Mapillary’de sokakları gez ↗":"Explore streets in Mapillary ↗",
+    "OpenStreetMap’te aç ↗":"Open in OpenStreetMap ↗",
+    "Konumu bulunan rota yok":"No route with a location",
+    "Rota verisi yüklenemedi veya geçerli koordinat bulunamadı. Harita bağlantılarını kullanabilirsin.":"Route data could not load or has no valid coordinates. Use the map links.",
+    "Haritada görüntülemek için bir rota seç.":"Choose a route to display on the map.",
+    "Harita boş kalırsa OpenStreetMap bağlantısını kullan. Sokak fotoğraflarını Mapillary’de kontrol et.":"If the map stays blank, use the OpenStreetMap link. Check Mapillary for street photos.",
+    "Rota rehberi hazırlanıyor. Yüklenmezse sayfayı yenile veya Keşfet bölümünü kullan.":"Preparing the route guide. If it does not load, refresh the page or use Explore.",
+    "Bu filtrelerle eşleşen rota bulunamadı.":"No routes match these filters.",
+    "Keşfet bölümüne dön":"Return to Explore",
+    "Fotoğraf yüklenemedi":"Photo could not load",
+    "360° görüntü motoru yüklenemedi. Şu anda normal fotoğraf gösteriliyor.":"The 360° viewer could not load. A regular photo is shown instead.",
     "Gezi akışı":"Trip plan","Kaynak":"Source","Resmî kaynak":"Official source","Kapat":"Close",
     "Rota harita görünümü":"Route map view","Rota Uydu ve Harita Gömülü Görünümü":"Embedded route satellite and map view",
     "Uydu ve Harita Gömülü Görünüm":"Embedded satellite and map view",
@@ -46,6 +69,12 @@
     "Yakınlaştır":"Zoom in","Uzaklaştır":"Zoom out","Sıfırla":"Reset","Tam ekran":"Fullscreen"
   };
   const german = {
+  "Trip suggestions":"Ausflugsvorschläge", "My trip plan":"Mein Reiseplan", "Route pages":"Routenseiten", "Route page":"Routenseite", "Where should I go today?":"Wohin soll ich heute gehen?",
+  "AI-generated illustrative image":"KI-generiertes Illustrationsbild",
+  "Reuse permission has not been verified.":"Die Wiederverwendungserlaubnis wurde nicht überprüft.",
+  "Licence information not documented":"Lizenzinformationen nicht dokumentiert",
+  "Route guide":"Routenführer",
+  "JavaScript is unavailable. Open the website in a browser such as Chrome over an internet connection.":"JavaScript ist nicht verfügbar. Öffne die Website in einem Browser wie Chrome über eine Internetverbindung.",
   "Explore": "Entdecken",
   "360° Atlas": "360°-Atlas",
   "453 Routes": "453 Routen",
@@ -105,7 +134,7 @@
   "Search for a park, national park, nature park or city…": "Nach Park, Nationalpark, Naturpark oder Stadt suchen…",
   "81 provinces · 453 trip ideas": "81 Provinzen · 453 Ausflugsideen",
   "453 routes · Explore city by city": "453 Routen · Stadt für Stadt entdecken",
-  "54 national parks, 279 nature parks and 87 other routes. Open each route for details and its Google Maps location.": "54 Nationalparks, 279 Naturparks und 87 weitere Routen. Öffnen Sie eine Route für Details und den Standort auf Google Maps.",
+  "54 national parks, 279 nature parks and 120 other routes. Open each route for details and its Google Maps location.": "54 Nationalparks, 279 Naturparks und 120 weitere Routen. Öffnen Sie eine Route für Details und den Standort auf Google Maps.",
   "Filter by city, category or park name": "Nach Stadt, Kategorie oder Parkname filtern",
   "Start with route content and develop 360° and interactive VR experiences through pilot projects.": "Beginnen Sie mit Routeninhalten und entwickeln Sie in Pilotprojekten 360°- und interaktive VR-Erlebnisse.",
   "1. Content foundation": "1. Inhaltliche Grundlage",
@@ -119,6 +148,23 @@
   "5. Grow through feedback": "5. Anhand von Rückmeldungen erweitern",
   "Expand based on loading performance, task completion and feedback.": "Den Umfang anhand von Ladezeiten, Aufgabenerfüllung und Rückmeldungen erweitern.",
   "Detailed route guide": "Ausführlicher Routenführer",
+  "Street view": "Straßenansicht",
+  "Choose a route": "Route auswählen",
+  "Preparing routes…": "Routen werden vorbereitet…",
+  "Use the map links if route data cannot load.": "Wenn Routendaten nicht geladen werden, nutze die Kartenlinks.",
+  "OpenStreetMap shows the route location. Select a green line in Mapillary to explore street photos. Photos or 360° panoramas may not exist for every route.": "OpenStreetMap zeigt den Routenstandort. Wähle in Mapillary eine grüne Linie, um Straßenfotos anzusehen. Nicht jede Route bietet Fotos oder 360°-Panoramen.",
+  "OpenStreetMap route location": "Routenstandort in OpenStreetMap",
+  "Explore streets in Mapillary ↗": "Straßen in Mapillary erkunden ↗",
+  "Open in OpenStreetMap ↗": "In OpenStreetMap öffnen ↗",
+  "No route with a location": "Keine Route mit Standort",
+  "Route data could not load or has no valid coordinates. Use the map links.": "Routendaten konnten nicht geladen werden oder enthalten keine gültigen Koordinaten. Nutze die Kartenlinks.",
+  "Choose a route to display on the map.": "Wähle eine Route für die Kartenansicht.",
+  "If the map stays blank, use the OpenStreetMap link. Check Mapillary for street photos.": "Wenn die Karte leer bleibt, nutze den OpenStreetMap-Link. Prüfe Mapillary auf Straßenfotos.",
+  "Preparing the route guide. If it does not load, refresh the page or use Explore.": "Der Routenführer wird vorbereitet. Falls er nicht lädt, lade die Seite neu oder nutze Entdecken.",
+  "No routes match these filters.": "Keine Route entspricht diesen Filtern.",
+  "Return to Explore": "Zurück zu Entdecken",
+  "The 360° viewer could not load. A regular photo is shown instead.": "Der 360°-Viewer konnte nicht geladen werden. Stattdessen wird ein normales Foto angezeigt.",
+  "Photo could not load": "Foto konnte nicht geladen werden",
   "Trip summaries, planning steps, durations and map links for each route.": "Ausflugsübersichten, Planungsschritte, Dauer und Kartenlinks für jede Route.",
   "Trip plan": "Ausflugsplan",
   "Source": "Quelle",
@@ -151,7 +197,7 @@
     if(!fullTexts[tr]) fullTexts[tr]={en,de:german[en]||en};
   }
   const records = new WeakMap();
-  const ignored = "script,style,noscript,code,textarea,[data-language-control]";
+  const ignored = "script,style,noscript,code,textarea,[data-language-control],[data-trip-ui],[data-trip-fav],[data-trip-add]";
   let language = "tr";
   try { const saved=localStorage.getItem("alagok-language"); if(["en","de"].includes(saved)) language=saved; } catch {}
   const control = document.createElement("label");

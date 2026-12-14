@@ -112,6 +112,7 @@ function mountVr360OrPhoto(containerId, item, onSwitchToTerrain) {
 
   if ((item.pano360Scenes || item.pano360) && window.pannellum) {
     const viewer = window.pannellum.viewer(containerId, buildPannellumSceneConfig(item));
+    if (viewer?.isPhotoFallback) return viewer;
     const sceneCount = item.pano360Scenes?.scenes ? Object.keys(item.pano360Scenes.scenes).length : 1;
     const banner = document.createElement("div");
     banner.className = "pano360-banner";
@@ -181,6 +182,11 @@ function matches(item, q) {
     words.every(word => hay.includes(word));
 }
 
+function routePageUrl(id) {
+  const slug=window.ANADOLUYUM_ROUTE_PATHS?.[id];
+  return slug ? "rota/"+slug+"/"+(location.protocol==="file:"?"index.html":"") : "rota/index.html";
+}
+
 function render() {
   const q = normalize((search.value || "").trim());
   const items = window.ACTIVITIES.filter((item) => matches(item, q));
@@ -204,6 +210,7 @@ function render() {
           <p class="tag"><span class="activity-icon" aria-hidden="true">${item.icon || categoryIcons[item.category] || "✦"}</span> ${item.tag} &middot; ${item.city}${item.pano360 ? '<span class="card-360-badge">360° VR</span>' : ""}</p>
           <h3>${item.title}</h3>
           <p class="card-duration">${item.duration}</p>
+          ${item.imageType === "illustration" ? '<p class="photo-note">Yapay zekâ ile oluşturulmuş temsili görsel</p>' : ''}
         </div>
       </button>`
     )
@@ -219,6 +226,7 @@ function render() {
         <p>${item.body}</p>
         <p>${item.duration}</p>
         <button type="button" class="btn primary" data-route-open="${item.id}">Rota ayrıntıları</button>
+        <a class="btn ghost" href="${routePageUrl(item.id)}">Rota sayfası</a>
       </article>`).join("") : '<p>Bu seçimle eşleşen rota yok. Keşfet bölümünden filtreleri temizleyebilirsin.</p>';
   }
   routeDirectory.innerHTML = items.map(item => {
@@ -228,9 +236,13 @@ function render() {
     else if (["arkeoloji","muze","inanc","kultur"].includes(item.category)) steps = [place + " için ziyaret saati, bilet ve kapalı gün bilgisini doğrula.", "Mekânı ve kültürel mirası kendi akışında keşfet.", "Fotoğraf ve ziyaret kurallarına uy."];
     else if (["magara","selale"].includes(item.category)) steps = ["Mevsim, hava ve alanın ziyarete açık olup olmadığını kontrol et.", place + " çevresindeki işaretli ziyaret güzergâhını takip et.", "Zemin ve hava koşullarına uygun giysi ve ayakkabı seç."];
     else steps = [place + " için ulaşım ve hava durumunu yola çıkmadan kontrol et.", "Ziyaret alanında keşif ve manzara molası ver.", "Dönüş saatini ve ulaşım planını önceden belirle."];
-    return '<article class="route-detail">' + (item.image ? '<img src="' + item.image + '" alt="' + (item.imageAlt || place) + '" loading="lazy">' : '<div class="route-cover"><span>' + (item.icon || "🌿") + '</span><small>Fotoğraf henüz eklenmedi</small></div>') + '<div class="route-detail-content"><p class="tag">' + (item.icon || "✦") + ' ' + item.tag + ' · ' + item.city + '</p><h3>' + item.title + '</h3><p>' + item.body + '</p><div class="route-facts"><span>⏱ ' + item.duration + '</span><span>📍 ' + place + '</span></div><h4>Gezi akışı</h4><ol>' + steps.map(step => '<li>' + step + '</li>').join("") + '</ol><p class="tip">' + (item.tip || "Ziyaret öncesi açılış saatlerini, ulaşımı ve alan kurallarını doğrulayın.") + '</p>' + (item.source ? '<div class="map-links"><a href="' + item.source + '" target="_blank" rel="noopener noreferrer">Kaynak ↗</a></div>' : '') + '</div></article>';
+    const osmUrl = Number.isFinite(item.lat) && Math.abs(item.lat) <= 90 && Number.isFinite(item.lng) && Math.abs(item.lng) <= 180
+      ? 'https://www.openstreetmap.org/?mlat=' + item.lat + '&mlon=' + item.lng + '#map=15/' + item.lat + '/' + item.lng
+      : 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(place + ', ' + item.city + ', Türkiye');
+    return '<article class="route-detail" data-route-id="' + item.id + '">' + (item.image ? '<img src="' + item.image + '" alt="' + (item.imageAlt || place) + '" loading="lazy">' : '<div class="route-cover"><span>' + (item.icon || "🌿") + '</span><small>Fotoğraf henüz eklenmedi</small></div>') + '<div class="route-detail-content"><p class="tag">' + (item.icon || "✦") + ' ' + item.tag + ' · ' + item.city + '</p><h3>' + item.title + '</h3><p>' + item.body + '</p><div class="route-facts"><span>⏱ ' + item.duration + '</span><span>📍 ' + place + '</span></div><h4>Gezi akışı</h4><ol>' + steps.map(step => '<li>' + step + '</li>').join("") + '</ol><p class="tip">' + (item.tip || "Ziyaret öncesi açılış saatlerini, ulaşımı ve alan kurallarını doğrulayın.") + '</p>' + '<div class="map-links"><a href="' + osmUrl + '" target="_blank" rel="noopener noreferrer">OpenStreetMap’te aç ↗</a>' + (item.source ? '<a href="' + item.source + '" target="_blank" rel="noopener noreferrer">Kaynak ↗</a>' : '') + '</div><div class="trip-actions"><a class="btn ghost" href="' + routePageUrl(item.id) + '">Rota sayfası</a></div>' + '</div></article>';
   }).join("");
   if (!items.length) {
+    routeDirectory.innerHTML = '<div class="empty-state" role="status"><p>Bu filtrelerle eşleşen rota bulunamadı.</p><a class="btn ghost" href="#kesfet">Keşfet bölümüne dön</a></div>';
     grid.innerHTML = city && !cityTotal
       ? "<p class='empty-state'>Bu şehir için ayrıntılı rota içeriği henüz eklenmedi. Yukarıdaki bağlantıdan şehir haritasını açabilir veya başka bir il seçebilirsiniz.</p>"
       : "<p class='empty-state'>Bu seçimlere uygun rota bulunamadı. Aramayı veya kategoriyi değiştirin ya da seçimleri temizleyin.</p>";
@@ -310,6 +322,12 @@ function openDetail(id) {
   const item = window.ACTIVITIES.find((a) => a.id === id);
   if (!item) return;
   currentModalItem = item;
+  dialog.dataset.routeId = item.id;
+  document.getElementById("d-route-page").href = routePageUrl(item.id);
+  document.getElementById("d-trip-fav").dataset.tripFav = item.id;
+  document.getElementById("d-trip-add").dataset.tripAdd = item.id;
+  document.getElementById("trip-dialog-status").textContent = "";
+  window.anadoluyumTripUpdate?.();
   document.getElementById("d-gallery").href = "sanal-turlar.html?rota=" + encodeURIComponent(item.id);
   document.getElementById("d-tag").textContent = `${item.icon || categoryIcons[item.category] || "✦"} ${item.tag} \u00b7 ${item.city}`;
   document.getElementById("d-title").textContent = item.title;
@@ -362,6 +380,7 @@ grid.addEventListener("click", (event) => {
   if (card) openDetail(card.dataset.id);
 });
 
+document.getElementById("d-trip-plan")?.addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", (e) => {
   if (e.target === dialog) dialog.close();
 });
@@ -372,6 +391,21 @@ dialog.addEventListener("close", () => {
 });
 
 document.querySelector(".close").addEventListener("click", () => dialog.close());
+
+// Failed route photos must not leave a blank guide card.
+routeDirectory.addEventListener("error", event => {
+  const img = event.target;
+  if (!img.matches?.(".route-detail > img")) return;
+  const cover = document.createElement("div");
+  cover.className = "route-cover";
+  const icon = document.createElement("span");
+  icon.textContent = "🖼️";
+  icon.setAttribute("aria-hidden", "true");
+  const note = document.createElement("small");
+  note.textContent = "Fotoğraf yüklenemedi";
+  cover.append(icon, note);
+  img.replaceWith(cover);
+}, true);
 
 render();
 
@@ -478,6 +512,7 @@ if (tourScene) {
     if (!tourSlides.length) return;
     tourIndex = (index + tourSlides.length) % tourSlides.length;
     const item = tourSlides[tourIndex];
+    tourScene.dataset.routeId = item.id;
     document.getElementById("tour-gallery").href = "sanal-turlar.html?rota=" + encodeURIComponent(item.id);
     tourScene.classList.remove("is-moving");
     tourImage.hidden = !item.image;
@@ -606,3 +641,10 @@ document.getElementById("routes-list")?.addEventListener("click", event => {
   const button = event.target.closest("[data-route-open]");
   if (button) openDetail(button.dataset.routeOpen);
 });
+
+// Do not leave broken image icons in the mobile discovery grid.
+grid.addEventListener("error", event => {
+  const img=event.target; if (!(img instanceof HTMLImageElement) || !img.classList.contains("card-img")) return;
+  const cover=document.createElement("div");cover.className="route-cover";
+  const message=document.createElement("small");message.textContent="Fotoğraf yüklenemedi";cover.append(message);img.replaceWith(cover);
+}, true);

@@ -51,6 +51,7 @@ function mount(container,options){
  const caption=document.createElement("div");caption.id=captionId;caption.className=captionId;
  const brand=document.createElement("strong");brand.textContent="Anadoluyum VR · Rota inceleme";
  caption.append(brand);
+ if(item.imageType==="illustration"){const note=document.createElement("p");note.textContent="Yapay zekâ ile oluşturulmuş temsili görsel";caption.append(note);}
  if(item.imageSource){const a=document.createElement("a");a.href=item.imageSource;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Fotoğraf kaynağı ↗";caption.append(a);}
  pano.parentElement.after(caption);
  if(window.ResizeObserver){pano._alagokResize=new ResizeObserver(paint);pano._alagokResize.observe(stage);}
@@ -65,7 +66,26 @@ window.pannellum.viewer=function(container,options){
  if(["d-pano","tour-pano"].includes(id)){
   document.getElementById(id==="tour-pano"?"alagok-atlas-photo-caption":"alagok-photo-caption")?.remove();
  }
- if(originalViewer)return originalViewer.call(this,container,options);
+ if(originalViewer){
+  try{return originalViewer.call(this,container,options);}
+  catch(error){if(!["d-pano","tour-pano"].includes(id))throw error;}
+ }
+ // A blocked or unavailable CDN must not break route selection or imply a real 360° view.
+ if(["d-pano","tour-pano"].includes(id)){
+  const scene=options.scenes?.[options.default?.firstScene];
+  const panorama=options.panorama||scene?.panorama;
+  const title=options.title||scene?.title;
+  const item=window.ACTIVITIES.find(x=>x.title===title)||window.ACTIVITIES.find(x=>x.pano360===panorama);
+  const viewer=mount(container,{title:item?.title||title,panorama:item?.image||panorama});
+  const pano=typeof container==="string"?document.getElementById(container):container;
+  const caption=document.getElementById(id==="tour-pano"?"alagok-atlas-photo-caption":"alagok-photo-caption");
+  const notice=document.createElement("p");notice.setAttribute("role","status");
+  notice.textContent="360° görüntü motoru yüklenemedi. Şu anda normal fotoğraf gösteriliyor.";
+  (caption||pano).prepend(notice);
+  if(item?.pano360Source){const link=document.createElement("a");link.href=item.pano360Source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Orijinal 360° kaynak ↗";(caption||pano).append(document.createElement("br"),link);}
+  viewer.isPhotoFallback=true;
+  return viewer;
+ }
  throw new Error("Bu panorama biçimi desteklenmiyor");
 };
 const active=document.querySelector("[data-tour-mode].active");

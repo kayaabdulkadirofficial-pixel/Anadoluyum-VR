@@ -476,3 +476,13 @@ footer {
 /* Bölüm altı aksiyonlar */
 .tour-footer-actions { display:flex; justify-content:center; padding:.2rem 1rem 1.4rem; }
 .tour-footer-actions .map-link { background:var(--gold); color:var(--ink); border-color:transparent; font-weight:600; }
+
+/* Route guide and street-map fallbacks */
+#street-frame[hidden] { display:none; }
+#street-status { color:var(--muted); overflow-wrap:anywhere; }
+.route-detail > .route-cover { height:auto; min-height:300px; align-self:stretch; border-bottom:0; }
+.route-directory > .empty-state { padding:1.2rem; border:1px solid var(--line); border-radius:16px; }
+@media(max-width:700px) { .route-detail > .route-cover { min-height:180px; } }
+
+.photo-credit{display:block;font-size:.82rem;line-height:1.55;margin-top:.7rem;overflow-wrap:anywhere;color:var(--muted)}.photo-credit a{color:var(--gold);text-decoration:underline}.photo-credit p,.photo-note{margin:.3rem 0}.photo-note{font-size:.8rem;color:var(--gold)}.atlas-photo-credit{padding-inline:.75rem}.route-detail-content{min-width:0}.topbar nav a{min-height:44px}
+@media(max-width:700px){.route-detail-content .map-links .btn,.photo-credit a{overflow-wrap:anywhere}.topbar .language-control{max-width:100%}.route-detail-content .map-links{align-items:flex-start}}

@@ -1,0 +1,10 @@
+﻿ANADOLUYUM VR — TELEFONDA AÇMA
+
+Android telefon: Chrome tarayıcısında mevcut web sitesini aç:
+https://kayaabdulkadirofficial-pixel.github.io/Anadoluyum-VR/
+
+Yeni ZIP henüz canlı siteye yayımlanmadı. Telefonun ZIP/HTML dosya önizleyicisi gerçek web sunucusu değildir; JavaScript, 3D, VR, harita ve uzak fotoğraf bileşenleri eksik çalışabilir. Güncellenen sürümü internet sitesi gibi açabilmek için HTTPS sunucusuna yayımlanması gerekir. Chrome menüsünde Masaüstü sitesi seçeneği kapalı olmalı.
+
+Windows: ZIP'i ayrı klasöre çıkar, mevcut dosyalarının üzerine yazma. Python varsa proje klasöründe python -m http.server 8000 --bind 127.0.0.1 komutunu çalıştır, bilgisayarında http://127.0.0.1:8000/ adresini aç. Bu yerel testtir; telefon için internet bağlantısı değildir. Canlı haritalar ve uzak görseller internet gerektirir.
+
+Bu paket yayın adayıdır. Görsel izinleri ve canlı ortam doğrulaması tamamlanmadan yayın önerilmez. GitHub, Vercel ve kullanıcının orijinal dosyaları değiştirilmedi.

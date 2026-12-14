@@ -18,7 +18,8 @@ window.ACTIVITIES = [
         "lng": 34.8467,
         "heading": 140,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "eskikaraagac-kus",
@@ -39,7 +40,8 @@ window.ACTIVITIES = [
         "lng": 28.6094,
         "heading": 200,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "safranbolu-fotograf",
@@ -60,7 +62,8 @@ window.ACTIVITIES = [
         "lng": 32.6939,
         "heading": 60,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "belgrad",
@@ -76,7 +79,12 @@ window.ACTIVITIES = [
         "lng": 28.9711,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "User:Yonca",
+        "imageLicense": "CC BY 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Belgradormani2.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "emirgan",
@@ -158,7 +166,12 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageArtist": "Nevit Dilmen",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Emirgan_04325.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "kadikoy",
@@ -174,7 +187,12 @@ window.ACTIVITIES = [
         "lng": 29.0268,
         "heading": 230,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "KOKO",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Moda_IMAGE.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "sile",
@@ -190,7 +208,12 @@ window.ACTIVITIES = [
         "lng": 29.6133,
         "heading": 40,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "User:Darwinek",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C5%9Eile_6921.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "adalar",
@@ -211,7 +234,12 @@ window.ACTIVITIES = [
             "İstanbul"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/28/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageArtist": "Metuboy",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:BuyukadaMainSquare.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "anitkabir",
@@ -227,7 +255,12 @@ window.ACTIVITIES = [
         "lng": 32.8369,
         "heading": 315,
         "pitch": 10,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "William Neuheisel from DC, US",
+        "imageLicense": "CC BY 2.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Ataturk%27s_Mausoleum_(6225341313).jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "eymir",
@@ -243,7 +276,12 @@ window.ACTIVITIES = [
         "lng": 32.8286,
         "heading": 60,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Nedim Ardoğa",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Lake_Eymir.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "haci-bayram",
@@ -259,7 +297,12 @@ window.ACTIVITIES = [
         "lng": 32.8578,
         "heading": 110,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Bernard Gagnon",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Haci_Bayram_Mosque_02.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "konyaalti",
@@ -275,7 +318,12 @@ window.ACTIVITIES = [
         "lng": 30.6486,
         "heading": 210,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Esginmurat",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Falezlerden_Antalya_Konyaalt%C4%B1_Plaj%C4%B1na_do%C4%9Fru_bir_g%C3%B6r%C3%BCn%C3%BCm.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "termessos",
@@ -291,7 +339,12 @@ window.ACTIVITIES = [
         "lng": 30.4642,
         "heading": 180,
         "pitch": 10,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Ingo Mehling",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Termessos_-_Theater.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "duden",
@@ -307,7 +360,12 @@ window.ACTIVITIES = [
         "lng": 30.7833,
         "heading": 170,
         "pitch": -5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Sharon Hahn Darlin",
+        "imageLicense": "CC BY 2.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Antalya,_Turkey_March_2022_-_D%C3%BCden_Park_-_Lower_D%C3%BCden_Waterfalls.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "kordon",
@@ -323,7 +381,12 @@ window.ACTIVITIES = [
         "lng": 27.1419,
         "heading": 280,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "A.Savin",
+        "imageLicense": "FAL",
+        "imageLicenseUrl": "http://artlibre.org/licence/lal/en",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:TR_Izmir_asv2020-02_img16_Alsancak_seaside.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "cesme",
@@ -339,7 +402,12 @@ window.ACTIVITIES = [
         "lng": 26.3686,
         "heading": 20,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Raicem",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Il%C4%B1ca_Beach_in_%C3%87e%C5%9Fme,_%C4%B0zmir.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "efes",
@@ -355,7 +423,12 @@ window.ACTIVITIES = [
         "lng": 27.3409,
         "heading": 250,
         "pitch": 10,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Benh LIEU SONG",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Ephesus_Celsus_Library_Fa%C3%A7ade.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "goreme",
@@ -371,7 +444,12 @@ window.ACTIVITIES = [
         "lng": 34.8447,
         "heading": 140,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "MusikAnimal",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:G%C3%B6reme_town_and_valley_2015.JPG",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "balon",
@@ -387,7 +465,12 @@ window.ACTIVITIES = [
         "lng": 34.8289,
         "heading": 75,
         "pitch": 15,
-        "fov": 90
+        "fov": 90,
+        "imageArtist": "Arian Zwegers from Brussels, Belgium",
+        "imageLicense": "CC BY 2.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "uludag",
@@ -408,7 +491,12 @@ window.ACTIVITIES = [
             "Bursa"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/27/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageArtist": "Kartal Arikan",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Uluda%C4%9F_-_Olympos_Misios.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "bursa-koza",
@@ -424,7 +512,12 @@ window.ACTIVITIES = [
         "lng": 29.0628,
         "heading": 90,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Christine und Hagen Graf from Fitou, France",
+        "imageLicense": "CC BY 2.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Bursa,_Turkey_(4505709750).jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "uzungol",
@@ -445,7 +538,12 @@ window.ACTIVITIES = [
             "Trabzon"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/28/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageArtist": "Ozbakanelwan",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Uzung%C3%B6l,_Trabzon.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "sumela",
@@ -461,7 +559,12 @@ window.ACTIVITIES = [
         "lng": 39.6583,
         "heading": 195,
         "pitch": 15,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Bjørn Christian Tørrissen",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Sumela_From_Across_Valley.JPG",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "bodrum-kale",
@@ -477,7 +580,12 @@ window.ACTIVITIES = [
         "lng": 27.4292,
         "heading": 180,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "User: (WT-shared) Johnycanal at  wts wikivoyage",
+        "imageLicense": "CC BY-SA 1.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:BodrumCastlesoutheast.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "bodrum-sahil",
@@ -493,7 +601,12 @@ window.ACTIVITIES = [
         "lng": 27.3825,
         "heading": 165,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Tanya Dedyukhina",
+        "imageLicense": "CC BY 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Bodrum_Bitez_bay_-_panoramio.jpg",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "palandoken",
@@ -509,7 +622,12 @@ window.ACTIVITIES = [
         "lng": 41.2819,
         "heading": 170,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Bjørn Christian Tørrissen",
+        "imageLicense": "CC BY-SA 3.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Palandoken_Erzurum_2009.JPG",
+        "imageRightsStatus": "project-record"
     },
     {
         "id": "safranbolu",
@@ -522,12 +640,17 @@ window.ACTIVITIES = [
         "body": "Tarihi sokaklar, ahşap konaklar ve küçük müze duraklarıyla yavaş tempolu kent rotası.",
         "tip": "Taş döşeli sokaklar için rahat ayakkabı giyin; güncel ziyaret bilgisini kontrol edin.",
         "icon": "🏛️",
-        "imageAlt": "Temsili görsel: Safranbolu eski çarşı yürüyüşü",
+        "imageAlt": "Temsili yapay zekâ görseli: Safranbolu eski çarşı yürüyüşü",
         "lat": 41.245,
         "lng": 32.6939,
         "heading": 60,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "amasra",
@@ -540,12 +663,17 @@ window.ACTIVITIES = [
         "body": "Liman çevresi, kale dokusu ve kıyı manzaralarını birleştiren kısa keşif yürüyüşü.",
         "tip": "Kıyıda rüzgâr değişebilir; deniz koşullarına ve yerel uyarılara dikkat edin.",
         "icon": "🌊",
-        "imageAlt": "Temsili görsel: Amasra kıyı ve kale rotası",
+        "imageAlt": "Temsili yapay zekâ görseli: Amasra kıyı ve kale rotası",
         "lat": 41.7506,
         "lng": 32.3867,
         "heading": 310,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "mardin-merkez",
@@ -558,12 +686,17 @@ window.ACTIVITIES = [
         "body": "Taş mimariyi, çarşıları ve ovaya bakan seyir noktalarını keşfet.",
         "tip": "Eğimli ve basamaklı sokaklar için süre planlayın; ziyaret kurallarına uyun.",
         "icon": "🕌",
-        "imageAlt": "Temsili görsel: Mardin taş sokaklar ve teraslar",
+        "imageAlt": "Temsili yapay zekâ görseli: Mardin taş sokaklar ve teraslar",
         "lat": 37.3125,
         "lng": 40.735,
         "heading": 175,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "gobeklitepe",
@@ -576,12 +709,17 @@ window.ACTIVITIES = [
         "body": "Arkeolojik alanı ve ziyaretçi anlatımını takip ederek tarih odaklı gezi yap.",
         "tip": "Giriş ve ziyaret saatlerini resmi kanaldan kontrol edin; yazın su bulundurun.",
         "icon": "🏺",
-        "imageAlt": "Temsili görsel: Göbeklitepe arkeoloji gezisi",
+        "imageAlt": "Temsili yapay zekâ görseli: Göbeklitepe arkeoloji gezisi",
         "lat": 37.2231,
         "lng": 38.9225,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "nemrut",
@@ -594,7 +732,7 @@ window.ACTIVITIES = [
         "body": "Yüksek rakımlı manzara rotasında gün doğumu ve anıtsal heykelleri deneyimle.",
         "tip": "Sezon, yol ve hava koşullarını doğrulayın; sıcak katman alın.",
         "icon": "🌄",
-        "imageAlt": "Temsili görsel: Nemrut Dağı gün doğumu rotası",
+        "imageAlt": "Temsili yapay zekâ görseli: Nemrut Dağı gün doğumu rotası",
         "lat": 37.9808,
         "lng": 38.7408,
         "heading": 90,
@@ -605,7 +743,12 @@ window.ACTIVITIES = [
             "Malatya"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/27/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "van-akdamar",
@@ -618,12 +761,17 @@ window.ACTIVITIES = [
         "body": "Van Gölü manzarasıyla tekne yolculuğunu ada ve kültürel miras ziyaretiyle birleştir.",
         "tip": "Seferler hava ve sezona bağlı olabilir; güncel bilgiyi kontrol edin.",
         "icon": "⛴️",
-        "imageAlt": "Temsili görsel: Akdamar Adası kültür ve göl gezisi",
+        "imageAlt": "Temsili yapay zekâ görseli: Akdamar Adası kültür ve göl gezisi",
         "lat": 38.3406,
         "lng": 43.0369,
         "heading": 220,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "hasankeyf",
@@ -636,12 +784,17 @@ window.ACTIVITIES = [
         "body": "Müze ve seyir noktaları üzerinden bölgenin tarihini ve Dicle peyzajını keşfet.",
         "tip": "Açık alanlarda güneşten korunun; ziyaret alanlarını güncel kaynaklardan doğrulayın.",
         "icon": "🏺",
-        "imageAlt": "Temsili görsel: Hasankeyf müze ve manzara gezisi",
+        "imageAlt": "Temsili yapay zekâ görseli: Hasankeyf müze ve manzara gezisi",
         "lat": 37.7119,
         "lng": 41.4119,
         "heading": 150,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "saklikent",
@@ -654,7 +807,7 @@ window.ACTIVITIES = [
         "body": "Kanyon çevresinde serin hava ve su sesleri eşliğinde doğa gezisi yap.",
         "tip": "Su seviyesi ve işletme uyarılarını izleyin; kaymaz ayakkabı kullanın.",
         "icon": "🥾",
-        "imageAlt": "Temsili görsel: Saklıkent kanyon doğa yürüyüşü",
+        "imageAlt": "Temsili yapay zekâ görseli: Saklıkent kanyon doğa yürüyüşü",
         "lat": 36.475,
         "lng": 29.4036,
         "heading": 110,
@@ -665,7 +818,12 @@ window.ACTIVITIES = [
             "Antalya"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/27/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "kackar",
@@ -678,12 +836,17 @@ window.ACTIVITIES = [
         "body": "Yayla çevresinde manzara ve hafif yürüyüş için hava koşullarına göre rota seç.",
         "tip": "Sis ve yağış hızla değişebilir; yerel ve güncel parkur bilgisi alın.",
         "icon": "⛰️",
-        "imageAlt": "Temsili görsel: Kaçkar yayla manzara yürüyüşü",
+        "imageAlt": "Temsili yapay zekâ görseli: Kaçkar yayla manzara yürüyüşü",
         "lat": 40.9167,
         "lng": 41.1333,
         "heading": 140,
         "pitch": 10,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "catalhoyuk",
@@ -696,12 +859,17 @@ window.ACTIVITIES = [
         "body": "Arkeolojik alan ve sergiler üzerinden yerleşik yaşamın tarihini keşfet.",
         "tip": "Ziyaret saatlerini ve erişim bilgisini önceden kontrol edin.",
         "icon": "🧭",
-        "imageAlt": "Temsili görsel: Çatalhöyük kültürel miras ziyareti",
+        "imageAlt": "Temsili yapay zekâ görseli: Çatalhöyük kültürel miras ziyareti",
         "lat": 37.6675,
         "lng": 32.8283,
         "heading": 90,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "amasya-nehir",
@@ -714,12 +882,17 @@ window.ACTIVITIES = [
         "body": "Nehir kıyısında tarihi kent dokusu ve manzara duraklarıyla düşük tempolu yürüyüş.",
         "tip": "Kıyı ve köprülerde yaya yönlendirmelerine uyun.",
         "icon": "🚶",
-        "imageAlt": "Temsili görsel: Amasya Yeşilırmak kent yürüyüşü",
+        "imageAlt": "Temsili yapay zekâ görseli: Amasya Yeşilırmak kent yürüyüşü",
         "lat": 40.6536,
         "lng": 35.8331,
         "heading": 250,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageType": "illustration",
+        "imageArtist": "Anadoluyum VR proje kaydı",
+        "imageLicense": "Lisans bilgisi belgelenmemiş",
+        "imageSource": "image-credits.html#temsili-gorseller",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "pamukkale",
@@ -728,16 +901,21 @@ window.ACTIVITIES = [
         "category": "doga",
         "tag": "Doğa",
         "duration": "Yarım gün",
-        "image": "images/pamukkale.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/The_Travertine_terraces_of_Pamukkale.jpg/960px-The_Travertine_terraces_of_Pamukkale.jpg",
         "body": "Kalsiyum oksitli termal suların oluşturduğu bembeyaz pamuksu teraslar ve hemen üstündeki Hierapolis antik kenti ile antik tiyatro.",
         "tip": "Travertenlerde ayakkabısız yürünür; yanınıza ayakkabı çantası ve güneş gözlüğü alın.",
         "icon": "♨️",
-        "imageAlt": "Pamukkale travertenleri ve Hierapolis",
+        "imageAlt": "Pamukkale travertenleri",
         "lat": 37.9206,
         "lng": 29.1208,
         "heading": 200,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Slyronit",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:The_Travertine_terraces_of_Pamukkale.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "salda",
@@ -746,11 +924,11 @@ window.ACTIVITIES = [
         "category": "tabiat",
         "tag": "Tabiat Parkları",
         "duration": "2–3 saat",
-        "image": "images/salda.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Lake_Salda.jpg/960px-Lake_Salda.jpg",
         "body": "Hidromanyezit mineralli beyaz kumsalı ve turkuaz suyuyla krater gölü. Jeolojik yapısı Mars yüzeyiyle benzerlik gösterir.",
         "tip": "Koruma alanlarındaki beyaz adacıklara basmayın; belirlenen yürüyüş bantlarını kullanın.",
         "icon": "🌊",
-        "imageAlt": "Salda Gölü kıyı görünümü",
+        "imageAlt": "Salda Gölü kıyısı",
         "lat": 37.5472,
         "lng": 29.6694,
         "heading": 45,
@@ -760,7 +938,12 @@ window.ACTIVITIES = [
             "Burdur"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/28/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageArtist": "Huanforu",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Lake_Salda.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "ayder",
@@ -773,12 +956,17 @@ window.ACTIVITIES = [
         "body": "Kaçkar Dağları eteklerinde ladin ve kayın ormanları, Gelintülü Şelalesi ve tarihi taş köprüler boyunca yayla havası.",
         "tip": "Anlık sis ve yağmura karşı su geçirmez yağmurluk bulundurun.",
         "icon": "🌲",
-        "imageAlt": "Ayder Yaylası ve Fırtına Vadisi",
+        "imageAlt": "Ayder Yaylası",
         "lat": 40.9522,
         "lng": 41.1025,
         "heading": 125,
         "pitch": 10,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Karduelis (chansey)",
+        "imageLicense": "CC0 1.0",
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Ayder-2.jpg",
+        "imageRightsStatus": "hash-matched"
     },
     {
         "id": "oludeniz",
@@ -787,16 +975,21 @@ window.ACTIVITIES = [
         "category": "su",
         "tag": "Su",
         "duration": "Tam gün",
-        "image": "images/oludeniz.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/%C3%96l%C3%BCdeniz_lagoon.jpg/960px-%C3%96l%C3%BCdeniz_lagoon.jpg",
         "body": "Dalga almayan durgun turkuaz lagünde yüzme molası veya Babadağ'dan süzülerek Kumburnu'nu gökyüzünden izleme.",
         "tip": "Milli park girişi olan Kumburnu tarafı çocuklu aileler ve sakin yüzüş için çok daha uygundur.",
         "icon": "🪂",
-        "imageAlt": "Ölüdeniz lagünü görünümü",
+        "imageAlt": "Ölüdeniz lagünü",
         "lat": 36.5494,
         "lng": 29.1156,
         "heading": 270,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Hsuparneeuq",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%96l%C3%BCdeniz_lagoon.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "yedigoller",
@@ -805,11 +998,11 @@ window.ACTIVITIES = [
         "category": "milli",
         "tag": "Millî Parklar",
         "duration": "3–5 saat",
-        "image": "images/yedigoller.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Yedig%C3%B6ller_National_Park.jpg/960px-Yedig%C3%B6ller_National_Park.jpg",
         "body": "Büyükgöl, Seringöl ve Deringöl başta olmak üzere yedi heyelan gölü arasında yaprak döken orman yürüyüşü ve Kapankaya seyir terası.",
         "tip": "Ekim sonu ve kasım başı sonbahar renkleri için zirve dönemdir; bölgede telefon çekmeyebilir, çevrimdışı harita indirin.",
         "icon": "🍂",
-        "imageAlt": "Yedigöller Milli Parkı orman patikası",
+        "imageAlt": "Yedigöller Millî Parkı ormanı ve dere",
         "lat": 40.9417,
         "lng": 31.7472,
         "heading": 80,
@@ -819,7 +1012,12 @@ window.ACTIVITIES = [
             "Bolu"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/27/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageArtist": "Emrahyazicioglu",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Yedig%C3%B6ller_National_Park.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "abant",
@@ -828,11 +1026,11 @@ window.ACTIVITIES = [
         "category": "milli",
         "tag": "Millî Parklar",
         "duration": "2–3 saat",
-        "image": "images/abant.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/The_Abant_Lake.jpg/960px-The_Abant_Lake.jpg",
         "body": "Çam ve köknar ağaçlarıyla çevrili 7 kilometrelik göl etrafında düz yürüyüş, bisiklet veya piknik molası.",
         "tip": "Göl çevresi yürüyüşü yaklaşık 1,5–2 saat sürer; her mevsim rüzgar serindir.",
         "icon": "🌲",
-        "imageAlt": "Abant Gölü çevre görünümü",
+        "imageAlt": "Abant Gölü çevresi",
         "lat": 40.6061,
         "lng": 31.2806,
         "heading": 190,
@@ -842,7 +1040,12 @@ window.ACTIVITIES = [
             "Bolu"
         ],
         "source": "https://www.tarimorman.gov.tr/DKMP/Menu/27/",
-        "sourceLabel": "DKMP resmî park listesi"
+        "sourceLabel": "DKMP resmî park listesi",
+        "imageArtist": "Rashin SH",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:The_Abant_Lake.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "ishakpasa",
@@ -851,16 +1054,21 @@ window.ACTIVITIES = [
         "category": "kultur",
         "tag": "Kültür",
         "duration": "2–3 saat",
-        "image": "images/ishakpasa.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_2017.jpg/960px-%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_2017.jpg",
         "body": "Sarp kayalıklar üzerinde Selçuklu, Osmanlı ve Barok mimari izlerini taşıyan dağ sarayı. Dünyanın ilk merkezi ısıtma sistemlerinden birine sahiptir.",
         "tip": "Öğleden sonra güneş ışığı sarayın taş işlemelerini ve ovayı en iyi açıyla aydınlatır.",
         "icon": "🏰",
-        "imageAlt": "İshak Paşa Sarayı görünümü",
+        "imageAlt": "Sisler içinde İshak Paşa Sarayı",
         "lat": 39.5206,
         "lng": 44.1292,
         "heading": 260,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Musatalasli",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C4%B0shak_Pa%C5%9Fa_Saray%C4%B1_2017.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "eskisehir",
@@ -869,16 +1077,21 @@ window.ACTIVITIES = [
         "category": "sehir",
         "tag": "Şehir",
         "duration": "Yarım gün",
-        "image": "images/eskisehir.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Traditional_Odunpazar%C4%B1_houses%2C_Eski%C5%9Fehir.jpg/960px-Traditional_Odunpazar%C4%B1_houses%2C_Eski%C5%9Fehir.jpg",
         "body": "Renkli cumbalı Osmanlı evleri, çağdaş cam ve modern sanat müzeleri, ardından Porsuk Çayı kıyısında yürüyüş ve gondol keyfi.",
         "tip": "Odunpazarı'ndaki müzelerin çoğu yürüme mesafesindedir; tam gün kültür kartı düşünebilirsiniz.",
         "icon": "🛶",
-        "imageAlt": "Eskişehir Porsuk Çayı ve Odunpazarı",
+        "imageAlt": "Odunpazarı geleneksel evleri",
         "lat": 39.7644,
         "lng": 30.5256,
         "heading": 150,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Serragok",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Traditional_Odunpazar%C4%B1_houses%2C_Eski%C5%9Fehir.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "balat",
@@ -887,16 +1100,21 @@ window.ACTIVITIES = [
         "category": "sehir",
         "tag": "Şehir",
         "duration": "2–3 saat",
-        "image": "images/balat.jpg",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Balat_streets.jpg/960px-Balat_streets.jpg",
         "body": "Haliç kıyısından başlayarak renkli cumbalı evler, Merdivenli Yokuş, Kırmızı Mektep ve tamamen demirden yapılmış Sveti Stefan Kilisesi.",
         "tip": "Yokuşlar diktir; fotoğraf çekimi ve sakin sokaklar için hafta içi sabah saatlerini seçin.",
         "icon": "🏘️",
-        "imageAlt": "Fener ve Balat sokakları",
+        "imageAlt": "Balat sokakları",
         "lat": 41.0294,
         "lng": 28.9489,
         "heading": 210,
         "pitch": 8,
-        "fov": 85
+        "fov": 85,
+        "imageArtist": "Antoloji",
+        "imageLicense": "CC BY-SA 4.0",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Balat_streets.jpg",
+        "imageRightsStatus": "source-checked"
     },
     {
         "id": "il-0",
@@ -921,7 +1139,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Ta%C5%9Fk%C3%B6pr%C3%BC%27n%C3%BCn_Panoramik_Foto%C4%9Fraf%C4%B1.jpg",
         "imageArtist": "MUSTAFA TOR",
         "imageLicense": "CC BY-SA 2.5",
-        "imageFile": "File:Taşköprü'nün Panoramik Fotoğrafı.jpg"
+        "imageFile": "File:Taşköprü'nün Panoramik Fotoğrafı.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
     },
     {
         "id": "il-2",
@@ -946,7 +1165,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Gazl%C4%B1g%C3%B6l,_2024_2.jpg",
         "imageArtist": "Bluetime93",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Gazlıgöl, 2024 2.jpg"
+        "imageFile": "File:Gazlıgöl, 2024 2.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-4",
@@ -971,7 +1191,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Ihlara_Vadisi_2.jpg",
         "imageArtist": "Kharkil",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Ihlara Vadisi 2.jpg"
+        "imageFile": "File:Ihlara Vadisi 2.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-8",
@@ -996,7 +1217,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:16._qajis_cixe.JPG",
         "imageArtist": "სერაფიტა (რუსუდან ბერიძე)",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:16. qajis cixe.JPG"
+        "imageFile": "File:16. qajis cixe.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-9",
@@ -1046,7 +1268,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Miletus_-_Ancient_Greek_theatre_02.jpg",
         "imageArtist": "Bernard Gagnon",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Miletus - Ancient Greek theatre 02.jpg"
+        "imageFile": "File:Miletus - Ancient Greek theatre 02.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-11",
@@ -1168,7 +1391,8 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-14",
@@ -1193,7 +1417,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Baksimuseum.jpg",
         "imageArtist": "M4x3m1l14n",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Baksimuseum.jpg"
+        "imageFile": "File:Baksimuseum.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-15",
@@ -1218,7 +1443,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Bilecik_-_%C5%9Eeyh_Edebali_t%C3%BCrbesi.jpg",
         "imageArtist": "Samet Berber",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Bilecik - Şeyh Edebali türbesi.jpg"
+        "imageFile": "File:Bilecik - Şeyh Edebali türbesi.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-16",
@@ -1243,7 +1469,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Y%C3%BCzen_Ada.jpg",
         "imageArtist": "Alizll0421",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Yüzen Ada.jpg"
+        "imageFile": "File:Yüzen Ada.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-17",
@@ -1268,7 +1495,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Turkey_Seljuk_Cemetery_Ahlat_(05).jpg",
         "imageArtist": "Zorka Sojka",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Turkey Seljuk Cemetery Ahlat (05).jpg"
+        "imageFile": "File:Turkey Seljuk Cemetery Ahlat (05).jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-21",
@@ -1296,7 +1524,8 @@ window.ACTIVITIES = [
         "imageFile": "File:Troy archaeological site - Turkey (3).jpg",
         "cities": [
             "Çanakkale"
-        ]
+        ],
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/"
     },
     {
         "id": "il-22",
@@ -1321,7 +1550,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87ank%C4%B1r%C4%B1_tuz_kayas%C4%B1.jpg",
         "imageArtist": "Acar54",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Çankırı tuz kayası.jpg"
+        "imageFile": "File:Çankırı tuz kayası.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-23",
@@ -1346,7 +1576,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Lion_Gate,_Hattusa_01.jpg",
         "imageArtist": "Bernard Gagnon",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Lion Gate, Hattusa 01.jpg"
+        "imageFile": "File:Lion Gate, Hattusa 01.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-25",
@@ -1371,7 +1602,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_Ulu_Camii_Facade_south_of_mosque_in_2024_7132.jpg",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Diyarbakır Ulu Camii Facade south of mosque in 2024 7132.jpg"
+        "imageFile": "File:Diyarbakır Ulu Camii Facade south of mosque in 2024 7132.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-26",
@@ -1399,7 +1631,8 @@ window.ACTIVITIES = [
         "imageFile": "File:Güzeldere Şelalesi - panoramio.jpg",
         "cities": [
             "Düzce"
-        ]
+        ],
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "il-27",
@@ -1424,7 +1657,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Edirne_Selimiye_Mosque_Exterior_South_side_037.jpg",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Edirne Selimiye Mosque Exterior South side 037.jpg"
+        "imageFile": "File:Edirne Selimiye Mosque Exterior South side 037.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-28",
@@ -1449,7 +1683,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Harput_kalesi-Harput-Elaz%C4%B1%C4%9F_-_panoramio.jpg",
         "imageArtist": "HALUK COMERTEL",
         "imageLicense": "CC BY 3.0",
-        "imageFile": "File:Harput kalesi-Harput-Elazığ - panoramio.jpg"
+        "imageFile": "File:Harput kalesi-Harput-Elazığ - panoramio.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "il-29",
@@ -1474,7 +1709,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Girlevik_Waterfall,_Erzincan,_Turkey.jpg",
         "imageArtist": "Medgeorgia",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Girlevik Waterfall, Erzincan, Turkey.jpg"
+        "imageFile": "File:Girlevik Waterfall, Erzincan, Turkey.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-32",
@@ -1499,7 +1735,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Gaziantep_Zeugma_Mozaik_M%C3%BCzesi_T%C3%9CRK%C4%B0YE_-_panoramio.jpg",
         "imageArtist": "Emin Başar ÖZDEMİR",
         "imageLicense": "CC BY 3.0",
-        "imageFile": "File:Gaziantep Zeugma Mozaik Müzesi TÜRKİYE - panoramio.jpg"
+        "imageFile": "File:Gaziantep Zeugma Mozaik Müzesi TÜRKİYE - panoramio.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "il-33",
@@ -1524,7 +1761,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:G%C4%B0RESUN_KALES%C4%B0.jpg",
         "imageArtist": "Girtab2828",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:GİRESUN KALESİ.jpg"
+        "imageFile": "File:GİRESUN KALESİ.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-34",
@@ -1549,7 +1787,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Torul_Kalesi_Cam_Seyir_Teras%C4%B1.jpg",
         "imageArtist": "Unobay",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Torul Kalesi Cam Seyir Terası.jpg"
+        "imageFile": "File:Torul Kalesi Cam Seyir Terası.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-35",
@@ -1574,7 +1813,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Meydan_Medresesi.jpg",
         "imageArtist": "Vladdracotepeş",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Meydan Medresesi.jpg"
+        "imageFile": "File:Meydan Medresesi.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-36",
@@ -1599,7 +1839,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Harbiye_waterfalls_-_panoramio.jpg",
         "imageArtist": "Ahmet KAYNARPUNAR",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Harbiye waterfalls - panoramio.jpg"
+        "imageFile": "File:Harbiye waterfalls - panoramio.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-37",
@@ -1624,7 +1865,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Devasa_Tuz_Ma%C4%9Faralar%C4%B1_03.jpg",
         "imageArtist": "efalp00",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Devasa Tuz Mağaraları 03.jpg"
+        "imageFile": "File:Devasa Tuz Mağaraları 03.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-38",
@@ -1649,7 +1891,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:E%C4%9Firdir_G%C3%B6l%C3%BC_innerhalb_der_%E2%80%9EKurve_von_Isparta%E2%80%9C.jpg",
         "imageArtist": "Volker Höhfeld",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Eğirdir Gölü innerhalb der „Kurve von Isparta“.jpg"
+        "imageFile": "File:Eğirdir Gölü innerhalb der „Kurve von Isparta“.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-41",
@@ -1674,7 +1917,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Lake_on_Ba%C5%9Fkonu%C5%9F_Mountain_01.jpg",
         "imageArtist": "Zeynel Cebeci",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Lake on Başkonuş Mountain 01.jpg"
+        "imageFile": "File:Lake on Başkonuş Mountain 01.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-43",
@@ -1698,7 +1942,8 @@ window.ACTIVITIES = [
         "imageSource": "https://www.kulturportali.gov.tr/turkiye/karaman/gezilecekyer/manazan-magaralari",
         "imageArtist": "Muhittin SUNAOĞLU",
         "imageLicense": "Kaynak: Türkiye Kültür Portalı",
-        "imageAlt": "Manazan Mağaraları · Karaman"
+        "imageAlt": "Manazan Mağaraları · Karaman",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "il-44",
@@ -1723,7 +1968,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Ani,_Kars_Province.jpg",
         "imageArtist": "Panegyrics of Granovetter",
         "imageLicense": "CC BY-SA 2.0",
-        "imageFile": "File:Cathedral of Ani, Kars Province.jpg"
+        "imageFile": "File:Cathedral of Ani, Kars Province.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
     },
     {
         "id": "il-45",
@@ -1748,7 +1994,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Mahmut_Bey_Mosque_1642.jpg",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Mahmut Bey Mosque 1642.jpg"
+        "imageFile": "File:Mahmut Bey Mosque 1642.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-46",
@@ -1773,7 +2020,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:K%C3%BCltepeOberstadtPalast.jpg",
         "imageArtist": "Klaus-Peter Simon",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:KültepeOberstadtPalast.jpg"
+        "imageFile": "File:KültepeOberstadtPalast.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-47",
@@ -1798,7 +2046,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87e%C5%9Fnigir_K%C3%B6pr%C3%BCs%C3%BC_05.jpg",
         "imageArtist": "Ingeborg Simon",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Çeşnigir Köprüsü 05.jpg"
+        "imageFile": "File:Çeşnigir Köprüsü 05.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-48",
@@ -1823,7 +2072,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Dupnisa_Cave,_Kirklareli_-_Ahmet_Baris_ISITAN.jpg",
         "imageArtist": "Ahmet Baris ISITAN",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Dupnisa Cave, Kirklareli - Ahmet Baris ISITAN.jpg"
+        "imageFile": "File:Dupnisa Cave, Kirklareli - Ahmet Baris ISITAN.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-49",
@@ -1848,7 +2098,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Cacabey.jpg",
         "imageArtist": "Omur Tanyel",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Cacabey.jpg"
+        "imageFile": "File:Cacabey.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-50",
@@ -1873,7 +2124,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:OylumH%C3%BCy%C3%BCk1.jpg",
         "imageArtist": "Klaus-Peter Simon",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:OylumHüyük1.jpg"
+        "imageFile": "File:OylumHüyük1.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-51",
@@ -1898,7 +2150,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Kocaeli_Arkeoloji_ve_Etnografya_M%C3%BCzesi_ana_bina_soldan.jpg",
         "imageArtist": "Cobija",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Kocaeli Arkeoloji ve Etnografya Müzesi ana bina soldan.jpg"
+        "imageFile": "File:Kocaeli Arkeoloji ve Etnografya Müzesi ana bina soldan.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-53",
@@ -1923,7 +2176,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Aizanoi_ta%C5%9F_kal%C4%B1nt%C4%B1lar_05.jpg",
         "imageArtist": "Nabbegat",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Aizanoi taş kalıntılar 05.jpg"
+        "imageFile": "File:Aizanoi taş kalıntılar 05.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-54",
@@ -1948,7 +2202,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Arslantepe_Ruins,_Malatya_2018-09-28_07.jpg",
         "imageArtist": "Zeynel Cebeci",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Arslantepe Ruins, Malatya 2018-09-28 07.jpg"
+        "imageFile": "File:Arslantepe Ruins, Malatya 2018-09-28 07.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-55",
@@ -1973,7 +2228,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:The_Bath-Gymnasium_complex_at_Sardis,_late_2nd_-_early_3rd_century_AD,_Sardis,_Turkey_(17098680002).jpg",
         "imageArtist": "Carole Raddato from FRANKFURT, Germany",
         "imageLicense": "CC BY-SA 2.0",
-        "imageFile": "File:The Bath-Gymnasium complex at Sardis, late 2nd - early 3rd century AD, Sardis, Turkey (17098680002).jpg"
+        "imageFile": "File:The Bath-Gymnasium complex at Sardis, late 2nd - early 3rd century AD, Sardis, Turkey (17098680002).jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
     },
     {
         "id": "il-57",
@@ -1997,7 +2253,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Cennet_Cehennem_CENNET_-_panoramio.jpg",
         "imageArtist": "Korkut Tas",
         "imageLicense": "CC BY-SA 3.0",
-        "imageAlt": "Cennet ve Cehennem Obrukları · Mersin"
+        "imageAlt": "Cennet ve Cehennem Obrukları · Mersin",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-59",
@@ -2021,7 +2278,8 @@ window.ACTIVITIES = [
         "imageSource": "https://www.kulturportali.gov.tr/turkiye/mus/gezilecekyer/malazgirt-muzesi-",
         "imageArtist": "Tanıtma Genel Müdürlüğü Arşivi",
         "imageLicense": "Kaynak: Türkiye Kültür Portalı",
-        "imageAlt": "Malazgirt Müzesi · Muş"
+        "imageAlt": "Malazgirt Müzesi · Muş",
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "il-61",
@@ -2046,7 +2304,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Gumusler_Monastery_Courtyard_1202.jpg",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Gumusler Monastery Courtyard 1202.jpg"
+        "imageFile": "File:Gumusler Monastery Courtyard 1202.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-62",
@@ -2071,7 +2330,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Ordu_Boztepe_Ropeway,_%E2%80%9EBatumi%E2%80%9C_cabin.JPG",
         "imageArtist": "Giorgi Balakhadze",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Ordu Boztepe Ropeway, „Batumi“ cabin.JPG"
+        "imageFile": "File:Ordu Boztepe Ropeway, „Batumi“ cabin.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-63",
@@ -2099,7 +2359,8 @@ window.ACTIVITIES = [
         "imageFile": "File:Tree in Karatepe-Aslantaş National Park.jpg",
         "cities": [
             "Osmaniye"
-        ]
+        ],
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-65",
@@ -2124,7 +2385,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Acarlar_Floodplain_Forest_(Acarlar_G%C3%B6l%C3%BC_Longozu),_Karasu,_Sakarya,_Turkey_04.jpg",
         "imageArtist": "Murat Özsoy 1958",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Acarlar Floodplain Forest (Acarlar Gölü Longozu), Karasu, Sakarya, Turkey 04.jpg"
+        "imageFile": "File:Acarlar Floodplain Forest (Acarlar Gölü Longozu), Karasu, Sakarya, Turkey 04.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-66",
@@ -2149,7 +2411,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:SS_Band%C4%B1rma_tam_gemi_modeli.JPG",
         "imageArtist": "Cobija",
         "imageLicense": "CC0",
-        "imageFile": "File:SS Bandırma tam gemi modeli.JPG"
+        "imageFile": "File:SS Bandırma tam gemi modeli.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "il-67",
@@ -2199,7 +2462,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Sinop-Castle.jpg",
         "imageArtist": "Ertly",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Sinop-Castle.jpg"
+        "imageFile": "File:Sinop-Castle.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-69",
@@ -2224,7 +2488,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:G%C3%B6k_medrese_-_Sivas_-_Turquie.jpg",
         "imageArtist": "Alexjes98",
         "imageLicense": "CC0",
-        "imageFile": "File:Gök medrese - Sivas - Turquie.jpg"
+        "imageFile": "File:Gök medrese - Sivas - Turquie.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "il-71",
@@ -2249,7 +2514,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Mizgefta_Mezin_a_Ciz%C3%AEra_Botan_2009_2.JPG",
         "imageArtist": "MikaelF",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Mizgefta Mezin a Cizîra Botan 2009 2.JPG"
+        "imageFile": "File:Mizgefta Mezin a Cizîra Botan 2009 2.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-72",
@@ -2274,7 +2540,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Rakoczi_M%C3%BCzesi.JPG",
         "imageArtist": "Ollios",
         "imageLicense": "CC BY-SA 3.0",
-        "imageFile": "File:Rakoczi Müzesi.JPG"
+        "imageFile": "File:Rakoczi Müzesi.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-73",
@@ -2302,7 +2569,8 @@ window.ACTIVITIES = [
         "imageFile": "File:Tokat Ballıca Mağarası.jpg",
         "cities": [
             "Tokat"
-        ]
+        ],
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-75",
@@ -2327,7 +2595,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Munzur_g%C3%B6zeleri.jpg",
         "imageArtist": "STEMteacher",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Munzur gözeleri.jpg"
+        "imageFile": "File:Munzur gözeleri.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-76",
@@ -2352,7 +2621,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:U%C5%9Fak_m%C3%BCzesi_2.jpg",
         "imageArtist": "Satirdan kahraman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Uşak müzesi 2.jpg"
+        "imageFile": "File:Uşak müzesi 2.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-78",
@@ -2376,7 +2646,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:Yalova_Termal_Swimming_Pool.JPG",
         "imageArtist": "Annikat53",
         "imageLicense": "CC BY-SA 3.0",
-        "imageAlt": "Termal Kaplıcaları · Yalova"
+        "imageAlt": "Termal Kaplıcaları · Yalova",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "il-79",
@@ -2404,7 +2675,8 @@ window.ACTIVITIES = [
         "imageFile": "File:Yozgat-çamlığı-milli-parkı.jpg",
         "cities": [
             "Yozgat"
-        ]
+        ],
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "il-80",
@@ -2429,7 +2701,8 @@ window.ACTIVITIES = [
         "imageSource": "https://commons.wikimedia.org/wiki/File:G%C3%B6kg%C3%B6l_Ma%C4%9Faras%C4%B1_Zonguldak_(3).jpg",
         "imageArtist": "İncelemeelemani",
         "imageLicense": "CC BY-SA 4.0",
-        "imageFile": "File:Gökgöl Mağarası Zonguldak (3).jpg"
+        "imageFile": "File:Gökgöl Mağarası Zonguldak (3).jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-1",
@@ -2458,7 +2731,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-2",
@@ -2488,7 +2762,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-3",
@@ -2517,7 +2792,8 @@ window.ACTIVITIES = [
         "lng": 43.0503,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-4",
@@ -2545,7 +2821,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-5",
@@ -2610,7 +2887,8 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-6",
@@ -2639,7 +2917,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-milli-7",
@@ -2667,7 +2946,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-8",
@@ -2695,7 +2975,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-milli-9",
@@ -2723,7 +3004,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-10",
@@ -2752,7 +3034,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-11",
@@ -2780,7 +3063,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-12",
@@ -2808,7 +3092,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-13",
@@ -2837,7 +3122,8 @@ window.ACTIVITIES = [
         "lng": 27.8416,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-milli-14",
@@ -2896,7 +3182,8 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-15",
@@ -2924,7 +3211,8 @@ window.ACTIVITIES = [
         "lng": 27.8826,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-16",
@@ -2953,7 +3241,8 @@ window.ACTIVITIES = [
         "lng": 40.2249,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-21",
@@ -2981,7 +3270,8 @@ window.ACTIVITIES = [
         "lng": 34.9556,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-milli-22",
@@ -3009,7 +3299,8 @@ window.ACTIVITIES = [
         "lng": 29.0864,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-23",
@@ -3037,7 +3328,8 @@ window.ACTIVITIES = [
         "lng": 26.5557,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-24",
@@ -3065,7 +3357,8 @@ window.ACTIVITIES = [
         "lng": 41.2679,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-25",
@@ -3093,7 +3386,8 @@ window.ACTIVITIES = [
         "lng": 43.7408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-26",
@@ -3121,7 +3415,8 @@ window.ACTIVITIES = [
         "lng": 30.5566,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-27",
@@ -3149,7 +3444,8 @@ window.ACTIVITIES = [
         "lng": 30.5566,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-28",
@@ -3177,7 +3473,8 @@ window.ACTIVITIES = [
         "lng": 36.9371,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-milli-29",
@@ -3206,7 +3503,8 @@ window.ACTIVITIES = [
         "lng": 43.0975,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-30",
@@ -3235,7 +3533,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-31",
@@ -3264,7 +3563,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     {
         "id": "dkmp-milli-32",
@@ -3293,7 +3593,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-milli-33",
@@ -3321,7 +3622,8 @@ window.ACTIVITIES = [
         "lng": 35.4787,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-34",
@@ -3349,7 +3651,8 @@ window.ACTIVITIES = [
         "lng": 27.2167,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-35",
@@ -3377,7 +3680,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-36",
@@ -3405,7 +3709,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-37",
@@ -3433,7 +3738,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "dkmp-milli-38",
@@ -3498,7 +3804,8 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-40",
@@ -3526,7 +3833,8 @@ window.ACTIVITIES = [
         "lng": 41.5064,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-41",
@@ -3556,7 +3864,8 @@ window.ACTIVITIES = [
         "lng": 34.6833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-milli-43",
@@ -3585,7 +3894,8 @@ window.ACTIVITIES = [
         "lng": 40.5234,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-44",
@@ -3613,7 +3923,8 @@ window.ACTIVITIES = [
         "lng": 41.95,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-45",
@@ -3642,7 +3953,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-milli-46",
@@ -3670,7 +3982,8 @@ window.ACTIVITIES = [
         "lng": 38.7969,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-47",
@@ -3698,7 +4011,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-48",
@@ -3726,7 +4040,8 @@ window.ACTIVITIES = [
         "lng": 39.5401,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-milli-50",
@@ -3755,7 +4070,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-milli-51",
@@ -3784,7 +4100,8 @@ window.ACTIVITIES = [
         "lng": 26.4142,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-milli-52",
@@ -3812,7 +4129,8 @@ window.ACTIVITIES = [
         "lng": 42.1095,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-milli-53",
@@ -3840,7 +4158,8 @@ window.ACTIVITIES = [
         "lng": 43.4089,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-54",
@@ -3868,7 +4187,8 @@ window.ACTIVITIES = [
         "lng": 35.3308,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-55",
@@ -3896,7 +4216,8 @@ window.ACTIVITIES = [
         "lng": 35.3308,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-56",
@@ -3924,7 +4245,8 @@ window.ACTIVITIES = [
         "lng": 35.3308,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-57",
@@ -3953,7 +4275,8 @@ window.ACTIVITIES = [
         "lng": 35.3308,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-58",
@@ -3981,7 +4304,8 @@ window.ACTIVITIES = [
         "lng": 38.2786,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-59",
@@ -4009,7 +4333,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-60",
@@ -4037,7 +4362,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-61",
@@ -4066,7 +4392,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-62",
@@ -4095,7 +4422,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-63",
@@ -4124,7 +4452,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-64",
@@ -4153,7 +4482,8 @@ window.ACTIVITIES = [
         "lng": 30.5567,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-65",
@@ -4181,7 +4511,8 @@ window.ACTIVITIES = [
         "lng": 35.8331,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-66",
@@ -4209,7 +4540,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-67",
@@ -4237,7 +4569,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-68",
@@ -4266,7 +4599,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-69",
@@ -4294,7 +4628,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-70",
@@ -4323,7 +4658,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-71",
@@ -4352,7 +4688,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-72",
@@ -4381,7 +4718,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-73",
@@ -4409,7 +4747,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-74",
@@ -4438,7 +4777,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-75",
@@ -4467,7 +4807,8 @@ window.ACTIVITIES = [
         "lng": 32.8597,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-76",
@@ -4495,7 +4836,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-77",
@@ -4523,7 +4865,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "dkmp-tabiat-78",
@@ -4551,7 +4894,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-79",
@@ -4580,7 +4924,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-80",
@@ -4608,7 +4953,8 @@ window.ACTIVITIES = [
         "lng": 30.7133,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-81",
@@ -4637,7 +4983,8 @@ window.ACTIVITIES = [
         "lng": 42.7022,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-82",
@@ -4665,7 +5012,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-83",
@@ -4693,7 +5041,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
     },
     {
         "id": "dkmp-tabiat-84",
@@ -4722,7 +5071,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-85",
@@ -4751,7 +5101,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-86",
@@ -4779,7 +5130,8 @@ window.ACTIVITIES = [
         "lng": 41.8183,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-87",
@@ -4807,7 +5159,8 @@ window.ACTIVITIES = [
         "lng": 27.8416,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-88",
@@ -4836,7 +5189,8 @@ window.ACTIVITIES = [
         "lng": 27.8416,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-89",
@@ -4865,7 +5219,8 @@ window.ACTIVITIES = [
         "lng": 27.8416,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-90",
@@ -4894,7 +5249,8 @@ window.ACTIVITIES = [
         "lng": 27.8416,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-91",
@@ -4922,7 +5278,8 @@ window.ACTIVITIES = [
         "lng": 27.8826,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-92",
@@ -4951,7 +5308,8 @@ window.ACTIVITIES = [
         "lng": 27.8826,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-93",
@@ -4979,7 +5337,8 @@ window.ACTIVITIES = [
         "lng": 27.8826,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-94",
@@ -5007,7 +5366,8 @@ window.ACTIVITIES = [
         "lng": 27.8826,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-95",
@@ -5036,7 +5396,8 @@ window.ACTIVITIES = [
         "lng": 32.3375,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-96",
@@ -5064,7 +5425,8 @@ window.ACTIVITIES = [
         "lng": 32.3375,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-97",
@@ -5093,7 +5455,8 @@ window.ACTIVITIES = [
         "lng": 32.3375,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-98",
@@ -5150,7 +5513,8 @@ window.ACTIVITIES = [
         "lng": 40.2249,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-100",
@@ -5178,7 +5542,8 @@ window.ACTIVITIES = [
         "lng": 29.9799,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-101",
@@ -5206,7 +5571,8 @@ window.ACTIVITIES = [
         "lng": 29.9799,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-102",
@@ -5235,7 +5601,8 @@ window.ACTIVITIES = [
         "lng": 29.9799,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-103",
@@ -5264,7 +5631,8 @@ window.ACTIVITIES = [
         "lng": 29.9799,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-104",
@@ -5292,7 +5660,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-105",
@@ -5319,7 +5688,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-106",
@@ -5347,7 +5717,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-107",
@@ -5375,7 +5746,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-108",
@@ -5403,7 +5775,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-109",
@@ -5430,7 +5803,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-110",
@@ -5459,7 +5833,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-111",
@@ -5488,7 +5863,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-112",
@@ -5517,7 +5893,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-113",
@@ -5546,7 +5923,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-114",
@@ -5575,7 +5953,8 @@ window.ACTIVITIES = [
         "lng": 31.6061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-116",
@@ -5604,7 +5983,8 @@ window.ACTIVITIES = [
         "lng": 30.2908,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-117",
@@ -5634,7 +6014,8 @@ window.ACTIVITIES = [
         "lng": 30.2908,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-118",
@@ -5662,7 +6043,8 @@ window.ACTIVITIES = [
         "lng": 29.061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-119",
@@ -5690,7 +6072,8 @@ window.ACTIVITIES = [
         "lng": 29.061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-120",
@@ -5719,7 +6102,8 @@ window.ACTIVITIES = [
         "lng": 29.061,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-121",
@@ -5747,7 +6131,8 @@ window.ACTIVITIES = [
         "lng": 26.4142,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     {
         "id": "dkmp-tabiat-122",
@@ -5776,7 +6161,8 @@ window.ACTIVITIES = [
         "lng": 26.4142,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-123",
@@ -5805,7 +6191,8 @@ window.ACTIVITIES = [
         "lng": 33.6134,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-124",
@@ -5833,7 +6220,8 @@ window.ACTIVITIES = [
         "lng": 33.6134,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-125",
@@ -5861,7 +6249,8 @@ window.ACTIVITIES = [
         "lng": 33.6134,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-126",
@@ -5890,7 +6279,8 @@ window.ACTIVITIES = [
         "lng": 34.9556,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-127",
@@ -5918,7 +6308,8 @@ window.ACTIVITIES = [
         "lng": 34.9556,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-128",
@@ -5947,7 +6338,8 @@ window.ACTIVITIES = [
         "lng": 34.9556,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-129",
@@ -5976,7 +6368,8 @@ window.ACTIVITIES = [
         "lng": 40.2306,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-130",
@@ -6005,7 +6398,8 @@ window.ACTIVITIES = [
         "lng": 40.2306,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-131",
@@ -6034,7 +6428,8 @@ window.ACTIVITIES = [
         "lng": 31.1565,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-133",
@@ -6061,7 +6456,8 @@ window.ACTIVITIES = [
         "lng": 31.1565,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-134",
@@ -6089,7 +6485,8 @@ window.ACTIVITIES = [
         "lng": 26.5557,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-135",
@@ -6117,7 +6514,8 @@ window.ACTIVITIES = [
         "lng": 26.5557,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-136",
@@ -6146,7 +6544,8 @@ window.ACTIVITIES = [
         "lng": 26.5557,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-137",
@@ -6174,7 +6573,8 @@ window.ACTIVITIES = [
         "lng": 39.2264,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-138",
@@ -6203,7 +6603,8 @@ window.ACTIVITIES = [
         "lng": 39.2264,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-139",
@@ -6232,7 +6633,8 @@ window.ACTIVITIES = [
         "lng": 39.5,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-140",
@@ -6260,7 +6662,8 @@ window.ACTIVITIES = [
         "lng": 30.5206,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-141",
@@ -6289,7 +6692,8 @@ window.ACTIVITIES = [
         "lng": 30.5206,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-142",
@@ -6318,7 +6722,8 @@ window.ACTIVITIES = [
         "lng": 30.5206,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-143",
@@ -6346,7 +6751,8 @@ window.ACTIVITIES = [
         "lng": 37.3833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-144",
@@ -6375,7 +6781,8 @@ window.ACTIVITIES = [
         "lng": 37.3833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-145",
@@ -6404,7 +6811,8 @@ window.ACTIVITIES = [
         "lng": 37.3833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-146",
@@ -6433,7 +6841,8 @@ window.ACTIVITIES = [
         "lng": 37.3833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-147",
@@ -6462,7 +6871,8 @@ window.ACTIVITIES = [
         "lng": 37.3833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-148",
@@ -6491,7 +6901,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-149",
@@ -6520,7 +6931,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-150",
@@ -6548,7 +6960,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-151",
@@ -6576,7 +6989,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-152",
@@ -6605,7 +7019,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-153",
@@ -6634,7 +7049,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-154",
@@ -6663,7 +7079,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-155",
@@ -6692,7 +7109,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-156",
@@ -6721,7 +7139,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-157",
@@ -6777,7 +7196,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-159",
@@ -6805,7 +7225,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-160",
@@ -6833,7 +7254,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-161",
@@ -6861,7 +7283,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-162",
@@ -6890,7 +7313,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-163",
@@ -6919,7 +7343,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-164",
@@ -6948,7 +7373,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-165",
@@ -6977,7 +7403,8 @@ window.ACTIVITIES = [
         "lng": 39.4814,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-166",
@@ -7005,7 +7432,8 @@ window.ACTIVITIES = [
         "lng": 36.1606,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-167",
@@ -7034,7 +7462,8 @@ window.ACTIVITIES = [
         "lng": 36.1606,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-168",
@@ -7062,7 +7491,8 @@ window.ACTIVITIES = [
         "lng": 30.5566,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-169",
@@ -7091,7 +7521,8 @@ window.ACTIVITIES = [
         "lng": 30.5566,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-170",
@@ -7119,7 +7550,8 @@ window.ACTIVITIES = [
         "lng": 30.5566,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-171",
@@ -7147,7 +7579,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-172",
@@ -7176,7 +7609,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-173",
@@ -7205,7 +7639,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-175",
@@ -7233,7 +7668,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-176",
@@ -7261,7 +7697,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-177",
@@ -7290,7 +7727,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-178",
@@ -7318,7 +7756,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-179",
@@ -7346,7 +7785,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-180",
@@ -7374,7 +7814,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-181",
@@ -7403,7 +7844,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-182",
@@ -7431,7 +7873,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-183",
@@ -7459,7 +7902,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-184",
@@ -7487,7 +7931,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-185",
@@ -7515,7 +7960,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-186",
@@ -7544,7 +7990,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-187",
@@ -7572,7 +8019,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-188",
@@ -7600,7 +8048,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-189",
@@ -7629,7 +8078,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-190",
@@ -7657,7 +8107,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-191",
@@ -7751,7 +8202,8 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-192",
@@ -7780,7 +8232,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-193",
@@ -7809,7 +8262,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-194",
@@ -7838,7 +8292,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-195",
@@ -7867,7 +8322,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-196",
@@ -7895,7 +8351,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-197",
@@ -7924,7 +8381,8 @@ window.ACTIVITIES = [
         "lng": 28.9784,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-198",
@@ -7953,7 +8411,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-199",
@@ -7982,7 +8441,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-200",
@@ -8048,7 +8508,8 @@ window.ACTIVITIES = [
                     ]
                 }
             }
-        }
+        },
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-201",
@@ -8077,7 +8538,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-202",
@@ -8106,7 +8568,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-203",
@@ -8135,7 +8598,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-204",
@@ -8164,7 +8628,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-205",
@@ -8192,7 +8657,8 @@ window.ACTIVITIES = [
         "lng": 27.1428,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-206",
@@ -8220,7 +8686,8 @@ window.ACTIVITIES = [
         "lng": 36.9371,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-207",
@@ -8247,7 +8714,8 @@ window.ACTIVITIES = [
         "lng": 36.9371,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-208",
@@ -8276,7 +8744,8 @@ window.ACTIVITIES = [
         "lng": 32.6204,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-209",
@@ -8305,7 +8774,8 @@ window.ACTIVITIES = [
         "lng": 43.0975,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-210",
@@ -8361,7 +8831,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-212",
@@ -8390,7 +8861,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-213",
@@ -8418,7 +8890,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-214",
@@ -8446,7 +8919,8 @@ window.ACTIVITIES = [
         "lng": 35.4787,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-215",
@@ -8475,7 +8949,8 @@ window.ACTIVITIES = [
         "lng": 33.5153,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-216",
@@ -8504,7 +8979,8 @@ window.ACTIVITIES = [
         "lng": 27.2167,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-217",
@@ -8533,7 +9009,8 @@ window.ACTIVITIES = [
         "lng": 34.1709,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-218",
@@ -8562,7 +9039,8 @@ window.ACTIVITIES = [
         "lng": 37.1212,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-219",
@@ -8590,7 +9068,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-220",
@@ -8617,7 +9096,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-221",
@@ -8645,7 +9125,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-222",
@@ -8673,7 +9154,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-223",
@@ -8701,7 +9183,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-224",
@@ -8729,7 +9212,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-225",
@@ -8758,7 +9242,8 @@ window.ACTIVITIES = [
         "lng": 29.9408,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-226",
@@ -8787,7 +9272,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-227",
@@ -8815,7 +9301,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-228",
@@ -8844,7 +9331,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-229",
@@ -8872,7 +9360,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-230",
@@ -8901,7 +9390,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-231",
@@ -8930,7 +9420,8 @@ window.ACTIVITIES = [
         "lng": 32.4932,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-232",
@@ -8959,7 +9450,8 @@ window.ACTIVITIES = [
         "lng": 29.9833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-233",
@@ -8987,7 +9479,8 @@ window.ACTIVITIES = [
         "lng": 29.9833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-234",
@@ -9016,7 +9509,8 @@ window.ACTIVITIES = [
         "lng": 29.9833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-235",
@@ -9045,7 +9539,8 @@ window.ACTIVITIES = [
         "lng": 29.9833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-236",
@@ -9073,7 +9568,8 @@ window.ACTIVITIES = [
         "lng": 38.3095,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-237",
@@ -9102,7 +9598,8 @@ window.ACTIVITIES = [
         "lng": 38.3095,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-238",
@@ -9131,7 +9628,8 @@ window.ACTIVITIES = [
         "lng": 38.3095,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-239",
@@ -9159,7 +9657,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-240",
@@ -9188,7 +9687,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-241",
@@ -9217,7 +9717,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-242",
@@ -9246,7 +9747,8 @@ window.ACTIVITIES = [
         "lng": 40.7245,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-243",
@@ -9275,7 +9777,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-244",
@@ -9303,7 +9806,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-245",
@@ -9332,7 +9836,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-246",
@@ -9360,7 +9865,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-247",
@@ -9388,7 +9894,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-248",
@@ -9416,7 +9923,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-249",
@@ -9444,7 +9952,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-250",
@@ -9473,7 +9982,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-251",
@@ -9502,7 +10012,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-252",
@@ -9531,7 +10042,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-253",
@@ -9558,7 +10070,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-254",
@@ -9586,7 +10099,8 @@ window.ACTIVITIES = [
         "lng": 34.6415,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-255",
@@ -9614,7 +10128,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-256",
@@ -9643,7 +10158,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-257",
@@ -9672,7 +10188,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-258",
@@ -9701,7 +10218,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-259",
@@ -9730,7 +10248,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-260",
@@ -9758,7 +10277,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
         "id": "dkmp-tabiat-261",
@@ -9787,7 +10307,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-262",
@@ -9816,7 +10337,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-263",
@@ -9845,7 +10367,8 @@ window.ACTIVITIES = [
         "lng": 28.3636,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-264",
@@ -9874,7 +10397,8 @@ window.ACTIVITIES = [
         "lng": 41.5064,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-265",
@@ -9930,7 +10454,8 @@ window.ACTIVITIES = [
         "lng": 37.8764,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-267",
@@ -9958,7 +10483,8 @@ window.ACTIVITIES = [
         "lng": 36.2478,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-268",
@@ -9987,7 +10513,8 @@ window.ACTIVITIES = [
         "lng": 40.5234,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-269",
@@ -10016,7 +10543,8 @@ window.ACTIVITIES = [
         "lng": 40.5234,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-270",
@@ -10045,7 +10573,8 @@ window.ACTIVITIES = [
         "lng": 40.5234,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-271",
@@ -10074,7 +10603,8 @@ window.ACTIVITIES = [
         "lng": 40.5234,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-272",
@@ -10101,7 +10631,8 @@ window.ACTIVITIES = [
         "lng": 40.5234,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-273",
@@ -10130,7 +10661,8 @@ window.ACTIVITIES = [
         "lng": 30.3783,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-274",
@@ -10158,7 +10690,8 @@ window.ACTIVITIES = [
         "lng": 30.3783,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-275",
@@ -10187,7 +10720,8 @@ window.ACTIVITIES = [
         "lng": 30.3783,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-276",
@@ -10216,7 +10750,8 @@ window.ACTIVITIES = [
         "lng": 36.33,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-277",
@@ -10244,7 +10779,8 @@ window.ACTIVITIES = [
         "lng": 36.33,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-278",
@@ -10272,7 +10808,8 @@ window.ACTIVITIES = [
         "lng": 36.33,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-279",
@@ -10300,7 +10837,8 @@ window.ACTIVITIES = [
         "lng": 36.33,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-280",
@@ -10328,7 +10866,8 @@ window.ACTIVITIES = [
         "lng": 36.33,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-281",
@@ -10357,7 +10896,8 @@ window.ACTIVITIES = [
         "lng": 36.33,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-282",
@@ -10385,7 +10925,8 @@ window.ACTIVITIES = [
         "lng": 41.95,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-283",
@@ -10413,7 +10954,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "dkmp-tabiat-284",
@@ -10442,7 +10984,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-285",
@@ -10470,7 +11013,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-286",
@@ -10499,7 +11043,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-287",
@@ -10528,7 +11073,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-288",
@@ -10557,7 +11103,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-289",
@@ -10586,7 +11133,8 @@ window.ACTIVITIES = [
         "lng": 35.1531,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-290",
@@ -10615,7 +11163,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-291",
@@ -10644,7 +11193,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-292",
@@ -10673,7 +11223,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-293",
@@ -10702,7 +11253,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-294",
@@ -10731,7 +11283,8 @@ window.ACTIVITIES = [
         "lng": 38.7969,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-295",
@@ -10760,7 +11313,8 @@ window.ACTIVITIES = [
         "lng": 27.5167,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-296",
@@ -10788,7 +11342,8 @@ window.ACTIVITIES = [
         "lng": 27.5167,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-298",
@@ -10817,7 +11372,8 @@ window.ACTIVITIES = [
         "lng": 36.55,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-300",
@@ -10845,7 +11401,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-301",
@@ -10874,7 +11431,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-302",
@@ -10903,7 +11461,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-303",
@@ -10931,7 +11490,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-304",
@@ -10960,7 +11520,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-305",
@@ -10989,7 +11550,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-306",
@@ -11017,7 +11579,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-307",
@@ -11046,7 +11609,8 @@ window.ACTIVITIES = [
         "lng": 39.7168,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-308",
@@ -11075,7 +11639,8 @@ window.ACTIVITIES = [
         "lng": 39.5401,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-309",
@@ -11103,7 +11668,8 @@ window.ACTIVITIES = [
         "lng": 29.4082,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-310",
@@ -11131,7 +11697,8 @@ window.ACTIVITIES = [
         "lng": 29.4082,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-311",
@@ -11160,7 +11727,8 @@ window.ACTIVITIES = [
         "lng": 29.4082,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-312",
@@ -11188,7 +11756,8 @@ window.ACTIVITIES = [
         "lng": 29.2667,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-313",
@@ -11216,7 +11785,8 @@ window.ACTIVITIES = [
         "lng": 29.2667,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "dkmp-tabiat-314",
@@ -11245,7 +11815,8 @@ window.ACTIVITIES = [
         "lng": 29.2667,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-315",
@@ -11274,7 +11845,8 @@ window.ACTIVITIES = [
         "lng": 29.2667,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-316",
@@ -11303,7 +11875,8 @@ window.ACTIVITIES = [
         "lng": 34.8147,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-317",
@@ -11332,7 +11905,8 @@ window.ACTIVITIES = [
         "lng": 34.8147,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-318",
@@ -11361,7 +11935,8 @@ window.ACTIVITIES = [
         "lng": 34.8147,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-319",
@@ -11390,7 +11965,8 @@ window.ACTIVITIES = [
         "lng": 31.7987,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-320",
@@ -11419,7 +11995,8 @@ window.ACTIVITIES = [
         "lng": 31.7987,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-321",
@@ -11448,7 +12025,8 @@ window.ACTIVITIES = [
         "lng": 31.7987,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-322",
@@ -11477,7 +12055,8 @@ window.ACTIVITIES = [
         "lng": 31.7987,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-323",
@@ -11506,7 +12085,8 @@ window.ACTIVITIES = [
         "lng": 33.7827,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-324",
@@ -11535,7 +12115,8 @@ window.ACTIVITIES = [
         "lng": 31.7987,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-325",
@@ -11564,7 +12145,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-326",
@@ -11593,7 +12175,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-327",
@@ -11621,7 +12204,8 @@ window.ACTIVITIES = [
         "lng": 37.0179,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "dkmp-tabiat-328",
@@ -11648,7 +12232,8 @@ window.ACTIVITIES = [
         "lng": 38.3895,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-329",
@@ -11677,7 +12262,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-330",
@@ -11706,7 +12292,8 @@ window.ACTIVITIES = [
         "lng": 37.3833,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-331",
@@ -11733,7 +12320,8 @@ window.ACTIVITIES = [
         "lng": 27.4289,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "dkmp-tabiat-332",
@@ -11762,7 +12350,8 @@ window.ACTIVITIES = [
         "lng": 32.6204,
         "heading": 120,
         "pitch": 5,
-        "fov": 85
+        "fov": 85,
+        "imageRightsStatus": "unverified"
     },
     {
         "id": "inceburun-feneri",
@@ -11783,7 +12372,8 @@ window.ACTIVITIES = [
         "imageAlt": "İnceburun Feneri ve Sinop’ta kayalık kıyıya uzanan yol",
         "imageArtist": "Basak",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Ince_Burun_Feneri,_2015.JPG"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Ince_Burun_Feneri,_2015.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "rumeli-feneri",
@@ -11804,7 +12394,8 @@ window.ACTIVITIES = [
         "imageAlt": "Rumeli Feneri ve Sarıyer’de Karadeniz kıyısı",
         "imageArtist": "VikiPicture",
         "imageLicense": "CC BY-SA 3.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Rumeli_Feneri,_Sar%C4%B1yer_p2.JPG"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Rumeli_Feneri,_Sar%C4%B1yer_p2.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "anadolu-feneri",
@@ -11825,7 +12416,8 @@ window.ACTIVITIES = [
         "imageAlt": "Beykoz’da Anadolu Deniz Feneri ve taş basamaklar",
         "imageArtist": "Dr.Suskun",
         "imageLicense": "CC0 1.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Anadolu_Deniz_Feneri_5-12-23.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Anadolu_Deniz_Feneri_5-12-23.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "gelidonya-feneri",
@@ -11847,7 +12439,8 @@ window.ACTIVITIES = [
         "imageAlt": "Kumluca’da Gelidonya Feneri ve Akdeniz manzarası",
         "imageArtist": "Rauşan",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Gelidonya_Feneri.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Gelidonya_Feneri.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "polente-feneri",
@@ -11869,7 +12462,8 @@ window.ACTIVITIES = [
         "imageAlt": "Bozcaada’nın batı ucundaki Polente Feneri ve rüzgâr türbini",
         "imageArtist": "Raicem",
         "imageLicense": "CC0 1.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Polente_lighthouse_in_Bozcaada,_under_a_wind_turbine.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Polente_lighthouse_in_Bozcaada,_under_a_wind_turbine.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "hidirlik-koprusu",
@@ -11890,7 +12484,8 @@ window.ACTIVITIES = [
         "imageAlt": "Tokat’ta Hıdırlık Köprüsü ve Yeşilırmak’a yansıyan taş kemerleri",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Tokat_Ye%C5%9Fil%C4%B1rmak_Ta%C5%9F_H%C4%B1d%C4%B1rl%C4%B1k_K%C3%B6pr%C3%BCs%C3%BC_1725.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Tokat_Ye%C5%9Fil%C4%B1rmak_Ta%C5%9F_H%C4%B1d%C4%B1rl%C4%B1k_K%C3%B6pr%C3%BCs%C3%BC_1725.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "meric-koprusu",
@@ -11911,7 +12506,8 @@ window.ACTIVITIES = [
         "imageAlt": "Edirne’de Meriç Nehri üzerindeki taş kemerli Meriç Köprüsü",
         "imageArtist": "CeeGee",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Meri%C3%A7BridgeEdirne.JPG"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Meri%C3%A7BridgeEdirne.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "malabadi-koprusu",
@@ -11932,7 +12528,8 @@ window.ACTIVITIES = [
         "imageAlt": "Malabadi Köprüsü’nün Batman Çayı üzerindeki ana kemeri",
         "imageArtist": "Kaya Elifnur 72",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Malabadi_Bridge_2.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Malabadi_Bridge_2.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "irgandi-koprusu",
@@ -11953,7 +12550,8 @@ window.ACTIVITIES = [
         "imageAlt": "Bursa’da sarı dükkânların sıralandığı Irgandı Köprüsü",
         "imageArtist": "HALUK COMERTEL",
         "imageLicense": "CC BY 3.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:BURSA-IRGANDI_K%C3%96PR%C3%9CS%C3%9C_2007_-_panoramio.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:BURSA-IRGANDI_K%C3%96PR%C3%9CS%C3%9C_2007_-_panoramio.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/3.0/"
     },
     {
         "id": "senyuva-koprusu",
@@ -11974,7 +12572,8 @@ window.ACTIVITIES = [
         "imageAlt": "Rize’de Fırtına Deresi üzerindeki taş kemerli Şenyuva Köprüsü",
         "imageArtist": "DeniLaz",
         "imageLicense": "CC0 1.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87in%C3%A7iva_Bridge.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87in%C3%A7iva_Bridge.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     },
     {
         "id": "izmir-saat-kulesi",
@@ -11995,7 +12594,8 @@ window.ACTIVITIES = [
         "imageAlt": "İzmir Saat Kulesi ve Konak Meydanı",
         "imageArtist": "Francisco Anzola",
         "imageLicense": "CC BY 2.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Izmir_Clock_Tower_(October_2018).jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Izmir_Clock_Tower_(October_2018).jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     {
         "id": "corum-saat-kulesi",
@@ -12016,7 +12616,8 @@ window.ACTIVITIES = [
         "imageAlt": "Çorum merkezde tarihî saat kulesi ve çevresindeki sokak",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87orum_Clock_tower_3258.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C3%87orum_Clock_tower_3258.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "yozgat-saat-kulesi",
@@ -12037,7 +12638,8 @@ window.ACTIVITIES = [
         "imageAlt": "Yozgat Saat Kulesi’nin meydandan görünümü",
         "imageArtist": "KediÇobanı",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Yozgat_Clock_Tower_3997.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Yozgat_Clock_Tower_3997.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "bilecik-saat-kulesi",
@@ -12058,7 +12660,8 @@ window.ACTIVITIES = [
         "imageAlt": "Bilecik’te tarihî saat kulesinin bahçeden görünümü",
         "imageArtist": "Samet Berber",
         "imageLicense": "CC BY 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Bilecik_merkez_tarihi_saat_kulesi.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Bilecik_merkez_tarihi_saat_kulesi.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
         "id": "kastamonu-saat-kulesi",
@@ -12080,7 +12683,8 @@ window.ACTIVITIES = [
         "imageAlt": "Kastamonu Saat Kulesi ve arkasında şehir manzarası",
         "imageArtist": "Acar54",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Kastamonu_Saat_Kulesi2.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Kastamonu_Saat_Kulesi2.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "karaagac-tren-gari",
@@ -12101,7 +12705,8 @@ window.ACTIVITIES = [
         "imageAlt": "Edirne Karaağaç Tren Garı’nın bahçeye bakan cephesi",
         "imageArtist": "Михал Орела",
         "imageLicense": "CC BY 2.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Edirne_Karaa%C4%9Fa%C3%A7_Tren_%C4%B0stasyonu.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Edirne_Karaa%C4%9Fa%C3%A7_Tren_%C4%B0stasyonu.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/2.0/"
     },
     {
         "id": "sirkeci-gari",
@@ -12122,7 +12727,8 @@ window.ACTIVITIES = [
         "imageAlt": "İstanbul Sirkeci Garı’nın üstü örtülü tren peronları",
         "imageArtist": "Diego Delso",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Sirkeci,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_76-78_HDR.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Sirkeci,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_76-78_HDR.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "haydarpasa-gari",
@@ -12143,7 +12749,8 @@ window.ACTIVITIES = [
         "imageAlt": "Haydarpaşa Garı’nın denizden görünümü, 2007",
         "imageArtist": "Starliner",
         "imageLicense": "CC BY-SA 3.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Haydarpasa_train_station.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Haydarpasa_train_station.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "alsancak-gari",
@@ -12165,7 +12772,8 @@ window.ACTIVITIES = [
         "imageAlt": "İzmir Alsancak Garı’nın giriş cephesi",
         "imageArtist": "User:Central Data Bank",
         "imageLicense": "CC BY-SA 3.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Alsancak_Terminal_Izmir.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Alsancak_Terminal_Izmir.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     {
         "id": "malikoy-tren-istasyonu-muzesi",
@@ -12187,7 +12795,8 @@ window.ACTIVITIES = [
         "imageAlt": "Malıköy Tren İstasyonu Müzesi’nin giriş kapısı ve tabelası",
         "imageArtist": "Murat Özsoy 1958",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Battle_of_Sakarya_National_Historic_Park,_Polatl%C4%B1-Haymana,_Ankara,_Turkey_-_Murat_%C3%96zsoy_37.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Battle_of_Sakarya_National_Historic_Park,_Polatl%C4%B1-Haymana,_Ankara,_Turkey_-_Murat_%C3%96zsoy_37.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "misir-carsisi",
@@ -12208,7 +12817,8 @@ window.ACTIVITIES = [
         "imageAlt": "Eminönü’nde Mısır Çarşısı’nın kemerli iç koridoru",
         "imageArtist": "Joseolgon",
         "imageLicense": "CC BY 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Spice_Bazaar,_Istanbul_4.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Spice_Bazaar,_Istanbul_4.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
         "id": "bakircilar-carsisi",
@@ -12230,7 +12840,8 @@ window.ACTIVITIES = [
         "imageAlt": "Gaziantep Bakırcılar Çarşısı’nda tezgâhlarla çevrili geçit",
         "imageArtist": "Qrdaaa",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:A_jam-packed_bazaar_in_Gaziantep_T%C3%BCrkiye.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:A_jam-packed_bazaar_in_Gaziantep_T%C3%BCrkiye.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "kemeralti-carsisi",
@@ -12252,7 +12863,8 @@ window.ACTIVITIES = [
         "imageAlt": "İzmir Kemeraltı Çarşısı’nda dükkânların sıralandığı cadde",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Izmir_Kemeralt%C4%B1_%C3%87ar%C5%9F%C4%B1s%C4%B1_5731b.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Izmir_Kemeralt%C4%B1_%C3%87ar%C5%9F%C4%B1s%C4%B1_5731b.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "ali-pasa-carsisi",
@@ -12274,7 +12886,8 @@ window.ACTIVITIES = [
         "imageAlt": "Edirne Ali Paşa Çarşısı’nın kemerli iç koridoru",
         "imageArtist": "CeeGee",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:AliPa%C5%9Fa%C3%87ar%C5%9F%C4%B1s%C4%B1Edirne.JPG"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:AliPa%C5%9Fa%C3%87ar%C5%9F%C4%B1s%C4%B1Edirne.JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "gumruk-hani",
@@ -12296,7 +12909,8 @@ window.ACTIVITIES = [
         "imageAlt": "Şanlıurfa’da Gümrük Hanı’nın taş kemerli avlu geçidi",
         "imageArtist": "Dosseman",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:%C5%9Eanl%C4%B1urfa_G%C3%BCmr%C3%BCk_Han%C4%B1_8982.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:%C5%9Eanl%C4%B1urfa_G%C3%BCmr%C3%BCk_Han%C4%B1_8982.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "sait-faik-abasiyanik-muzesi",
@@ -12317,7 +12931,8 @@ window.ACTIVITIES = [
         "imageAlt": "Burgazada’da Sait Faik Abasıyanık Müzesi’nin dış cephesi",
         "imageArtist": "Justinianus",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Burgazada_Sait_Faik_M%C3%BCzesi.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Burgazada_Sait_Faik_M%C3%BCzesi.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "orhan-kemal-muzesi",
@@ -12338,7 +12953,8 @@ window.ACTIVITIES = [
         "imageAlt": "Cihangir’de Orhan Kemal Müzesi’nin sokaktan görünümü",
         "imageArtist": "CeeGee",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:OrhanKemalMuseum_(5).JPG"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:OrhanKemalMuseum_(5).JPG",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "cahit-sitki-taranci-muzesi",
@@ -12359,7 +12975,8 @@ window.ACTIVITIES = [
         "imageAlt": "Diyarbakır’da Cahit Sıtkı Tarancı Müzesi’nin taş duvarlı avlusu",
         "imageArtist": "Kaya Elifnur 72",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Cahit_S%C4%B1tk%C4%B1_Taranc%C4%B1_M%C3%BCzesi.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Cahit_S%C4%B1tk%C4%B1_Taranc%C4%B1_M%C3%BCzesi.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "necati-cumali-ani-ve-kultur-evi",
@@ -12381,7 +12998,8 @@ window.ACTIVITIES = [
         "imageAlt": "Urla’da Necati Cumalı Anı ve Kültür Evi’nin dış cephesi",
         "imageArtist": "Kadı",
         "imageLicense": "CC BY-SA 4.0",
-        "imageSource": "https://commons.wikimedia.org/wiki/File:Necati_Cumal%C4%B1_An%C4%B1_ve_K%C3%BClt%C3%BCr_Evi_2_20220325.jpg"
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Necati_Cumal%C4%B1_An%C4%B1_ve_K%C3%BClt%C3%BCr_Evi_2_20220325.jpg",
+        "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
     },
     {
         "id": "namik-kemal-evi",
@@ -12403,6 +13021,7 @@ window.ACTIVITIES = [
         "imageAlt": "Tekirdağ’daki Namık Kemal Evi",
         "imageArtist": "Tekirdağ İl Kültür ve Turizm Müdürlüğü",
         "imageLicense": "Kültür Portalı · Tüm hakları saklıdır",
-        "imageSource": "https://www.kulturportali.gov.tr/medya/fotograf/fotodokuman/3726/namik-kemal-evi"
+        "imageSource": "https://www.kulturportali.gov.tr/medya/fotograf/fotodokuman/3726/namik-kemal-evi",
+        "imageRightsStatus": "unverified"
     }
 ];
