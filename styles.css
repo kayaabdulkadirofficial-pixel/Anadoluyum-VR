@@ -22,9 +22,9 @@ body {
   font-family: "Instrument Sans", "Segoe UI", Arial, sans-serif;
   color: var(--text);
   background:
-    radial-gradient(1200px 500px at 80% -10%, rgba(111,211,176,.18), transparent 55%),
-    radial-gradient(900px  480px at -10% 20%, rgba(228,194,122,.10), transparent 50%),
-    var(--bg);
+    radial-gradient(ellipse at 78% 2%, rgba(0,191,165,.24), transparent 62%),
+    radial-gradient(ellipse at 3% 38%, rgba(9,139,101,.24), transparent 64%),
+    linear-gradient(135deg, #063f39 0%, #09534c 32%, #07536c 65%, #102b65 100%);
 }
 
 /* ── Ambient orbs ───────────────────────────────────────── */
@@ -36,8 +36,8 @@ body {
   opacity: .45;
   pointer-events: none;
 }
-.orb-a { width:280px; height:280px; right:8%;  top:12%;    background: radial-gradient(circle,#6fd3b0,transparent 70%); }
-.orb-b { width:220px; height:220px; left:4%;   bottom:18%; background: radial-gradient(circle,#e4c27a,transparent 70%); }
+.orb-a { width:280px; height:280px; right:8%;  top:12%;    background: radial-gradient(circle,#00bfa5,transparent 70%); }
+.orb-b { width:220px; height:220px; left:4%;   bottom:18%; background: radial-gradient(circle,#098b65,transparent 70%); }
 
 /* ── Typography ─────────────────────────────────────────── */
 a { color: inherit; text-decoration: none; }
