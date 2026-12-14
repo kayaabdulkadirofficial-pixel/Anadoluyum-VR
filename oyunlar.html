@@ -34,6 +34,9 @@ p{margin:6px 0}
 #notice{color:#ffda88;font-weight:bold}
 .controls{margin:16px 0}
 #keys{display:flex;gap:7px;margin-left:auto}
+#gamepad-panel{margin:12px 0;padding:10px 12px;border:1px solid #385356;border-radius:12px;background:#102e33}
+#gamepad-status{display:block;color:#a6e9d3;font-weight:650}
+#gamepad-help{display:block;margin-top:4px;color:#add0c7;font-size:13px}
 small,footer{color:#add0c7}
 footer{margin-top:18px;font-size:14px}
 @media(max-width:680px){nav{display:grid;grid-template-columns:1fr 1fr}button{padding:8px 10px;font-size:14px}#keys{margin:0}.bar{gap:2px;padding:5px}#stats{padding:4px}#overlay{position:static;background:#102e33;padding:12px;font-size:14px}.stage{margin:12px 0}}
@@ -54,6 +57,7 @@ footer{margin-top:18px;font-size:14px}
 <div id="overlay"><h2 id="heading"></h2><p id="goal"></p><span id="notice" role="status"></span></div>
 </div>
 <p id="help"></p>
+<div id="gamepad-panel"><span id="gamepad-status" role="status" aria-live="polite">Kumanda kontrolü hazırlanıyor…</span><small id="gamepad-help"></small></div>
 <div class="controls">
 <button id="play">Başla</button><button id="reset">Yeniden başlat</button>
 <div id="keys">
@@ -114,11 +118,117 @@ const bindings = {KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',K
   ShiftLeft:'action',ShiftRight:'action',Space:'action'};
 const clamp = (v,min,max) => Math.max(min,Math.min(max,v));
 let index,game,state,phase;
+// Input contract: steer [-1,1], forward/action [0,1]. Digital inputs retain full strength.
+// USB and Bluetooth use the browser's standard Gamepad mapping, not a Bluetooth permission.
+// Future WebXR input sources should supply this same contract via a separate XR adapter.
+const PAD_DEADZONE=.15, PAD_TRIGGER_DEADZONE=.05;
+const padHelp=[
+  'Sol çubuk / yön tuşları: yürü ve yön ver. A / × veya RT / R2: koş.',
+  'Sol çubuk / yön tuşları: yürü ve yön ver. A / × veya RT / R2: hızlan.',
+  'Sol çubuk: dümen. Yukarı / RT / R2: kürek. A / × veya LT / L2: yavaşla.',
+  'A / ×: atla. Sol çubuk / yön tuşları: havada yön değiştir.',
+  'Sol çubuk: dümen. Yukarı / RT / R2: kürek. A / × veya LT / L2: ters kürek.',
+  'Sol çubuk: yön. Yukarı / RT / R2: pedal. A / × veya LT / L2: fren.',
+  'Sol çubuk: yön. Yukarı / RT / R2: yüksel. A / × veya LT / L2: alçal.',
+  'Sol çubuk: dönüş. Yukarı / RT / R2: çömel. A / × veya LT / L2: fren.',
+  'Sol çubuk / yön tuşları: koş ve yön ver. A / × veya RT / R2: sprint.'
+];
+const noPadInput=()=>({steer:0,forward:0,action:0});
+let padSlot=null,padArmed=false,padInput=noPadInput();
+function padAxis(value){
+  const v=Number.isFinite(value)?clamp(value,-1,1):0;
+  return Math.sign(v)*Math.pow(Math.max(0,(Math.abs(v)-PAD_DEADZONE)/(1-PAD_DEADZONE)),1.35);
+}
+function padButton(g,n){
+  const b=g.buttons&&g.buttons[n];
+  return b?clamp(Number.isFinite(b.value)?b.value:Number(Boolean(b.pressed)),0,1):0;
+}
+function padPressed(g,n){
+  const b=g.buttons&&g.buttons[n];
+  return Boolean(b&&(b.pressed||padButton(g,n)>.5));
+}
+function padTrigger(g,n){
+  return Math.max(0,(padButton(g,n)-PAD_TRIGGER_DEADZONE)/(1-PAD_TRIGGER_DEADZONE));
+}
+function readStandardPad(g,i){
+  const x=padAxis(g.axes&&g.axes[0]),y=padAxis(g.axes&&g.axes[1]);
+  const left=padPressed(g,14),right=padPressed(g,15),up=padPressed(g,12),down=padPressed(g,13);
+  const a=Number(padPressed(g,0)),lt=padTrigger(g,6),rt=padTrigger(g,7),menu=padPressed(g,9);
+  const walking=i===0||i===1||i===8;
+  const steer=left||right?Number(right)-Number(left):x;
+  const forward=i===3?0:Math.max(up?1:0,Math.max(0,-y),rt);
+  const action=i===3?a:Math.max(a,walking?rt:lt);
+  return {steer,forward,action,menu,neutral:x===0&&y===0&&!left&&!right&&!up&&!down&&!a&&!lt&&!rt&&!menu};
+}
+function setPadStatus(message){
+  const el=get('gamepad-status');
+  if(el.textContent!==message)el.textContent=message;
+}
+function resetPadInput(){padInput=noPadInput();padArmed=false;}
+function losePad(){
+  padSlot=null;
+  resetPadInput();
+  if(phase==='playing'){
+    setPhase('paused');
+    get('notice').textContent='Kumanda bağlantısı kesildi. Yeniden bağla veya klavye/dokunmatik ile devam et.';
+  }
+}
+function pollPad(){
+  if(document.hidden||(typeof document.hasFocus==='function'&&!document.hasFocus())){
+    resetPadInput();return;
+  }
+  if(typeof navigator.getGamepads!=='function'){
+    if(padSlot)losePad();
+    setPadStatus('Bu tarayıcı kumanda API’sini desteklemiyor. Klavye ve dokunmatik hazır.');
+    return;
+  }
+  let pads;
+  try{pads=Array.from(navigator.getGamepads()||[]).filter(g=>g&&g.connected!==false);}
+  catch{
+    if(padSlot)losePad();
+    setPadStatus('Kumanda erişimi engellendi. HTTPS ve tarayıcı izinlerini kontrol et.');
+    return;
+  }
+  const standard=pads.filter(g=>g.mapping==='standard');
+  let g=padSlot&&standard.find(p=>p.index===padSlot.index&&p.id===padSlot.id);
+  if(padSlot&&!g)losePad();
+  if(!g&&standard.length){
+    // One controller at a time: prefer the controller the player is touching.
+    g=standard.find(p=>!readStandardPad(p,index).neutral)||standard[0];
+    padSlot={index:g.index,id:g.id};
+    resetPadInput();
+  }
+  if(!g){
+    resetPadInput();
+    setPadStatus(pads.length?'Kumanda algılandı; standart tuş eşlemesi yok. Klavye/dokunmatik kullan.':'Kumanda bekleniyor · USB/Bluetooth ile bağla, bir tuşa bas ve bırak.');
+    return;
+  }
+  const next=readStandardPad(g,index);
+  const name=g.id||'Standart kumanda';
+  if(!padArmed){
+    if(next.neutral)padArmed=true;
+    else{
+      setPadStatus('Kumanda bağlı · '+name+' · Tüm kontrol tuşlarını bırak.');
+      return;
+    }
+  }
+  setPadStatus('Kumanda bağlı · '+name);
+  if(next.menu){
+    toggle(); // setPhase clears and disarms all inputs until released.
+    return;
+  }
+  padInput={steer:next.steer,forward:next.forward,action:next.action};
+}
 function readControls(){
   const pressed = new Set([...held].map(code=>bindings[code]).concat([...pointers.values()]));
-  return {steer:Number(pressed.has('right'))-Number(pressed.has('left')),forward:pressed.has('up'),action:pressed.has('action')};
+  const left=pressed.has('left'),right=pressed.has('right');
+  return {
+    steer:left||right?Number(right)-Number(left):padInput.steer,
+    forward:Math.max(Number(pressed.has('up')),padInput.forward),
+    action:Math.max(Number(pressed.has('action')),padInput.action)
+  };
 }
-function clearInput(){ held.clear(); pointers.clear(); }
+function clearInput(){ held.clear(); pointers.clear(); resetPadInput(); }
 function record(score=0){
   const key='anadoluyum.score.'+game.route;
   try{
@@ -178,6 +288,7 @@ function selectGame(i){
   get('place').textContent=game.place||route.city+' · '+route.place;
   get('action').textContent=game.action;
   get('help').textContent=game.help+' Esc ile duraklat.';
+  get('gamepad-help').textContent=padHelp[i]+' Menü / Options: başlat veya duraklat.';
   document.querySelector('[data-key=up]').hidden=i===3;
   Array.from(nav.children).forEach((button,n)=>button.setAttribute('aria-pressed',n===i));
   const targets=i===3 ? [[12,-1.1],[31,1.4],[51,-1.3]] :
@@ -211,7 +322,13 @@ window.addEventListener('keydown',e=>{
   if(index===3&&bindings[e.code]==='action')state.jumped=true;
 });
 window.addEventListener('keyup',e=>held.delete(e.code));
-window.addEventListener('blur',()=>{if(phase==='playing')setPhase('paused');});
+window.addEventListener('blur',()=>{if(phase==='playing')setPhase('paused');else clearInput();});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(phase==='playing')setPhase('paused');else clearInput();}
+});
+window.addEventListener('gamepaddisconnected',e=>{
+  if(padSlot&&e.gamepad&&e.gamepad.index===padSlot.index)losePad();
+});
 for(const button of document.querySelectorAll('[data-key]')){
   button.onpointerdown=e=>{
     button.setPointerCapture(e.pointerId);
@@ -250,41 +367,44 @@ function update(dt,input){
   }else{
     const water=index===2||index===4, bike=index===5, air=index===6;
     const grade=index===1?.075+.085*Math.sin(s.z/13):.046*Math.cos(s.z/10);
-    const sprint=input.forward&&input.action&&!water&&!s.exhausted;
+    const boost=!water&&!s.exhausted&&input.forward>0?input.action:0;
     if(index===1||index===8){
       const uphill=grade>.085;
-      s.energy=clamp(s.energy+dt*(sprint?(uphill?-18:-10):7),0,100);
+      const exertion=boost*input.forward;
+      s.energy=clamp(s.energy+dt*(7*(1-exertion)+(uphill?-18:-10)*exertion),0,100);
       if(s.energy===0)s.exhausted=true;
       if(s.energy>=28)s.exhausted=false;
     }
     const rapid=index===4;
     const flow=rapid?8+2*Math.sin(s.z*.18):4.1;
-    s.power+=((input.action?-1:input.forward?1:0)-s.power)*dt*5;
+    const drive=input.forward*(1-input.action)-input.action;
+    s.power+=(drive-s.power)*dt*5;
     s.stroke+=dt*s.power*4.7;
     if(index===7){
       const slope=.16+.08*Math.sin(s.z/15);
-      const drag=input.forward?.006:.012;
-      const brake=input.action?6.8:0;
+      const drag=.012-.006*input.forward;
+      const brake=6.8*input.action;
       s.velocity=clamp(s.velocity+dt*(9.81*Math.sin(slope)-.18-drag*s.velocity**2-brake-.16*Math.abs(s.side)),0,18);
     }else if(index===8){
-      const pace=input.forward?(sprint?6.9:s.exhausted?3:4.1):0;
+      const base=s.exhausted?3:4.1;
+      const pace=input.forward*(base+(6.9-base)*boost);
       s.velocity+=(pace*(1-grade*2)-s.velocity)*dt*2.6;
     }else if(bike){
       const slope=.065+.095*Math.sin(s.z/14);
-      const force=input.action?-9:input.forward?3.7:0;
+      const force=3.7*input.forward*(1-input.action)-9*input.action;
       s.velocity=clamp(s.velocity+dt*(force+9.81*slope-.015*s.velocity*s.velocity),0,17);
     }else if(air){
       s.velocity+=(10.5-s.velocity)*dt*1.8;
-      s.lift+=((input.action?-3:input.forward?3:0)-s.lift)*dt*3;
+      s.lift+=(3*drive-s.lift)*dt*3;
     }else{
-      const pace=(sprint?5.7:2.25)*(1-grade*1.8);
-      const speed=water?flow+s.power*(s.power<0?flow*.7:4+.8*Math.sin(s.stroke*2)):input.forward?pace:0;
+      const pace=(2.25+(5.7-2.25)*boost)*(1-grade*1.8);
+      const speed=water?flow+s.power*(s.power<0?flow*.7:4+.8*Math.sin(s.stroke*2)):input.forward*pace;
       s.velocity+=(speed-s.velocity)*dt*(water?1.25:5);
     }
     s.z=Math.min(game.length,s.z+s.velocity*dt);
     if(air)s.alt=clamp(s.alt+dt*(s.lift-.091*s.velocity),glide(s.z)-4,glide(s.z)+4);
     const drift=water?Math.sin(s.z/12)*(rapid?2:1):air?.8*Math.cos(s.time):0;
-    const turn=index===7?Math.min(6,s.velocity*.58):index===8?Math.min(4,s.velocity):bike?Math.min(6,s.velocity*.65):air?4:water?5:input.forward?3.2:1.7;
+    const turn=index===7?Math.min(6,s.velocity*.58):index===8?Math.min(4,s.velocity):bike?Math.min(6,s.velocity*.65):air?4:water?5:1.7+1.5*input.forward;
     s.side+=(input.steer*turn+drift-s.side)*dt*(index===7?3.4:air?3:water?4:7);
     s.x=clamp(s.x+dt*s.side,-4,4);
     for(const rock of s.rocks){
@@ -619,10 +739,10 @@ function draw(){
     ctx.textAlign='right';
     ctx.fillText((index===6?Math.round(s.alt)+' m  ·  ':'')+s.time.toFixed(1)+' sn',1095,560);
     ctx.fillRect(0,515,1120*s.z/(game.length||60),4);
-    const message=s.crash>s.time?'Kaya −50':s.flash>0?(s.success?'+100':'Kaçtı'):index===3&&!s.jumped?'Atlamak için boşluğa bas':'';
+    const message=s.crash>s.time?'Kaya −50':s.flash>0?(s.success?'+100':'Kaçtı'):index===3&&!s.jumped?'Atlamak için Boşluk veya A / ×':'';
     if(message){
       ctx.fillStyle='#09242ddd';
-      ctx.fillRect(368,90,384,48);
+      ctx.fillRect(300,90,520,48);
       ctx.textAlign='center';
       ctx.font='bold 23px system-ui';
       ctx.fillStyle='#fff5c8';
@@ -632,6 +752,7 @@ function draw(){
 }
 let last=0;
 function frame(now){
+  pollPad();
   if(phase==='playing'){
     let dt=Math.min((now-last)/1000,0.1);
     const controls=readControls();
