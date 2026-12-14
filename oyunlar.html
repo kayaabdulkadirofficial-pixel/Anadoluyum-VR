@@ -37,6 +37,7 @@ p{margin:6px 0}
 small,footer{color:#add0c7}
 footer{margin-top:18px;font-size:14px}
 @media(max-width:680px){nav{display:grid;grid-template-columns:1fr 1fr}button{padding:8px 10px;font-size:14px}#keys{margin:0}.bar{gap:2px;padding:5px}#stats{padding:4px}#overlay{position:static;background:#102e33;padding:12px;font-size:14px}.stage{margin:12px 0}}
+@media(max-width:680px){nav{grid-template-columns:repeat(3,1fr);gap:5px}nav button{font-size:12px;padding:7px 2px}#keys{width:100%}#keys button{flex:1;min-height:48px}.bar{font-size:11px}#place{max-width:44%}}
 </style>
 </head>
 <body>
@@ -60,7 +61,7 @@ footer{margin-top:18px;font-size:14px}
 <button data-key="right" aria-label="Sağa">→</button><button data-key="action" id="action"></button>
 </div>
 </div>
-<small id="best"></small>
+<button id="sound" aria-pressed="false">Sesi aç</button> <small id="best"></small>
 <footer>Parkurlar Anadolu’daki rotalardan esinlenen kurgusal oyun alanlarıdır. <a href="./#rotalar">Rehberdeki rotalara dön ↗</a></footer>
 </main>
 <script src="data.js?v=terrain3d-1"></script>
@@ -78,8 +79,18 @@ const games = [
    help:'A / D veya ← / → ile yön ver. W veya ↑ ile kürek çek. Boşluk ile yavaşla.',action:'Yavaşla'},
   {name:'Bungee jumping', route:'dkmp-tabiat-219', title:'Kanyon atlayışı',
    goal:'Atla ve düşüşte üç altın halkadan en az ikisinin içinden geç.',
-   help:'Boşluk ile atla. A / D veya ← / → ile havada yön değiştir. İp geri çektiğinde puanın hesaplanır.',action:'Atla'}
+   help:'Boşluk ile atla. A / D veya ← / → ile havada yön değiştir. İp geri çektiğinde puanın hesaplanır.',action:'Atla'},
+  {name:'Rafting',route:'rapid',place:'Rize · Fırtına Vadisi',title:'Beyaz su',length:310,gates:10,
+   goal:'On kapıdan yedisini geç. Dar virajlarda kayalardan uzaklaş.',
+   help:'A / D ile dümen tut. W ile kürek çek, boşlukla akıntıya karşı frenle.',action:'Ters kürek'},
+  {name:'Dağ bisikleti',route:'bike',place:'Bolu · Aladağlar',title:'Çam ormanında iniş',length:315,gates:10,
+   goal:'On kapıdan yedisini geç. Eğim hızını artırır, kayalara yaklaşırken fren yap.',
+   help:'W ile pedal çevir. A / D ile dön. Boşlukla frenle.',action:'Fren'},
+  {name:'Yamaç paraşütü',route:'flight',place:'Muğla · Babadağ',title:'Vadi uçuşu',length:320,gates:8,
+   goal:'Sekiz halkanın en az altısından geç. Yüksekliğini sarı halkaların merkezine göre ayarla.',
+   help:'A / D ile yatış yap. W ile yükselen hava akımına gir, boşlukla alçal. Tuşları bırakınca süzülürsün.',action:'Alçal'}
 ];
+const glide=z=>44-.091*z;
 const get = id => document.getElementById(id);
 const canvas = get('hud');
 let landscape;
@@ -110,8 +121,43 @@ function record(score=0){
     get('best').textContent='En iyi puan · '+best;
   }catch{get('best').textContent='Bu oturumda rekor kaydı kapalı.';}
 }
+let audio,volume,tone,audible=false;
+get('sound').onclick=async function(){
+  try{
+    if(!audio){
+      audio=new AudioContext();
+      const noise=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate);
+      const samples=noise.getChannelData(0);
+      for(let n=0;n<samples.length;n++)samples[n]=Math.random()*2-1;
+      const src=audio.createBufferSource();
+      src.buffer=noise;
+      src.loop=true;
+      tone=audio.createBiquadFilter();
+      volume=audio.createGain();
+      volume.gain.value=0;
+      src.connect(tone).connect(volume).connect(audio.destination);
+      src.start();
+    }
+    await audio.resume();
+    audible=!audible;
+    this.textContent=audible?'Sesi kapat':'Sesi aç';
+    this.setAttribute('aria-pressed',audible);
+    mixSound();
+  }catch{this.textContent='Ses kullanılamıyor';}
+};
+function mixSound(){
+  if(!volume)return;
+  const speed=Math.abs(state.velocity);
+  const water=index===2||index===4;
+  const step=index<2?Math.pow(Math.max(0,Math.cos(state.z*7)),8):0;
+  const loudness=water?.085+.025*Math.sin(state.stroke*2):.009*speed+step*Math.min(.15,speed*.07);
+  const t=audio.currentTime;
+  volume.gain.setTargetAtTime(audible&&phase==='playing'?Math.min(.21,loudness):0,t,.038);
+  tone.frequency.setTargetAtTime(water?1100+350*Math.sin(state.time*3):230+speed*29+430*step,t,.06);
+}
 function setPhase(next){
   phase=next;
+  mixSound();
   clearInput();
   get('play').textContent=({ready:'Başla',playing:'Duraklat',paused:'Devam et',done:'Tekrar oyna'})[next];
   get('heading').textContent=next==='paused'?'Oyun duraklatıldı':game.title;
@@ -123,16 +169,16 @@ function selectGame(i){
   index=i;
   game=games[i];
   const route=window.ACTIVITIES.find(item=>item.id===game.route);
-  get('place').textContent=route.city+' · '+route.place;
+  get('place').textContent=game.place||route.city+' · '+route.place;
   get('action').textContent=game.action;
   get('help').textContent=game.help+' Esc ile duraklat.';
   document.querySelector('[data-key=up]').hidden=i===3;
   Array.from(nav.children).forEach((button,n)=>button.setAttribute('aria-pressed',n===i));
   const targets=i===3 ? [[12,-1.1],[31,1.4],[51,-1.3]] :
     Array.from({length:game.gates},(_,n)=>[(n+1)*game.length/(game.gates+1),2.45*Math.sin(n*2.1+1)]);
-  state={x:0,z:0,velocity:0,time:0,hits:0,penalty:0,energy:100,jumped:false,flash:0,
-    targets:targets.map(([z,x])=>({z,x})),rocks:[],exhausted:false};
-  if(i===2) state.rocks=targets.slice(1).map(([z,x])=>({z:z-12,x:-x}));
+  state={side:0,lift:0,alt:44,stroke:0,power:0,x:0,z:0,velocity:0,time:0,hits:0,penalty:0,energy:100,jumped:false,flash:0,
+    targets:targets.map(([z,x],n)=>({z,x,alt:glide(z)+1.45*Math.sin(n*1.6)})),rocks:[],exhausted:false};
+  if([2,4,5].includes(i)) state.rocks=targets.slice(1).map(([z,x])=>({z:z-12,x:-x}));
   setPhase('ready');
   record();
   draw();
@@ -171,7 +217,7 @@ for(const button of document.querySelectorAll('[data-key]')){
 function finish(){
   const s=state;
   const won=s.hits>=Math.ceil(s.targets.length*2/3);
-  const bonus=won?Math.max(0,300-Math.floor(s.time*3)):0;
+  const bonus=won?Math.max(0,300-Math.floor(s.time*(index<2?1.6:3))):0;
   const score=Math.max(0,s.hits*100+bonus-s.penalty);
   setPhase('done');
   get('heading').textContent=won?'Parkur tamamlandı!':'Bir kez daha dene';
@@ -189,25 +235,44 @@ function update(dt,input){
   s.flash=Math.max(0,s.flash-dt);
   const previous=s.z;
   if(index===3){
-    s.x=clamp(s.x+input.steer*dt*4.8,-3,3);
+    s.side+=(input.steer*5.6-s.side)*dt*9;
+    s.x=clamp(s.x+s.side*dt,-3,3);
     const tension=Math.max(0,s.z-36)*2.4;
-    s.velocity+=(9.81-tension-s.velocity*0.12)*dt;
+    s.velocity+=(9.81-tension-s.velocity*(.046+.0035*Math.abs(s.velocity)))*dt;
     s.z+=s.velocity*dt;
     if(s.velocity<0&&s.z<39){finish();return;}
   }else{
-    const water=index===2;
-    const sprint=input.action&&!water&&!s.exhausted;
+    const water=index===2||index===4, bike=index===5, air=index===6;
+    const grade=index===1?.075+.085*Math.sin(s.z/13):.046*Math.cos(s.z/10);
+    const sprint=input.forward&&input.action&&!water&&!s.exhausted;
     if(index===1){
-      const uphill=Math.sin(s.z/13)>0;
+      const uphill=grade>.085;
       s.energy=clamp(s.energy+dt*(sprint?(uphill?-18:-10):7),0,100);
       if(s.energy===0)s.exhausted=true;
       if(s.energy>=28)s.exhausted=false;
     }
-    const speed=water?(input.action?3:input.forward?12:7):input.forward?(sprint?10:5):0;
-    s.velocity+=(speed-s.velocity)*Math.min(1,dt*6);
+    const rapid=index===4;
+    const flow=rapid?8+2*Math.sin(s.z*.18):4.1;
+    s.power+=((input.action?-1:input.forward?1:0)-s.power)*dt*5;
+    s.stroke+=dt*s.power*4.7;
+    if(bike){
+      const slope=.065+.095*Math.sin(s.z/14);
+      const force=input.action?-9:input.forward?3.7:0;
+      s.velocity=clamp(s.velocity+dt*(force+9.81*slope-.015*s.velocity*s.velocity),0,17);
+    }else if(air){
+      s.velocity+=(10.5-s.velocity)*dt*1.8;
+      s.lift+=((input.action?-3:input.forward?3:0)-s.lift)*dt*3;
+    }else{
+      const pace=(sprint?5.7:2.25)*(1-grade*1.8);
+      const speed=water?flow+s.power*(s.power<0?flow*.7:4+.8*Math.sin(s.stroke*2)):input.forward?pace:0;
+      s.velocity+=(speed-s.velocity)*dt*(water?1.25:5);
+    }
     s.z=Math.min(game.length,s.z+s.velocity*dt);
-    const drift=water?Math.sin(s.z/12)*1.1:0;
-    s.x=clamp(s.x+dt*(input.steer*5+drift),-4,4);
+    if(air)s.alt=clamp(s.alt+dt*(s.lift-.091*s.velocity),glide(s.z)-4,glide(s.z)+4);
+    const drift=water?Math.sin(s.z/12)*(rapid?2:1):air?.8*Math.cos(s.time):0;
+    const turn=bike?Math.min(6,s.velocity*.65):air?4:water?5:input.forward?3.2:1.7;
+    s.side+=(input.steer*turn+drift-s.side)*dt*(air?3:water?4:7);
+    s.x=clamp(s.x+dt*s.side,-4,4);
     for(const rock of s.rocks){
       if(previous<rock.z&&s.z>=rock.z&&Math.abs(s.x-rock.x)<1){
         s.penalty+=50;
@@ -219,7 +284,7 @@ function update(dt,input){
   }
   for(const target of s.targets){
     if(previous<target.z&&s.z>=target.z){
-      target.hit=Math.abs(s.x-target.x)<=1.35;
+      target.hit=index===6?Math.hypot(s.x-target.x,s.alt-target.alt)<=2.1:Math.abs(s.x-target.x)<=1.35;
       if(target.hit)s.hits++;
       s.flash=0.6;
       s.success=target.hit;
@@ -260,12 +325,13 @@ function prepareScenery(){
 }
 function scenicView(){
   const {z,x,time,targets,rocks}=state;
-  const jumping=index===3,water=index===2;
+  const jumping=index===3,water=index===2||index===4;
   const w=scenery.width/2,h=scenery.height/2;
   const stride=water?Math.sin(time*2.2)*3:Math.sin(z*3)*2;
   const zoom=jumping?1+z*.021:1.04;
   const sway=jumping?-x*26:water?0:-x*5;
-  ctx.drawImage(scenery,(index%2)*w+3,Math.floor(index/2)*h+3,w-6,h-6,
+  const tile=[0,1,2,3,2,1,1][index];
+  ctx.drawImage(scenery,(tile%2)*w+3,Math.floor(tile/2)*h+3,w-6,h-6,
     560-580*zoom+sway,290-306*zoom+stride,1160*zoom,612*zoom);
   if(jumping){
     for(const goal of targets.slice().reverse()){
@@ -413,7 +479,7 @@ function player(x,y,angle,scale){
   ctx.restore();
 }
 function trail(){
-  const s=state,water=index===2;
+  const s=state,water=index===2||index===4;
   const bend=z=>Math.sin(z/23)*3.1;
   function project(z,x=0){
     const scale=470/(z-s.z+9);
@@ -502,17 +568,41 @@ function draw(){
       fallback();
       return;
     }
-  }else if(scenery.naturalWidth){
+  }else if(index===6){sky();}else if(scenery.naturalWidth){
     scenicView();
   }else{
     sky();
     if(index===3)jump();else trail();
+  }
+  if(!landscape&&index===6){
+    for(const g of s.targets.slice().reverse()){
+      if(g.hit!==undefined)continue;
+      const k=500/(g.z-s.z+2);
+      ctx.beginPath();
+      ctx.arc(560+(g.x-s.x)*k,290+((s.alt-glide(s.z))-(g.alt-glide(g.z)))*k,2.1*k,0,Math.PI*2);
+      ctx.strokeStyle='#ffbd35';
+      ctx.lineWidth=Math.max(2,k*.1);
+      ctx.stroke();
+    }
+    oval(560,290,5,5,'white');
   }
   let info=s.hits+' / '+s.targets.length+' hedef';
   if(index!==3)info+=' · '+Math.floor(s.z)+' / '+game.length+' m';
   if(index===1)info+=' · Enerji %'+Math.round(s.energy);
   get('stats').textContent=info;
   if(phase==='playing'){
+    const next=s.targets.find(g=>g.hit===undefined);
+    const guide=next?'  •  '+Math.ceil(next.z-s.z)+' m '+(Math.abs(next.x-s.x)<.65?'↑':next.x>s.x?'→':'←')+
+      (index===6?(next.alt-glide(next.z)-s.alt+glide(s.z)>.8?' Yüksel':next.alt-glide(next.z)-s.alt+glide(s.z)<-.8?' Alçal':''):''):'';
+    ctx.fillStyle='#041c24df';
+    ctx.fillRect(0,518,1120,62);
+    ctx.fillStyle='#ffe1a0';
+    ctx.font='600 29px system-ui';
+    ctx.textAlign='left';
+    ctx.fillText(Math.abs(s.velocity*3.6).toFixed(1)+' km/sa'+guide,22,560);
+    ctx.textAlign='right';
+    ctx.fillText((index===6?Math.round(s.alt)+' m  ·  ':'')+s.time.toFixed(1)+' sn',1095,560);
+    ctx.fillRect(0,515,1120*s.z/(game.length||60),4);
     const message=s.crash>s.time?'Kaya −50':s.flash>0?(s.success?'+100':'Kaçtı'):index===3&&!s.jumped?'Atlamak için boşluğa bas':'';
     if(message){
       ctx.fillStyle='#09242ddd';
@@ -534,6 +624,7 @@ function frame(now){
       update(step,controls);
       dt-=step;
     }
+    mixSound();
     draw();
   }
   last=now;
@@ -543,7 +634,7 @@ prepareScenery();
 selectGame(0);
 requestAnimationFrame(frame);
 </script>
-<script src="doga.js?v=1"></script>
+<script src="doga.js?v=7"></script>
 <script>
 async function startLandscape(){
   const view=get('world');
