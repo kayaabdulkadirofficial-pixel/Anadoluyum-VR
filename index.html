@@ -12,6 +12,7 @@
     <link rel="icon" type="image/png" href="anadoluyum-logo.png?v=1" />
     <link rel="stylesheet" href="styles.css?v=fix-20261215-credits" />
     <link rel="stylesheet" href="trip-planner.css?v=1" />
+    <link rel="stylesheet" href="ai-rehber.css?v=1" />
     <link rel="canonical" href="https://kayaabdulkadirofficial-pixel.github.io/Anadoluyum-VR/" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,6 +71,7 @@
       </a>
       <nav>
         <a class="games-link" href="oyunlar.html">Oyunlar</a>
+        <a href="#ai-rehber" class="ai-nav">Anadoluyum AI</a>
         <a href="#kesfet">Keşfet</a>
         <a href="#bugun-gez">Gezi önerisi</a>
         <a href="#gezi-plani">Gezi planım</a>
@@ -91,7 +93,8 @@
         <h1>Nerede nefes alacağını, nasıl dinleneceğini ve nereye bakacağını gösteren rehber.</h1>
         <p class="lede"><strong>Anadoluyum VR</strong>; Türkiye'nin doğasını, kültürünü ve şehirlerini bir araya getiren sanal keşif rehberidir. 81 ildeki parkları ve gezi rotalarını fotoğraflar, haritalar ve mevcut 360° görüntülerle keşfedin.</p>
         <div class="hero-actions">
-          <a class="btn primary" href="#bugun-gez">Bugün nereye gitmeliyim?</a>
+          <a class="btn primary" href="#ai-rehber">Anadoluyum AI</a>
+          <a class="btn ghost" href="#bugun-gez">Bugün nereye gitmeliyim?</a>
           <a class="btn ghost" href="#kesfet">Aktivite keşfet</a>
           <a class="btn ghost" href="oyunlar.html">Doğa oyunları</a>
           <a class="btn ghost" href="#vr">VR yol haritası</a>
@@ -112,6 +115,7 @@
         </dl>
       </section>
 
+      <section id="ai-rehber" class="panel" data-trip-ui aria-label="Anadoluyum AI"><h2>Anadoluyum AI</h2><p>Ücretsiz rota rehberi için JavaScript gereklidir.</p></section>
       <section id="bugun-gez" class="panel" data-trip-ui><h2>Bugün nereye gitmeliyim?</h2><p>Gezi önerileri hazırlanıyor. <a href="rota/index.html">Tüm rotaları incele.</a></p></section>
       <section id="gezi-plani" class="panel" data-trip-ui><h2>Gezi planım</h2><p>Favoriler ve gezi planı için JavaScript gereklidir.</p></section>
       <section id="sokak" class="panel">
@@ -529,7 +533,7 @@
         <p id="d-meta" class="meta"></p>
         <p id="d-body"></p>
         <a class="btn primary" id="d-gallery" href="#sanal-turlar">360° turu aç</a>
-        <div class="trip-actions"><a class="btn ghost" id="d-route-page" href="rota/index.html">Rota sayfası</a><button class="btn ghost" id="d-trip-fav" type="button" data-trip-fav="">☆ Favorilere ekle</button><button class="btn primary" id="d-trip-add" type="button" data-trip-add="">+ Güne ekle</button><a class="btn ghost" href="#gezi-plani" id="d-trip-plan">Gezi planım</a></div><p id="trip-dialog-status" role="status" aria-live="polite" data-trip-ui></p>
+        <div class="trip-actions"><a class="btn ghost" id="d-route-page" href="rota/index.html">Rota sayfası</a><a class="btn ghost" id="d-ai-guide" href="#ai-rehber">Anadoluyum AI</a><button class="btn ghost" id="d-trip-fav" type="button" data-trip-fav="">☆ Favorilere ekle</button><button class="btn primary" id="d-trip-add" type="button" data-trip-add="">+ Güne ekle</button><a class="btn ghost" href="#gezi-plani" id="d-trip-plan">Gezi planım</a></div><p id="trip-dialog-status" role="status" aria-live="polite" data-trip-ui></p>
         <p id="d-tip" class="tip"></p>
         <div class="modal-embed-box">
           <div class="modal-embed-tabs" role="tablist" aria-label="Rota harita görünümü">
@@ -568,6 +572,7 @@
     <script src="content-translations.js?v=activities-453"></script>
     <script src="site-language.js?v=trip-1"></script>
     <script src="trip-planner.js?v=1"></script>
+    <script src="ai-rehber.js?v=1"></script>
     <script>
       (() => {
         const gallery = document.getElementById("home-photos");
