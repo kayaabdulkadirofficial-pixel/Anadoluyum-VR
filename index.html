@@ -77,7 +77,20 @@
       .home-photos figcaption {padding:.45rem 0;font-weight:600}
       .home-photos small {display:block;font-weight:400}
     </style>
-  </head>
+  <script>
+document.addEventListener('error',event=>{
+  const img=event.target;
+  if(!(img instanceof HTMLImageElement))return;
+  const url=new URL(img.src);
+  if(url.hostname==='thumb.wikimedia.org')url.hostname='upload.wikimedia.org';
+  else if(url.hostname==='upload.wikimedia.org' && url.pathname.includes('/commons/thumb/')){
+    url.pathname=url.pathname.replace('/commons/thumb/','/commons/').split('/').slice(0,-1).join('/');
+  }else return;
+  event.stopImmediatePropagation();
+  img.src=url.href;
+},true);
+</script>
+</head>
   <body>
     <div class="orb orb-a" aria-hidden="true"></div>
     <div class="orb orb-b" aria-hidden="true"></div>
@@ -517,6 +530,36 @@
       <section class="panel" aria-labelledby="home-photo-title">
         <h2 id="home-photo-title">Fotoğraf galerisi</h2>
         <div class="home-photos" id="home-photos">
+<figure data-route="inceburun-feneri">
+<img loading="lazy" src="images/tematik-rotalar/inceburun-feneri.jpg" alt="İnceburun Feneri">
+<button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
+<figcaption>Sinop • İnceburun Feneri<small>Basak · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Ince_Burun_Feneri,_2015.JPG">Kaynak</a></small></figcaption>
+</figure>
+<figure data-route="malabadi-koprusu">
+<img loading="lazy" src="images/tematik-rotalar/malabadi-koprusu.jpg" alt="Malabadi Köprüsü">
+<button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
+<figcaption>Diyarbakır • Malabadi Köprüsü<small>Kaya Elifnur 72 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Malabadi_Bridge_2.jpg">Kaynak</a></small></figcaption>
+</figure>
+<figure data-route="izmir-saat-kulesi">
+<img loading="lazy" src="images/tematik-rotalar/izmir-saat-kulesi.jpg" alt="İzmir Saat Kulesi">
+<button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
+<figcaption>İzmir • İzmir Saat Kulesi<small>Francisco Anzola · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Izmir_Clock_Tower_(October_2018).jpg">Kaynak</a></small></figcaption>
+</figure>
+<figure data-route="haydarpasa-gari">
+<img loading="lazy" src="images/tematik-rotalar/haydarpasa-gari.jpg" alt="Haydarpaşa Garı">
+<button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
+<figcaption>İstanbul • Haydarpaşa Garı<small>Starliner · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Haydarpasa_train_station.jpg">Kaynak</a></small></figcaption>
+</figure>
+<figure data-route="misir-carsisi">
+<img loading="lazy" src="images/tematik-rotalar/misir-carsisi.jpg" alt="Mısır Çarşısı">
+<button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
+<figcaption>İstanbul • Mısır Çarşısı<small>Joseolgon · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Spice_Bazaar,_Istanbul_4.jpg">Kaynak</a></small></figcaption>
+</figure>
+<figure data-route="sait-faik-abasiyanik-muzesi">
+<img loading="lazy" src="images/tematik-rotalar/sait-faik-abasiyanik-muzesi.jpg" alt="Sait Faik Abasıyanık Müzesi">
+<button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
+<figcaption>İstanbul • Sait Faik Abasıyanık Müzesi<small>Justinianus · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Burgazada_Sait_Faik_M%C3%BCzesi.jpg">Kaynak</a></small></figcaption>
+</figure>
 <figure data-route="efes">
         <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Ephesus_Library_of_Celsus.jpg/960px-Ephesus_Library_of_Celsus.jpg" alt="Efes • Celsus Kütüphanesi">
         <button class="btn photo-zoom" type="button" aria-haspopup="dialog">Yakınlaştır</button>
